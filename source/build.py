@@ -397,6 +397,13 @@ DOCS_ON_REQUEST = [
     ("Safety data sheet (SDS)", "Handling, storage and transport safety information.", "Hello Akshay, please send the SDS for hydrated lime."),
     ("Sample Certificate of Analysis", "The CoA format that ships with every lot, with measured values.", "Hello Akshay, please send a sample CoA for grade ___."),
 ]
+CALENDAR = {
+    "title": "Calvara 2027 wall calendar (black & white print edition)",
+    "file": "Calvara-Calendar-2027-BW-A4.pdf",
+    "thumb": "doc-calendar",
+    "what": "A printable 2027 planner for the Calvara office. Each A4 sheet carries the month on the front in English and on the back in Hindi, so print double-sided and it lands on its own page. Every month lists national and bank holidays, festivals, purnimas, ekadashis and chauth/teej vrats and Marwari/Rajasthani observances, with a Rajasthani jaali border and a year-at-a-glance page.",
+    "meta": "29 pages · PDF · 1.2 MB · print black & white, double-sided",
+}
 
 
 # Announcement bar: edit this list to change the rotating messages (tag, text, link page, link label).
@@ -1347,6 +1354,12 @@ def documents():
         return cards
     cards = doc_cards(DOCUMENTS)
     labs = doc_cards(LAB_REPORTS)
+    fcal = f"{root}calendars/{CALENDAR['file']}"
+    cal_card = f'''<article class="doc">
+    <a class="doc-thumb" href="{fcal}" target="_blank" rel="noopener"><img src="photos/{CALENDAR['thumb']}.webp" alt="{CALENDAR['title']}, December front page" loading="lazy" width="360" height="466"></a>
+    <div class="doc-body"><h3>{CALENDAR['title']}</h3><p>{CALENDAR['what']}</p>
+    <div class="btn-row"><a class="btn btn-solid" href="{fcal}" download>{lic("download")}Download PDF</a><a class="btn btn-line" href="{fcal}" target="_blank" rel="noopener">View</a></div>
+    <p class="doc-meta">{CALENDAR['meta']}</p></div></article>'''
     req = "".join(f'<article class="ask">{lic("file-text", "ic ask-ic")}<h3>{t}</h3><p>{w}</p><a class="ask-cta" href="{wa(m)}">{lic("message-circle", "ic")}Ask Akshay on WhatsApp</a></article>' for t, w, m in DOCS_ON_REQUEST)
     body = f'''
 <section class="page-head"><div class="wrap">
@@ -1366,6 +1379,10 @@ def documents():
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>Product documents on request</h2><p class="lede">Sent the same day on WhatsApp or email, matched to your grade.</p></div>
 <div class="asks">{req}</div>
+</div></section>
+<section class="section section-tint" id="calendar"><div class="wrap">
+<div class="section-head"><h2>Calvara 2027 wall calendar</h2><p class="lede">A printable 2027 planner for the office — festivals, vrats and holidays, in English on the front of each sheet and Hindi on the back.</p></div>
+<div class="docs">{cal_card}</div>
 </div></section>
 {cta_band(root)}'''
     page("documents", root, "documents", "Documents: GST, IEC, Udyam, Lab Reports | Calvara Labs",
@@ -1872,6 +1889,8 @@ def extras():
     (OUT / "assets" / "site.css").write_text(css.strip() + "\n")
     shutil.copytree(ROOT / "src" / "brochures", OUT / "brochures", dirs_exist_ok=True)
     shutil.copytree(ROOT / "src" / "documents", OUT / "documents", dirs_exist_ok=True)
+    if (ROOT / "src" / "calendars").exists():
+        shutil.copytree(ROOT / "src" / "calendars", OUT / "calendars", dirs_exist_ok=True)
     shutil.copytree(ROOT / "src" / "icons", OUT / "assets" / "icons", dirs_exist_ok=True)
     if (ROOT / "src" / "photos").exists():
         shutil.copytree(ROOT / "src" / "photos", OUT / "assets" / "photos", dirs_exist_ok=True)

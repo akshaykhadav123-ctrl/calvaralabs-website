@@ -1,3 +1,7 @@
 source/dist/
 source/preview/
 __pycache__/
+
+# Calendar generator: font cache + regenerated build output (the site copy lives in source/src/calendars/)
+source/tools/fonts/
+source/tools/Calvara_Calendar_2027_BW_A4.pdf
