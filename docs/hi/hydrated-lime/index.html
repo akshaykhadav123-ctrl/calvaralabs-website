@@ -151,7 +151,7 @@ f.addEventListener("change",build);f.addEventListener("input",build);build();})(
   var hv=document.querySelector('video.hero-bg');
   var cn=navigator.connection||{};
   if(hv && innerWidth>=900 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !cn.saveData && !/(^|slow-)2g|3g/.test(cn.effectiveType||'')){
-    hv.dataset.ok='1';
+    hv.dataset.ok='1'; if(hv.dataset.poster) hv.poster=hv.dataset.poster;
     var go=function(){ hv.preload='auto'; hv.play().catch(function(){}); };
     if(document.readyState==='complete') setTimeout(go,1500); else addEventListener('load',function(){ setTimeout(go,1500); });
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ if(document.documentElement.classList.contains('motion-paused')) return; es[0].isIntersecting ? hv.play().catch(function(){}) : hv.pause(); }).observe(hv);

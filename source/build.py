@@ -664,7 +664,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
   var hv=document.querySelector('video.hero-bg');
   var cn=navigator.connection||{{}};
   if(hv && innerWidth>=900 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !cn.saveData && !/(^|slow-)2g|3g/.test(cn.effectiveType||'')){{
-    hv.dataset.ok='1';
+    hv.dataset.ok='1'; if(hv.dataset.poster) hv.poster=hv.dataset.poster;
     var go=function(){{ hv.preload='auto'; hv.play().catch(function(){{}}); }};
     if(document.readyState==='complete') setTimeout(go,1500); else addEventListener('load',function(){{ setTimeout(go,1500); }});
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){{ if(document.documentElement.classList.contains('motion-paused')) return; es[0].isIntersecting ? hv.play().catch(function(){{}}) : hv.pause(); }}).observe(hv);
@@ -1313,7 +1313,7 @@ def motion_section(root):
     def vid(key, title, text, cls=""):
         m = f"{root}assets/media/{key}"
         return f'''<figure class="reel {cls}">
-<div class="reel-media"><video muted loop playsinline preload="none" poster="{m}-poster.jpg" aria-label="{title}"><source src="{m}.webm" type="video/webm"><source src="{m}.mp4" type="video/mp4"></video>
+<div class="reel-media"><video muted loop playsinline preload="none" data-poster="{m}-poster.jpg" aria-label="{title}"><source src="{m}.webm" type="video/webm"><source src="{m}.mp4" type="video/mp4"></video>
 
 <button class="reel-btn" type="button" aria-label="Pause {title.lower()}">{lic("pause", "ic i-pause")}{lic("play", "ic i-play")}</button></div>
 <figcaption><b>{title}</b>{text}</figcaption></figure>'''
@@ -1430,7 +1430,7 @@ def home():
     root = ""
     motion_js = motion_section(root).split("</section>", 1)[1]  # reuse the play/pause script only
     body = f'''
-<section class="hero hero-video"><video class="hero-bg" muted loop playsinline preload="none" poster="assets/media/hero-bg-poster.webp" aria-hidden="true"><source src="assets/media/hero-bg.webm" type="video/webm"><source src="assets/media/hero-bg.mp4" type="video/mp4"></video><div class="wrap hero-grid">
+<section class="hero hero-video"><video class="hero-bg" muted loop playsinline preload="none" data-poster="assets/media/hero-bg-poster.webp" aria-hidden="true"><source src="assets/media/hero-bg.webm" type="video/webm"><source src="assets/media/hero-bg.mp4" type="video/mp4"></video><div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="eyebrow-plain">Hydrated lime · Jodhpur, Rajasthan</p>
 <h1>Hydrated lime, made to the grade you need.</h1>

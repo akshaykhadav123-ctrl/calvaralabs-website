@@ -462,7 +462,7 @@ def build(B):
     # ---------- /hi/ home ----------
     root = "../"
     body = f'''
-<section class="hero hero-video"><video class="hero-bg" muted loop playsinline preload="none" poster="{root}assets/media/hero-bg-poster.webp" aria-hidden="true"><source src="{root}assets/media/hero-bg.webm" type="video/webm"><source src="{root}assets/media/hero-bg.mp4" type="video/mp4"></video><div class="wrap hero-grid">
+<section class="hero hero-video"><video class="hero-bg" muted loop playsinline preload="none" data-poster="{root}assets/media/hero-bg-poster.webp" aria-hidden="true"><source src="{root}assets/media/hero-bg.webm" type="video/webm"><source src="{root}assets/media/hero-bg.mp4" type="video/mp4"></video><div class="wrap hero-grid">
 <div class="hero-copy">
 <p class="eyebrow-plain">हाइड्रेटेड लाइम · जोधपुर, राजस्थान</p>
 <h1>आपकी ज़रूरत के ग्रेड का हाइड्रेटेड लाइम</h1>
