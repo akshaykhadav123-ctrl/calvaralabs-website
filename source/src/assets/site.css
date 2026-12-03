@@ -1173,6 +1173,50 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
   .hero-iso .lede{display:none}
   .hero-iso .eyebrow-plain{font-size:14px}
 }
+/* comic-book ink: every shape gets a bold outline */
+.iso.chain polygon,.iso.chain ellipse:not(.glow),.iso.chain .puff,.iso.chain .cl circle,.iso.chain .cl ellipse,.iso.chain .wheel ellipse{stroke:#13202E;stroke-width:1;stroke-linejoin:round}
+.iso.chain .sun,.iso.chain .sun-halo{stroke:none}
+.iso.chain .cl circle,.iso.chain .cl ellipse{stroke-width:1.4;paint-order:stroke}
+/* sound-effect bursts */
+.iso .fx{pointer-events:none}
+.iso .fx-in{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.2)}
+.iso .fx.pop .fx-in{animation:fxPop 1.15s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes fxPop{0%{opacity:0;transform:scale(.2) rotate(-12deg)}18%{opacity:1;transform:scale(1.12) rotate(4deg)}30%{transform:scale(1) rotate(-3deg)}80%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(.9) rotate(-3deg)}}
+/* dust when a load is tipped into a hopper */
+.iso .dust .dp{transform-box:fill-box;transform-origin:center;opacity:0}
+.iso .dust.on .dp{animation:dustUp 1.1s ease-out forwards}
+.iso .dust.on .d1{animation-delay:.08s}.iso .dust.on .d2{animation-delay:.15s}.iso .dust.on .d3{animation-delay:.05s}
+@keyframes dustUp{0%{opacity:0;transform:translateY(4px) scale(.4)}25%{opacity:.95}100%{opacity:0;transform:translateY(-26px) scale(1.6)}}
+/* quicklime pouring from the kiln chute while the truck loads */
+.iso .pour .fl{opacity:0}
+.iso .pour.on .fl{animation:pourDrop .5s linear infinite}
+.iso .pour.on .f1{animation-delay:.17s}.iso .pour.on .f2{animation-delay:.34s}
+@keyframes pourDrop{0%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(20px)}}
+/* excavator: slow idle, quick scoops while loading */
+.iso .exc-arm.scoop{animation:dig .48s ease-in-out infinite}
+/* fire glowing in the kiln mouths */
+.iso .glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{fill:#FF8A3D;opacity:.85}50%{fill:#FFC04D;opacity:1}}
+/* saffron flag */
+.iso .flagw{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(8deg) scaleX(.86)}}
+/* birds crossing the sky */
+.iso .bird{animation:fly 26s linear infinite}
+.iso .bd2{animation-delay:-1.2s}
+.iso .wing{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}
+@keyframes fly{0%{translate:-60px 0}100%{translate:760px -40px}}
+@keyframes flap{to{transform:scaleY(-.6)}}
+/* truck exhaust */
+.iso .ep{transform-box:fill-box;transform-origin:center;animation:exh .7s ease-out infinite}
+.iso .e1{animation-delay:.23s}.iso .e2{animation-delay:.46s}
+@keyframes exh{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-14px,-8px) scale(1.6)}}
+/* lab: bubbling flask and a window that lights up */
+.iso .bub{transform-box:fill-box;transform-origin:center;animation:bub 1.6s ease-in infinite;stroke:none!important}
+.iso .b1{animation-delay:.5s}.iso .b2{animation-delay:1s}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.iso .blink{animation:blink 4s steps(1) infinite}
+@keyframes blink{0%,60%{fill:#9CCBF2}61%,100%{fill:#FFE38A}}
+.iso .veh{will-change:transform}
 @media (prefers-reduced-motion:reduce){.iso *{animation:none!important}}
 /* top moving strip: light, so the first thing on screen is bright */
 .ticker-top{background:#FFF3D6;color:#2C3947;border-bottom:1px solid #F1DDAA}

@@ -205,17 +205,78 @@ def truck(load):
         s += f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.6" ry="5.4" fill="#2B3440"/><ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="1.8" ry="2.1" fill="#C9D1D9"/>'
     return s
 
-def label(x, y, z, num, text, cls, below=0):
-    """station name pill; with below>0 the pill hangs that many px under the anchor, stem pointing up"""
+def vehicle(kind, cls, A, B, off, hop=""):
+    """dumper truck with a tiltable bed and loads that appear one by one; JS moves it between A and B"""
+    ld = {
+        "stone": [(-.92, -.3, -.52, .05, 1.0, "stone"), (-.6, -.02, -.2, .32, .97, "stone"), (-.42, -.34, -.02, -.02, 1.06, "stone"), (-.2, .0, .16, .32, .96, "stone")],
+        "lime": [(-.92, -.3, -.55, .05, .98, "lime"), (-.6, -.02, -.22, .32, .96, "lime"), (-.45, -.34, -.05, -.02, 1.02, "lime"), (-.22, .0, .14, .32, .95, "lime")],
+        "bags": [(-.95, -.32, -.42, .3, 1.12, "lime"), (-.36, -.32, .17, .3, 1.12, "lime"), (-.66, -.3, -.12, .28, 1.5, "lime")],
+    }[kind]
+    bed = box(-1.0, -.38, .22, .25, .38, .72, "yellow")
+    bed += f'<polygon points="{pts((-.92,-.3,.72),(.17,-.3,.72),(.17,.3,.72),(-.92,.3,.72))}" fill="#C98A1E"/>'
+    items = []
+    for i, (x0, y0, x1, y1, z1, pal) in enumerate(ld):
+        z0 = .72 if z1 < 1.3 else 1.12
+        it = box(x0, y0, z0, x1, y1, z1, pal)
+        if kind == "bags":
+            band = ("#D9342D", "#3F6FC2", "#2F8A7E")[i]
+            it += f'<polygon points="{pts((x0,y1,z0+(z1-z0)*.3),(x1,y1,z0+(z1-z0)*.3),(x1,y1,z0+(z1-z0)*.7),(x0,y1,z0+(z1-z0)*.7))}" fill="{band}"/>'
+        items.append(f'<g class="ld" style="opacity:0">{local(it)}</g>')
+    px, py = at(-1.0, .38, .72)
+    o = [f'<g class="veh {cls}" data-kind="{kind}" data-ax="{A[0]:.1f}" data-ay="{A[1]:.1f}" data-bx="{B[0]:.1f}" data-by="{B[1]:.1f}" data-off="{off}" data-px="{px:.1f}" data-py="{py:.1f}" data-hop="{hop}" transform="translate({A[0]:.1f} {A[1]:.1f})">']
+    sx, sy = at(.0, .3, .05)
+    o.append(f'<ellipse cx="{sx:.1f}" cy="{sy+3:.1f}" rx="30" ry="9" fill="#13202E" opacity=".1"/>')
+    o.append(local(box(-1.05, -.4, .1, .9, .4, .2, "steel")))
+    o.append(f'<g class="tbed">{local(bed)}{"".join(items)}</g>')
+    o.append(local(box(.3, -.38, .22, .85, .38, 1.02, "coral") +
+                   box(.52, -.3, .62, .87, .3, .95, ("#CFE8FF", "#A9D2F5", "#BFE0FF")) +
+                   f'<polygon points="{pts((.86,-.25,.3),(.86,-.05,.3),(.86,-.05,.42),(.86,-.25,.42))}" fill="#FFF3B0"/>'))
+    for wx in (-.72, .55):
+        cx, cy = at(wx, .4, .16)
+        o.append(f'<g transform="translate({cx:.1f} {cy:.1f})"><g class="wheel"><ellipse rx="4.8" ry="5.6" fill="#2B3440"/><ellipse rx="2" ry="2.3" fill="#C9D1D9"/><path d="M0 -4.6V4.6" stroke="#C9D1D9" stroke-width="1"/></g></g>')
+    ex, ey = at(-1.05, -.3, .3)
+    o.append(f'<g class="exh" transform="translate({ex:.1f} {ey:.1f})" style="opacity:0">' + ''.join(f'<circle class="ep e{i}" r="{2.6 + i}" fill="#D7DDE3"/>' for i in range(3)) + '</g>')
+    o.append('</g>')
+    return "".join(o)
+
+def hopper(x0, y0, x1, y1, h, cls):
+    """steel intake hopper with a dust cloud that puffs when a truck tips into it"""
+    o = box(x0, y0, 0, x1, y1, h, ("#DCE2E8", "#B8C2CC", "#9AA6B2"))
+    o += f'<polygon points="{pts((x0+.07,y0+.07,h),(x1-.07,y0+.07,h),(x1-.07,y1-.07,h),(x0+.07,y1-.07,h))}" fill="#7D8995"/>'
+    cx, cy = P((x0 + x1) / 2, (y0 + y1) / 2, h)
+    o += f'<g class="dust {cls}" transform="translate({cx:.1f} {cy:.1f})">' + ''.join(f'<circle class="dp d{i}" cx="{(i-1.5)*6:.0f}" r="{5 + i % 2 * 2}" fill="#F4EFE6"/>' for i in range(4)) + '</g>'
+    return o
+
+def aak(x, y, s=1.0):
+    """aak (calotropis) bush, as at the foot of the kiln wall"""
+    bx, by = P(x, y, 0)
+    leaves = "".join(f'<ellipse cx="{dx*s:.1f}" cy="{dy*s:.1f}" rx="{3.2*s:.1f}" ry="{5.4*s:.1f}" transform="rotate({a} {dx*s:.1f} {dy*s:.1f})" fill="{c}"/>'
+                     for dx, dy, a, c in ((-5, -6, -35, "#93AE98"), (5, -7, 35, "#7F9C87"), (-3, -13, -15, "#A9C2AC"), (4, -15, 20, "#93AE98"), (0, -20, 0, "#B5CCB7"), (-7, -2, -60, "#7F9C87"), (7, -2, 60, "#93AE98")))
+    return f'<g class="aak" transform="translate({bx:.1f} {by:.1f})"><path d="M0 0V-18" stroke="#6E8A74" stroke-width="1.4"/>{leaves}<circle cx="2" cy="-21" r="1.6" fill="#E9D7F2"/></g>'
+
+def bird(x, y, s, cls):
+    return f'<g class="bird {cls}" transform="translate({x} {y}) scale({s})"><path class="wing" d="M-8 0Q-4 -5 0 0Q4 -5 8 0" fill="none" stroke="#34495E" stroke-width="1.8" stroke-linecap="round"/></g>'
+
+def label(x, y, z, num, text, cls, up=0, tilt=0):
+    """comic caption box with a numbered badge; up = extra stem length above the anchor"""
     sx, sy = P(x, y, z)
     import unicodedata
-    w = 32 + sum(0 if unicodedata.category(ch) == 'Mn' else (8.4 if ord(ch) > 0x900 else 7.6) for ch in text.replace('&amp;', '&'))
-    top = below if below else -26
-    stem = f'M0 0V{below}' if below else 'M0 0V14'
-    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in"><path d="{stem}" stroke="#13202E" stroke-width="1.4" stroke-dasharray="2 3"/>'
-            f'<rect x="{-w/2:.1f}" y="{top}" width="{w:.1f}" height="26" rx="13" fill="#fff" stroke="#13202E" stroke-width="1.5"/>'
-            f'<circle cx="{-w/2+13:.1f}" cy="{top+13}" r="9" fill="#13202E"/><text x="{-w/2+13:.1f}" y="{top+17}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
-            f'<text x="{-w/2+28:.1f}" y="{top+17.5}" font-size="13.5" font-weight="600" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g>')
+    w = 34 + sum(0 if unicodedata.category(ch) == 'Mn' else (8.4 if ord(ch) > 0x900 else 7.8) for ch in text.replace('&amp;', '&'))
+    top = -28 - up
+    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in"><path d="M0 0V{top+28}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/>'
+            f'<g transform="rotate({tilt} 0 {top+14})"><rect x="{-w/2+3:.1f}" y="{top+3}" width="{w:.1f}" height="28" rx="4" fill="#13202E"/>'
+            f'<rect x="{-w/2:.1f}" y="{top}" width="{w:.1f}" height="28" rx="4" fill="#FFF0A8" stroke="#13202E" stroke-width="2"/>'
+            f'<circle cx="{-w/2+14:.1f}" cy="{top+14}" r="9.5" fill="#D9342D" stroke="#13202E" stroke-width="1.5"/><text x="{-w/2+14:.1f}" y="{top+18.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
+            f'<text x="{-w/2+29:.1f}" y="{top+19}" font-size="14" font-weight="700" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g></g>')
+
+def burst(x, y, text, cls, r=26):
+    """comic sound-effect starburst (hidden until the script pops it)"""
+    pts_ = []
+    for k in range(20):
+        a = math.pi * k / 10; rr = r if k % 2 == 0 else r * .66
+        pts_.append(f"{math.cos(a) * rr * 1.25:.1f},{math.sin(a) * rr * .85:.1f}")
+    return (f'<g class="fx {cls}" transform="translate({x:.1f} {y:.1f})"><g class="fx-in"><polygon points="{" ".join(pts_)}" fill="#FFE38A" stroke="#13202E" stroke-width="1.8" stroke-linejoin="round"/>'
+            f'<text y="5" font-size="13" font-weight="800" font-style="italic" fill="#D9342D" text-anchor="middle" font-family="Jost,Hind,system-ui,sans-serif" stroke="#13202E" stroke-width=".4">{text}</text></g></g>')
 
 def ell(cx, cy, z, r):
     X, Y = P(cx, cy, z); return X, Y, r * S * 1.2247, r * S * .7071
@@ -240,7 +301,7 @@ def round_kiln(cx, cy, r, h, cls):
     # kiln mouth above the platform
     _, Ym, _, _ = ell(cx, cy, h, r * .78)
     o.append(f'<path d="M{X-rx*.78:.1f} {Ym:.1f}L{X-rx*.78:.1f} {Yp:.1f}A{rx*.78:.1f} {ry*.78:.1f} 0 0 0 {X+rx*.78:.1f} {Yp:.1f}L{X+rx*.78:.1f} {Ym:.1f}Z" fill="#D6B48A"/>')
-    o.append(f'<ellipse cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.78:.1f}" ry="{ry*.78:.1f}" fill="#E8D2B0"/><ellipse cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.45:.1f}" ry="{ry*.45:.1f}" fill="#7A5A3E"/>')
+    o.append(f'<ellipse cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.78:.1f}" ry="{ry*.78:.1f}" fill="#E8D2B0"/><ellipse cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.45:.1f}" ry="{ry*.45:.1f}" fill="#7A5A3E"/><ellipse class="glow" cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.34:.1f}" ry="{ry*.34:.1f}" fill="#FF8A3D"/>')
     # railing: posts on the front half, rail ring
     rail = .42 * S
     for k in range(9):
@@ -283,6 +344,7 @@ def chain_scene(lab):
     GAPS = ((3.5, 1.1), (8.9, .8), (11.6, .7), (15.5, .7))
     o = ['<svg class="iso chain" viewBox="-92 62 834 545" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
     o.append('<circle cx="680" cy="128" r="58" fill="#FFF7D6" opacity=".8" class="sun-halo"/><circle class="sun" cx="680" cy="128" r="37" fill="#FFE38A"/>')
+    o.append(bird(120, 150, 1, "bd1") + bird(150, 140, .8, "bd2"))
     o.append(cloud(30, 120, .8, "cl cl1") + cloud(430, 100, .65, "cl cl2") + cloud(720, 250, .55, "cl cl3"))
     o.append(island(-.6, -.6, 18.3, 4.2, -1.3, 0, depth=1.3))
     # road along the front
@@ -308,36 +370,42 @@ def chain_scene(lab):
     for (cx, cy, r, h, cls) in (KA, KB):
         o.append(round_kiln(cx, cy, r, h, cls))
     o.append('</g>')
+    fx_, fy_ = P(KA[0] + .62, KA[1] + .62, KA[3] - .2)
+    o.append(f'<g transform="translate({fx_:.1f} {fy_:.1f})"><path d="M0 0V-30" stroke="#6B4B33" stroke-width="1.6"/><path class="flagw" d="M0 -30L15 -25.5L0 -21Z" fill="#F28C28"/></g>')
     # skip-hoist truss feeding stone to the top of kiln 1, with stones riding up
-    B, T = (3.9, 2.75, 0.0), (5.55, 1.95, KA[3] - .05)
+    B, T = (4.2, 2.6, 0.45), (5.55, 1.95, KA[3] - .05)
     o.append(truss(B, T))
     b0, t0 = P(B[0], B[1] - .2, B[2] + .15), P(T[0], T[1] - .2, T[2] + .15)
     lift = f'M{b0[0]:.1f} {b0[1]:.1f}L{t0[0]:.1f} {t0[1]:.1f}'
     for i in range(3):
         o.append(f'<rect x="-4" y="-4" width="8" height="7" rx="1.5" fill="#EFEAE0" stroke="#A89C88" stroke-width=".8"><animateMotion path="{lift}" dur="3.6s" begin="{-i * 1.2:.1f}s" repeatCount="indefinite"/></rect>')
-    # conveyor from kilns up into the hydrator
-    a0, a1 = (8.4, 2.0, .25), (9.7, 2.0, 1.7)
-    o.append(f'<polygon points="{pts((8.4,1.8,.25),(9.7,1.8,1.7),(9.7,2.2,1.7),(8.4,2.2,.25))}" fill="#5D6873"/>')
-    o.append(f'<polygon points="{pts((8.4,2.2,.25),(9.7,2.2,1.7),(9.7,2.2,1.55),(8.4,2.2,.1))}" fill="#3F4852"/>')
-    for t in (.25, .7):
-        x, z = 8.4 + 1.3 * t, .25 + 1.45 * t
-        lx, ly = P(x, 2.2, z); bx_, by_ = P(x, 2.2, 0)
-        o.append(f'<path d="M{lx:.1f} {ly:.1f}V{by_:.1f}" stroke="#4C5762" stroke-width="2"/>')
-    p0, p1 = P(*a0), P(8.4 + 1.3, 2.0, 1.75)
-    belt = f'M{p0[0]:.1f} {p0[1] - 3:.1f}L{p1[0]:.1f} {p1[1] - 3:.1f}'
-    for i in range(4):
-        o.append(f'<rect class="lump" x="-3.5" y="-3.5" width="7" height="6" rx="1.5" fill="#fff" stroke="#BFC8D2" stroke-width=".8">'
-                 f'<animateMotion path="{belt}" dur="2.8s" begin="{-i * .7:.2f}s" repeatCount="indefinite"/></rect>')
+    # quicklime chute from the foot of kiln 2 out over the road
+    o.append(f'<polygon points="{pts((7.42,1.7,1.0),(7.78,1.7,1.0),(7.78,3.0,.92),(7.42,3.0,.92))}" fill="#8E9AA6"/>')
+    o.append(f'<polygon points="{pts((7.42,3.0,.92),(7.78,3.0,.92),(7.78,3.0,.82),(7.42,3.0,.82))}" fill="#4C5762"/>')
+    for yy in (2.3, 2.85):
+        u, v = P(7.6, yy, .97); _, w_ = P(7.6, yy, 0)
+        o.append(f'<path d="M{u:.1f} {v:.1f}V{w_:.1f}" stroke="#66727E" stroke-width="2"/>')
+    cx_, cy_ = P(7.6, 3.05, .85)
+    o.append(f'<g class="pour" transform="translate({cx_:.1f} {cy_:.1f})">' + ''.join(f'<rect class="fl f{i}" x="-2.5" y="0" width="5" height="4.5" rx="1.2" fill="#fff" stroke="#BFC8D2" stroke-width=".6"/>' for i in range(3)) + '</g>')
+    # aak bushes along the stone wall, as in the photo
+    for xx, sc in ((4.75, 1.0), (5.3, .8), (6.55, .95), (8.35, .85)):
+        o.append(aak(xx, 2.15, sc))
+    # hoppers where the trucks tip their loads
+    o.append(hopper(3.95, 2.4, 4.45, 2.92, .5, "dh"))
     # 3 hydrator with water tank and steam
     o.append('<g class="hydrator" tabindex="0" role="button" aria-label="' + lab["hydrator"] + '">')
     o.append(box(9.7, .3, 0, 11.4, 2.3, 2.0, "teal"))
     o.append(f'<polygon points="{pts((11.4,.7,.6),(11.4,1.3,.6),(11.4,1.3,1.4),(11.4,.7,1.4))}" fill="#3E8F85"/>')
-    o.append(f'<polygon points="{pts((10.0,2.3,.5),(11.1,2.3,.5),(11.1,2.3,.9),(10.0,2.3,.9))}" fill="#E6FAF7" opacity=".85"/>')
+    dm = [(10.95, 2.3, 1.55), (11.15, 2.3, 1.3), (10.95, 2.3, 1.05), (10.75, 2.3, 1.3)]
+    o.append(f'<polygon points="{pts(*dm)}" fill="#D9342D"/>')
+    o.append(f'<polygon points="{pts((10.95,2.3,1.42),(11.05,2.3,1.3),(10.95,2.3,1.18),(10.85,2.3,1.3))}" fill="#fff"/>')
+    o.append(f'<polygon points="{pts((9.95,2.3,.45),(10.55,2.3,.45),(10.55,2.3,.85),(9.95,2.3,.85))}" fill="#E6FAF7" opacity=".85"/>')
     o.append(box(9.9, .5, 2.0, 10.8, 1.4, 2.75, "sky"))
     o.append(box(9.85, .45, 2.75, 10.85, 1.45, 2.85, "lime"))
     sx, sy = P(11.0, 1.8, 2.05)
     o.append(f'<g class="smoke steam" transform="translate({sx:.1f} {sy:.1f})">' + ''.join(f'<circle class="puff p{i}" r="{5 + i * 1.6}" fill="#fff"/>' for i in range(3)) + '</g>')
     o.append('</g>')
+    o.append(hopper(10.05, 2.38, 10.6, 2.92, .55, "dq"))
     # 5 our lab: hydroxyapatite made from our own lime (forward integration)
     L = 15.7
     # lime feed pipe along the back, from the hydrator to the lab, with flowing dots
@@ -352,12 +420,12 @@ def chain_scene(lab):
     o.append('<g class="lab" tabindex="0" role="button" aria-label="' + lab["lab"] + '">')
     o.append(box(L, -.6, 0, L + 1.9, 1.5, 1.6, ("#FFFFFF", "#E9EFF5", "#D3DDE7")))
     for k in range(4):
-        o.append(f'<polygon points="{pts((L+1.9,-.35+k*.47,.55),(L+1.9,-.05+k*.47,.55),(L+1.9,-.05+k*.47,1.15),(L+1.9,-.35+k*.47,1.15))}" fill="#9CCBF2"/>')
+        o.append(f'<polygon class="{"blink" if k == 2 else ""}" points="{pts((L+1.9,-.35+k*.47,.55),(L+1.9,-.05+k*.47,.55),(L+1.9,-.05+k*.47,1.15),(L+1.9,-.35+k*.47,1.15))}" fill="#9CCBF2"/>')
     for k in range(3):
         o.append(f'<polygon points="{pts((L+.2+k*.57,1.5,.55),(L+.55+k*.57,1.5,.55),(L+.55+k*.57,1.5,1.15),(L+.2+k*.57,1.5,1.15))}" fill="#B9DAF5"/>')
     o.append(box(L - .05, -.65, 1.6, L + 1.95, 1.55, 1.74, ("#3E9A8E", "#2F7F75", "#25685F")))
     fx, fy = P(L + .95, .45, 1.74)
-    o.append(f'<g transform="translate({fx:.1f} {fy:.1f})"><path d="M-3.5 -18V-10L-11 3H11L3.5 -10V-18Z" fill="#fff" stroke="#13202E" stroke-width="1.7" stroke-linejoin="round"/><path d="M-7.8 -2H7.8L11 3H-11Z" fill="#7FD0C5"/></g>')
+    o.append(f'<g transform="translate({fx:.1f} {fy:.1f})"><path d="M-3.5 -18V-10L-11 3H11L3.5 -10V-18Z" fill="#fff" stroke="#13202E" stroke-width="1.7" stroke-linejoin="round"/><path d="M-7.8 -2H7.8L11 3H-11Z" fill="#7FD0C5"/><circle class="bub b0" cx="-2" cy="-4" r="1.6" fill="#fff"/><circle class="bub b1" cx="2.5" cy="-5" r="1.2" fill="#fff"/><circle class="bub b2" cx="0" cy="-3" r="1" fill="#fff"/></g>')
     o.append('</g>')
     cx, cy = P(L + .95, .45, 3.9)
     o.append(f'<g class="crystal-wrap" tabindex="0" role="button" aria-label="Hydroxyapatite" transform="translate({cx:.1f} {cy:.1f})"><g class="crystal"><g class="crystal-tw">{crystal(0, 0, 18, 30)}</g></g></g>')
@@ -371,15 +439,19 @@ def chain_scene(lab):
         o.append(f'<polygon points="{pts((x0,y1,h*.3),(x1,y1,h*.3),(x1,y1,h*.7),(x0,y1,h*.7))}" fill="{band}"/>')
         o.append(f'<polygon points="{pts((x1,y0,h*.3),(x1,y1,h*.3),(x1,y1,h*.7),(x1,y0,h*.7))}" fill="{band}" opacity=".75"/>')
     o.append('</g>')
-    # vehicles on the road (loop like a film)
-    def road_path(xa, xb):
-        a, b = P(xa, 3.35, 0), P(xb, 3.35, 0); return f'M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}'
-    o.append(f'<g class="truck t1" opacity="0">{truck("stone")}<animateMotion path="{road_path(2.6, 7.4)}" dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/>'
-             f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.74;.82;1" dur="6s" repeatCount="indefinite"/></g>')
-    o.append(f'<g class="truck t2" opacity="0">{truck("bags")}<animateMotion path="{road_path(11.4, 18.8)}" dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;.2;1" calcMode="linear"/>'
-             f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="6s" begin="2.6s" repeatCount="indefinite"/></g>')
+    # vehicles: a short film driven by the page script (load, drive, tip, return)
+    R = lambda x: P(x, 3.35, 0)
+    o.append(vehicle("stone", "v1", R(2.85), R(4.95), 0, "dh"))
+    o.append(vehicle("lime", "v2", R(8.0), R(11.15), 6, "dq"))
+    o.append(vehicle("bags", "v3", R(13.6), R(18.2), 3))
     # station labels
-    o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1") + label(6.6, 1.1, 4.7, 2, lab["kilns"], "l2") +
-             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3") + label(13.6, 2.05, .45, 4, lab["bagging"], "l4", below=74) + label(16.65, .45, 5.4, 5, lab["lab"], "l5"))
+    # comic sound effects, popped by the script at the right moments
+    hx, hy = P(4.2, 2.66, 1.4); qx, qy = P(10.3, 2.65, 1.5); vx, vy = P(3.4, 3.6, 1.6); zx, zy = P(17.2, 3.6, 1.4)
+    fxw = lab.get("fx", {"thud": "Thud!", "vroom": "Vroom!", "zoom": "Zoom!"})
+    o.append(burst(hx - 18, hy - 10, fxw["thud"], "fx-thud1") + burst(qx - 14, qy - 12, fxw["thud"], "fx-thud2") +
+             burst(vx, vy, fxw["vroom"], "fx-vroom") + burst(zx, zy, fxw["zoom"], "fx-zoom"))
+    o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1", tilt=-2) + label(6.6, 1.1, 4.7, 2, lab["kilns"], "l2", tilt=2) +
+             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3", tilt=-2) + label(13.6, 1.75, .95, 4, lab["bagging"], "l4", up=40, tilt=2) +
+             label(16.65, .45, 5.4, 5, lab["lab"], "l5", tilt=-2))
     o.append('</svg>')
     return "".join(o)
