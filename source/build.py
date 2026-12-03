@@ -646,7 +646,7 @@ def iso_hero(copy_html, tips):
     tiles = "".join(f'<button type="button" class="gtile g{g}" data-g="{g}">{g}</button>' for g in ("92", "90", "85", "80"))
     return (f'<section class="hero hero-iso" data-tips="{_h.escape(json.dumps(tips, ensure_ascii=False))}"><div class="iso-pin"><div class="wrap hero-grid">'
             f'<div class="hero-copy">{copy_html}</div>'
-            f'<div class="hero-world">{chain_scene(tips["st"])}<div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
+            f'<div class="hero-world">{chain_scene(tips["st"])}<ol class="st-key">{"".join(f"<li><b>{i}</b>{tips['st'][k]}</li>" for i, k in enumerate(("mine", "kilns", "hydrator", "bagging", "lab"), 1))}</ol><div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
             f'</div></div></section>{ISO_JS}')
 
 

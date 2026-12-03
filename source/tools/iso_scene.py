@@ -257,17 +257,22 @@ def aak(x, y, s=1.0):
 def bird(x, y, s, cls):
     return f'<g class="bird {cls}" transform="translate({x} {y}) scale({s})"><path class="wing" d="M-8 0Q-4 -5 0 0Q4 -5 8 0" fill="none" stroke="#34495E" stroke-width="1.8" stroke-linecap="round"/></g>'
 
-def label(x, y, z, num, text, cls, up=0, tilt=0):
-    """comic caption box with a numbered badge; up = extra stem length above the anchor"""
+def label(x, y, z, num, text, cls, up=0, tilt=0, dx=0, dy=None):
+    """comic caption box with a numbered badge. The pill sits above the anchor (up = extra stem),
+    or at an offset (dx, dy = pill centre) with a dotted pointer. Phones show only a badge."""
     sx, sy = P(x, y, z)
     import unicodedata
     w = 34 + sum(0 if unicodedata.category(ch) == 'Mn' else (8.4 if ord(ch) > 0x900 else 7.8) for ch in text.replace('&amp;', '&'))
-    top = -28 - up
-    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in"><path d="M0 0V{top+28}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/>'
-            f'<g transform="rotate({tilt} 0 {top+14})"><rect x="{-w/2+3:.1f}" y="{top+3}" width="{w:.1f}" height="28" rx="4" fill="#13202E"/>'
-            f'<rect x="{-w/2:.1f}" y="{top}" width="{w:.1f}" height="28" rx="4" fill="#FFF0A8" stroke="#13202E" stroke-width="2"/>'
-            f'<circle cx="{-w/2+14:.1f}" cy="{top+14}" r="9.5" fill="#D9342D" stroke="#13202E" stroke-width="1.5"/><text x="{-w/2+14:.1f}" y="{top+18.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
-            f'<text x="{-w/2+29:.1f}" y="{top+19}" font-size="14" font-weight="700" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g></g>')
+    cy = -14 - up if dy is None else dy
+    top = cy - 14
+    stem_end = (dx, cy + 14) if dy is None or dy < 0 else (dx, top)
+    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in">'
+            f'<g class="badge"><path d="M0 0V-6" stroke="#13202E" stroke-width="1.6"/><circle cx="0" cy="-19" r="13" fill="#D9342D" stroke="#13202E" stroke-width="2"/><text x="0" y="-13.5" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text></g>'
+            f'<g class="cap"><path d="M0 0L{stem_end[0]:.1f} {stem_end[1]:.1f}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/><circle r="2.6" fill="#13202E"/>'
+            f'<g transform="rotate({tilt} {dx} {cy})"><rect x="{dx-w/2+3:.1f}" y="{top+3}" width="{w:.1f}" height="28" rx="4" fill="#13202E"/>'
+            f'<rect x="{dx-w/2:.1f}" y="{top}" width="{w:.1f}" height="28" rx="4" fill="#FFF0A8" stroke="#13202E" stroke-width="2"/>'
+            f'<circle cx="{dx-w/2+14:.1f}" cy="{cy}" r="9.5" fill="#D9342D" stroke="#13202E" stroke-width="1.5"/><text x="{dx-w/2+14:.1f}" y="{cy+4.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
+            f'<text x="{dx-w/2+29:.1f}" y="{cy+5}" font-size="14" font-weight="700" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g></g></g>')
 
 def burst(x, y, text, cls, r=26):
     """comic sound-effect starburst (hidden until the script pops it)"""
@@ -451,7 +456,7 @@ def chain_scene(lab):
     o.append(burst(hx - 18, hy - 10, fxw["thud"], "fx-thud1") + burst(qx - 14, qy - 12, fxw["thud"], "fx-thud2") +
              burst(vx, vy, fxw["vroom"], "fx-vroom") + burst(zx, zy, fxw["zoom"], "fx-zoom"))
     o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1", tilt=-2) + label(6.6, 1.1, 4.7, 2, lab["kilns"], "l2", tilt=2) +
-             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3", tilt=-2) + label(13.6, 1.75, .95, 4, lab["bagging"], "l4", up=40, tilt=2) +
+             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3", tilt=-2) + label(13.2, 2.1, .5, 4, lab["bagging"], "l4", tilt=2, dx=-120, dy=92) +
              label(16.65, .45, 5.4, 5, lab["lab"], "l5", tilt=-2))
     o.append('</svg>')
     return "".join(o)
