@@ -806,20 +806,25 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
         alts = ""
     desc = meta_desc(desc)
     ld = [ORG_LD, LOCAL_BUSINESS_LD] + ([WEBSITE_LD] if path == "" and lang == "en" else []) + (extra_ld if isinstance(extra_ld, list) else [extra_ld] if extra_ld else [])
-    if lang == "en" and path and not path.endswith(".html") and not noindex:
-        # BreadcrumbList for inner pages; the home page is the first crumb everywhere
-        known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
-                 "documents": "Documents", "about": "About & quality", "contact": "Contact"}
-        if path.startswith("industries/"):
-            slug = path.rsplit("/", 1)[-1]
-            crumb_name = "Industries › " + IND_CONTENT[slug]["title"] if slug in IND_CONTENT else "Industries"
-        elif path == "industries":
-            crumb_name = "Industries"
+    if path and path not in ("hi",) and not path.endswith(".html") and not noindex:
+        # BreadcrumbList: Home > (Industries >) page, in the page's own language
+        import html as _hm
+        if lang == "hi":
+            home_n, home_u, ind_n, ind_u = "मुख्य पृष्ठ", SITE + "/hi/", "उद्योग", SITE + "/hi/industries/"
+            own = _hm.unescape(title.split("|")[0]).strip()
         else:
-            crumb_name = known.get(path, path.title())
+            home_n, home_u, ind_n, ind_u = "Home", SITE + "/", "Industries", SITE + "/industries/"
+            known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
+                     "documents": "Documents", "about": "About & quality", "contact": "Contact", "calendar": "2027 calendar",
+                     "industries": "Industries"}
+            slug = path.rsplit("/", 1)[-1]
+            own = IND_CONTENT[slug]["title"] if path.startswith("industries/") and slug in IND_CONTENT else known.get(path, path.title())
+        items = [(home_n, home_u)]
+        if "industries/" in path:
+            items.append((ind_n, ind_u))
+        items.append((own, SITE + "/" + path + "/"))
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": crumb_name, "item": SITE + "/" + path + "/"}]})
+            {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]})
     html = f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -2225,8 +2230,17 @@ def extras():
             "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + (
         ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
         if HINDI_READY else [])
-    items = "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" for u in urls)
-    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n', encoding="utf-8")
+    pairs = {(k + "/" if k else ""): v for k, v in HI_ALT.items()}
+    pairs.update({"industries/": "hi/industries/"}); pairs.update({f"industries/{s}/": f"hi/industries/{s}/" for s in IND_ORDER})
+    rev = {v: k for k, v in pairs.items()}
+    def alt_links(u):
+        en, hi_ = (u, pairs.get(u)) if u in pairs else (rev.get(u), u) if u in rev else (None, None)
+        if not (en is not None and hi_ and HINDI_READY):
+            return ""
+        return (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/{en}"/><xhtml:link rel="alternate" hreflang="hi" href="{SITE}/{hi_}"/>'
+                f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{en}"/>')
+    items = "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod>{alt_links(u)}</url>" for u in urls)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{items}</urlset>\n', encoding="utf-8")
 
 
 if __name__ == "__main__":
