@@ -204,25 +204,22 @@ def truck(load):
         s += f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.6" ry="5.4" fill="#2B3440"/><ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="1.8" ry="2.1" fill="#C9D1D9"/>'
     return s
 
-def vehicle(kind, cls, A, B, off, hop=""):
+def vehicle(kind, cls, A, B, off, hop="", sc=1.0):
     """dumper truck with a tiltable bed and loads that appear one by one; JS moves it between A and B"""
     ld = {
         "stone": [(-.92, -.3, -.52, .05, 1.0, "stone"), (-.6, -.02, -.2, .32, .97, "stone"), (-.42, -.34, -.02, -.02, 1.06, "stone"), (-.2, .0, .16, .32, .96, "stone")],
         "lime": [(-.92, -.3, -.55, .05, .98, "lime"), (-.6, -.02, -.22, .32, .96, "lime"), (-.45, -.34, -.05, -.02, 1.02, "lime"), (-.22, .0, .14, .32, .95, "lime")],
-        "bags": [(-.95, -.32, -.42, .3, 1.12, "lime"), (-.36, -.32, .17, .3, 1.12, "lime"), (-.66, -.3, -.12, .28, 1.5, "lime")],
+        "bags": [(-.93, -.29, -.39, .29, 1.32, "lime"), (-.33, -.29, .21, .29, 1.32, "lime")],
     }[kind]
     bed = box(-1.0, -.38, .22, .25, .38, .72, "yellow")
     bed += f'<polygon points="{pts((-.92,-.3,.72),(.17,-.3,.72),(.17,.3,.72),(-.92,.3,.72))}" fill="#C98A1E"/>'
     items = []
     for i, (x0, y0, x1, y1, z1, pal) in enumerate(ld):
-        z0 = .72 if z1 < 1.3 else 1.12
-        it = box(x0, y0, z0, x1, y1, z1, pal)
-        if kind == "bags":
-            band = ("#D9342D", "#3F6FC2", "#2F8A7E")[i]
-            it += f'<polygon points="{pts((x0,y1,z0+(z1-z0)*.3),(x1,y1,z0+(z1-z0)*.3),(x1,y1,z0+(z1-z0)*.7),(x0,y1,z0+(z1-z0)*.7))}" fill="{band}"/>'
+        z0 = .72
+        it = jumbo(x0, y0, z0, x1, y1, z1, ("#3F6FC2", "#D9342D")[i]) if kind == "bags" else box(x0, y0, z0, x1, y1, z1, pal)
         items.append(f'<g class="ld" style="opacity:0">{local(it)}</g>')
     px, py = at(-1.0, .38, .72)
-    o = [f'<g class="veh {cls}" data-kind="{kind}" data-ax="{A[0]:.1f}" data-ay="{A[1]:.1f}" data-bx="{B[0]:.1f}" data-by="{B[1]:.1f}" data-off="{off}" data-px="{px:.1f}" data-py="{py:.1f}" data-hop="{hop}" transform="translate({A[0]:.1f} {A[1]:.1f})">']
+    o = [f'<g class="veh {cls}" data-kind="{kind}" data-ax="{A[0]:.1f}" data-ay="{A[1]:.1f}" data-bx="{B[0]:.1f}" data-by="{B[1]:.1f}" data-off="{off}" data-px="{px:.1f}" data-py="{py:.1f}" data-hop="{hop}" transform="translate({A[0]:.1f} {A[1]:.1f})">', f'<g transform="scale({sc})">']
     sx, sy = at(.0, .3, .05)
     o.append(f'<ellipse cx="{sx:.1f}" cy="{sy+3:.1f}" rx="30" ry="9" fill="#13202E" opacity=".1"/>')
     o.append(local(box(-1.05, -.4, .1, .9, .4, .2, "steel")))
@@ -235,8 +232,19 @@ def vehicle(kind, cls, A, B, off, hop=""):
         o.append(f'<g transform="translate({cx:.1f} {cy:.1f})"><g class="wheel"><ellipse rx="4.8" ry="5.6" fill="#2B3440"/><ellipse rx="2" ry="2.3" fill="#C9D1D9"/><path d="M0 -4.6V4.6" stroke="#C9D1D9" stroke-width="1"/></g></g>')
     ex, ey = at(-1.05, -.3, .3)
     o.append(f'<g class="exh" transform="translate({ex:.1f} {ey:.1f})" style="opacity:0">' + ''.join(f'<circle class="ep e{i}" r="{2.6 + i}" fill="#D7DDE3"/>' for i in range(3)) + '</g>')
-    o.append('</g>')
+    o.append('</g></g>')
     return "".join(o)
+
+def jumbo(x0, y0, z0, x1, y1, z1, strap="#3F6FC2"):
+    """jumbo (FIBC) bag: white block, slightly rounded top, four lifting loops and a coloured band"""
+    o = box(x0, y0, z0, x1, y1, z1, "lime")
+    h = z1 - z0
+    o += f'<polygon points="{pts((x0,y1,z0+h*.55),(x1,y1,z0+h*.55),(x1,y1,z0+h*.68),(x0,y1,z0+h*.68))}" fill="{strap}"/>'
+    o += f'<polygon points="{pts((x1,y0,z0+h*.55),(x1,y1,z0+h*.55),(x1,y1,z0+h*.68),(x1,y0,z0+h*.68))}" fill="{strap}" opacity=".8"/>'
+    for (lx, ly) in ((x0 + .08, y1 - .08), (x1 - .08, y1 - .08), (x1 - .08, y0 + .08)):
+        a = P(lx, ly, z1); b = P(lx, ly, z1 + .14)
+        o += f'<path d="M{a[0]-3:.1f} {a[1]:.1f}Q{b[0]:.1f} {b[1]-4:.1f} {a[0]+3:.1f} {a[1]:.1f}" fill="none" stroke="{strap}" stroke-width="2"/>'
+    return o
 
 def hopper(x0, y0, x1, y1, h, cls):
     """steel intake hopper with a dust cloud that puffs when a truck tips into it"""
@@ -347,11 +355,11 @@ def chain_scene(lab):
     """lab: dict with keys mine, kilns, hydrator, bagging, lab (station names)"""
     global OX, OY, GAPS
     OX, OY = 150.0, 170.0
-    GAPS = ((3.5, 1.4), (9.2, 1.3), (11.6, 2.7), (15.5, 1.6))
-    o = ['<svg class="iso chain" viewBox="12 22 852 636" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
-    o.append('<circle cx="806" cy="130" r="56" fill="#FFF7D6" opacity=".8" class="sun-halo"/><circle class="sun" cx="806" cy="130" r="36" fill="#FFE38A"/>')
+    GAPS = ((3.5, 1.4), (9.2, 1.3), (15.5, 1.6))
+    o = ['<svg class="iso chain" viewBox="12 22 772 626" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
+    o.append('<circle cx="726" cy="96" r="52" fill="#FFF7D6" opacity=".8" class="sun-halo"/><circle class="sun" cx="726" cy="96" r="33" fill="#FFE38A"/>')
     o.append(bird(160, 160, 1, "bd1") + bird(190, 150, .8, "bd2"))
-    o.append(cloud(640, 160, .7, "cl cl1") + cloud(480, 110, .65, "cl cl2") + cloud(830, 270, .55, "cl cl3"))
+    o.append(cloud(640, 160, .7, "cl cl1") + cloud(480, 110, .65, "cl cl2") + cloud(745, 250, .5, "cl cl3"))
     o.append(island(-.6, -.6, 18.3, 4.2, -1.3, 0, depth=1.3))
     # road along the front
     o.append(f'<polygon points="{pts((2.4,2.95,0),(18.3,2.95,0),(18.3,3.75,0),(2.4,3.75,0))}" fill="#EBD3A6"/>')
@@ -435,21 +443,48 @@ def chain_scene(lab):
     o.append('</g>')
     cx, cy = P(L + .95, .45, 3.9)
     o.append(f'<g class="crystal-wrap stn" data-st="lab" tabindex="0" role="button" aria-label="Hydroxyapatite" transform="translate({cx:.1f} {cy:.1f})"><g class="crystal"><g class="crystal-tw">{crystal(0, 0, 18, 30)}</g></g></g>')
-    # 4 bagging: sacks in the four grade colours, and a signboard with the grades
-    _c = P(13.6, 1.9, .5); o.append(f'<g class="bagging stn" data-st="bagging" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["bagging"]}">')
-    GR = (("92", "#D9342D"), ("90", "#C46A12"), ("85", "#2F8A7E"), ("80", "#3F6FC2"))
-    for i, (g, band) in enumerate(GR):
-        x, y, z, w, h = 12.2 + i * .95, 1.75, 0, .66, .82
-        x0, y0, x1, y1 = x - w / 2, y - w / 2, x + w / 2, y + w / 2
-        o.append(box(x0, y0, z, x1, y1, z + h, "lime"))
-        o.append(f'<polygon points="{pts((x0,y1,h*.3),(x1,y1,h*.3),(x1,y1,h*.7),(x0,y1,h*.7))}" fill="{band}"/>')
-        o.append(f'<polygon points="{pts((x1,y0,h*.3),(x1,y1,h*.3),(x1,y1,h*.7),(x1,y0,h*.7))}" fill="{band}" opacity=".75"/>')
+    # 4 packing: an open shed built onto the side of the hydrated lime plant, and a gantry crane
+    _c = P(13.4, 1.9, .9); o.append(f'<g class="bagging stn" data-st="bagging" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["bagging"]}">')
+    TL = ("#E4F6F3", "#B8E4DE", "#9FD3CB")
+    o.append(box(11.4, .3, 0, 13.3, 2.3, .07, "stone"))                    # shed floor, flush with the plant wall
+    o.append(box(11.4, .3, .07, 13.3, .42, 1.45, TL))                       # back wall
+    o.append(f'<polygon points="{pts((11.55,.42,.75),(11.95,.42,.75),(11.95,.42,1.2),(11.55,.42,1.2))}" fill="#3E8F85" opacity=".0"/>')
+    # bag chute from the plant into the shed
+    o.append(f'<polygon points="{pts((11.4,1.0,1.3),(11.9,1.0,1.0),(11.9,1.35,1.0),(11.4,1.35,1.3))}" fill="#8E9AA6"/>')
+    for (bx, by, st_) in ((11.9, .85, "#3F6FC2"), (12.6, .85, "#D9342D"), (11.9, 1.55, "#2F8A7E"), (12.6, 1.55, "#3F6FC2")):
+        o.append(jumbo(bx - .29, by - .29, .07, bx + .29, by + .29, .72, st_))
+    o.append(jumbo(11.95 - .29, .85 - .29, .72, 11.95 + .29, .85 + .29, 1.3, "#D9342D"))
+    for (px_, py_) in ((13.22, 2.22), (11.48, 2.22)):                         # roof posts
+        o.append(box(px_ - .05, py_ - .05, .07, px_ + .05, py_ + .05, 1.5, "steel"))
+    o.append(box(11.35, .25, 1.5, 13.38, 2.38, 1.62, ("#3E9A8E", "#2F7F75", "#25685F")))   # canopy, same green as the plant
+    o.append(f'<polygon points="{pts((11.35,2.38,1.5),(13.38,2.38,1.5),(13.38,2.38,1.42),(11.35,2.38,1.42))}" fill="#D9342D"/>')
     o.append('</g>')
+    CX0, CX1, CY0, CY1, CZ = 13.55, 14.75, .9, 4.05, 2.75
+    # ready bag waiting under the crane
+    PK = (14.15, 1.45)
+    o.append(f'<g class="cr-ready">{jumbo(PK[0] - .3, PK[1] - .3, .07, PK[0] + .3, PK[1] + .3, .82, "#2F8A7E")}</g>')
+    o.append(box(PK[0] - .38, PK[1] - .38, 0, PK[0] + .38, PK[1] + .38, .07, ("#C9A16E", "#A9814E", "#8F6B3E")))
     # vehicles: a short film driven by the page script (load, drive, tip, return)
     R = lambda x: P(x, 3.35, 0)
     o.append(vehicle("stone", "v1", R(2.85), R(4.95), 0, "dh"))
     o.append(vehicle("lime", "v2", R(8.0), R(11.15), 6, "dq"))
-    o.append(vehicle("bags", "v3", R(13.6), R(18.2), 3))
+    o.append(vehicle("bags", "v3", R(14.65), R(20.5), 3, sc=1.35))
+    # gantry crane over the loading bay
+    o.append('<g class="crane">')
+    for xx in (CX0, CX1):
+        for yy in (CY0, CY1):
+            o.append(box(xx - .06, yy - .06, 0, xx + .06, yy + .06, CZ, ("#FFD46A", "#E8B13A", "#C9922A")))
+        o.append(box(xx - .07, CY0 - .07, CZ, xx + .07, CY1 + .07, CZ + .16, ("#FFD46A", "#E8B13A", "#C9922A")))
+    o.append('</g>')
+    B0 = P(14.0, 0, 0); ex_ = [P(15.0, 0, 0)[i] - B0[i] for i in (0, 1)]; ey_ = [P(14.0, 1, 0)[i] - B0[i] for i in (0, 1)]; ez_ = [P(14.0, 0, 1)[i] - B0[i] for i in (0, 1)]
+    o.append(f'<g class="crane-move" data-b="{B0[0]:.2f},{B0[1]:.2f}" data-ex="{ex_[0]:.3f},{ex_[1]:.3f}" data-ey="{ey_[0]:.3f},{ey_[1]:.3f}" data-ez="{ez_[0]:.3f},{ez_[1]:.3f}" '
+             f'data-x0="{CX0}" data-x1="{CX1}" data-cz="{CZ}" data-pk="{PK[0]},{PK[1]}">')
+    o.append(f'<g class="cr-bridge">{local(box(CX0 - .07 - 14.0, -.08, CZ + .16, CX1 + .07 - 14.0, .08, CZ + .32, ("#FFD46A", "#E8B13A", "#C9922A")))}</g>')
+    o.append('<path class="cr-cable" d="M0 0L0 0" stroke="#13202E" stroke-width="1.6"/>')
+    o.append(f'<g class="cr-bag" style="opacity:0">{local(jumbo(-.365, -.365, -.81, .365, .365, 0, "#2F8A7E"))}</g>')
+    o.append(f'<g class="cr-hook">{local(box(-.06, -.06, -.02, .06, .06, .1, "steel"))}</g>')
+    o.append(f'<g class="cr-trolley">{local(box(-.18, -.16, CZ + .32, .18, .16, CZ + .48, "coral"))}</g>')
+    o.append('</g>')
     # station labels
     # comic sound effects, popped by the script at the right moments
     hx, hy = P(4.2, 2.66, 1.4); qx, qy = P(10.3, 2.65, 1.5); vx, vy = P(3.4, 3.6, 1.6); zx, zy = P(17.2, 3.6, 1.4)
@@ -457,7 +492,7 @@ def chain_scene(lab):
     o.append(burst(hx - 18, hy - 10, fxw["thud"], "fx-thud1") + burst(qx - 14, qy - 12, fxw["thud"], "fx-thud2") +
              burst(vx, vy, fxw["vroom"], "fx-vroom") + burst(zx, zy, fxw["zoom"], "fx-zoom"))
     o.append(label(1.0, .6, 2.0, 1, lab["mine"], "l1", tilt=-2) + label(5.9, 1.6, 3.4, 2, lab["kilns"], "l2", tilt=2) +
-             label(10.3, 1.0, 2.85, 3, lab["hydrator"], "l3", tilt=-2) + label(13.6, 1.75, .85, 4, lab["bagging"], "l4", tilt=2) +
+             label(10.3, 1.0, 2.85, 3, lab["hydrator"], "l3", tilt=-2) + label(12.4, 2.38, 1.62, 4, lab["bagging"], "l4", tilt=2) +
              label(16.65, .45, 1.74, 5, lab["lab"], "l5", tilt=-2))
     o.append('</svg>')
     return "".join(o)
