@@ -219,6 +219,7 @@ IND_CONTENT = {
             "Lime also neutralises acid mine drainage and acidic tailings and precipitates dissolved metals such as iron, copper and zinc as hydroxides. Plants slake or slurry it in a day tank, so most mining buyers take 900 kg jumbo bags."],
     },
 }
+IND_SEO_TITLE = {'water-treatment': 'Hydrated Lime for Water Treatment | Calvara Labs, Jodhpur', 'effluent-treatment': 'Hydrated Lime for Effluent Treatment (ETP) | Calvara Labs', 'sugar': 'Hydrated Lime for Sugar Mills | Calvara Labs, Jodhpur', 'chemicals': 'Hydrated Lime for Chemical Manufacturing | Calvara Labs', 'ceramics-glass': 'Hydrated Lime for Ceramics and Glass | Calvara Labs', 'flue-gas': 'Hydrated Lime for Flue Gas Treatment (FGD) | Calvara Labs', 'construction': 'Hydrated Lime for Construction | Calvara Labs, Jodhpur', 'steel': 'Hydrated Lime for Steel and Metallurgy | Calvara Labs', 'paper-leather': 'Hydrated Lime for Paper, Leather, Textiles | Calvara Labs', 'agriculture': 'Hydrated Lime for Agriculture | Calvara Labs, Jodhpur', 'mining': 'Hydrated Lime for Mining and Minerals | Calvara Labs'}
 IND_ORDER = ["water-treatment", "effluent-treatment", "sugar", "chemicals", "ceramics-glass",
             "flue-gas", "construction", "steel", "paper-leather", "agriculture", "mining"]
 
@@ -272,7 +273,7 @@ def industry(slug):
     service_ld = {"@context": "https://schema.org", "@type": "Service", "name": c["title"], "description": c["lede"],
                   "serviceType": f"hydrated lime supply, {c['name'].lower()}", "provider": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": SITE},
                   "areaServed": "IN", "url": SITE + f"/industries/{slug}/"}
-    page(f"industries/{slug}", root, f"industries/{slug}", c["title"] + " | Calvara Labs & Minerals", c["lede"], body, service_ld, alt=f"hi/industries/{slug}/", og_image="og-lime.png")
+    page(f"industries/{slug}", root, f"industries/{slug}", IND_SEO_TITLE.get(slug, c["title"] + " | Calvara Labs"), c["lede"], body, service_ld, alt=f"hi/industries/{slug}/", og_image="og-lime.png")
 
 
 # Grade picker: one row per industry -> grade to start on, when to step, deciding factor.
@@ -334,8 +335,8 @@ def industry_index():
 </div></section>
 
 {cta_band(root)}'''
-    page("industries", root, "industries", "Hydrated Lime by Industry: Water, Sugar, Effluent, Steel, More | Calvara Labs",
-         "Which hydrated lime grade to use in eleven industries — water and effluent treatment, sugar, chemicals, ceramics and glass, flue gas, construction, steel, paper and leather, agriculture, mining.", body, alt="hi/industries/", og_image="og-lime.png")
+    page("industries", root, "industries", "Hydrated Lime by Industry: Water, Sugar, Steel | Calvara Labs",
+         "Which hydrated lime grade suits water and effluent treatment, sugar, chemicals, ceramics, flue gas, construction, steel, paper, agriculture and mining.", body, alt="hi/industries/", og_image="og-lime.png")
 PHOTOS = {  # key -> file in src/photos (optional)
     "kiln": "kiln.webp", "stock": "stock.webp", "hydrators": "hydrators.webp", "classifier": "classifier.webp",
     "smallbag": "smallbag.webp", "jumbo": "jumbo.webp", "jumbo-front": "jumbo-front.webp",
@@ -768,6 +769,27 @@ document.addEventListener('click',function(e){{ if(!s.contains(e.target)) {{ s.c
 </script>'''
 
 
+WEBSITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": "Calvara Labs & Minerals",
+              "alternateName": ["Calvara Labs", "Calvara"], "url": SITE + "/", "inLanguage": ["en", "hi"]}
+
+
+def meta_desc(s, n=160):
+    """keep meta descriptions within what Google shows: whole sentences if they fit, else cut at a word"""
+    import re as _re, html as _h
+    plain = _h.unescape(_re.sub(r"<[^>]+>", "", s)).strip()
+    if len(plain) <= n:
+        return s
+    out = ""
+    for sent in _re.split(r"(?<=[.!?।])\s+", plain):
+        if len(out) + len(sent) + (1 if out else 0) <= n:
+            out = (out + " " + sent).strip()
+        else:
+            break
+    if len(out) < 90:
+        out = plain[:n - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+    return _h.escape(out, quote=True)
+
+
 def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, lang="en", alt=None, head_html=None, foot_html=None, ui=None, og_image=None, head_extra=""):
 
     canonical = SITE + "/" + (path + "/" if path and not path.endswith(".html") else "")
@@ -782,7 +804,8 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
                 f'<link rel="alternate" hreflang="x-default" href="{en_url}">')
     else:
         alts = ""
-    ld = [ORG_LD, LOCAL_BUSINESS_LD] + (extra_ld if isinstance(extra_ld, list) else [extra_ld] if extra_ld else [])
+    desc = meta_desc(desc)
+    ld = [ORG_LD, LOCAL_BUSINESS_LD] + ([WEBSITE_LD] if path == "" and lang == "en" else []) + (extra_ld if isinstance(extra_ld, list) else [extra_ld] if extra_ld else [])
     if lang == "en" and path and not path.endswith(".html") and not noindex:
         # BreadcrumbList for inner pages; the home page is the first crumb everywhere
         known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
@@ -1554,6 +1577,7 @@ def marquee(items, size="lg", reverse=False, speed=None):
 
 def product_ld(name, desc, url, category, extra=None):
     d = {"@context": "https://schema.org", "@type": "Product", "name": name, "description": desc, "category": category,
+         **({"alternateName": ["Calcium hydroxide", "Slaked lime", "Lime powder", "Chuna"], "identifier": "CAS 1305-62-0"} if name.startswith("Hydrated lime") else {}),
          "brand": {"@type": "Brand", "name": "Calvara Labs & Minerals"},
          "manufacturer": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": SITE},
          "url": f"{SITE}/{url}"}
@@ -1600,7 +1624,7 @@ def documents():
 <div class="asks">{req}</div>
 </div></section>
 {cta_band(root)}'''
-    page("documents", root, "documents", "Documents: GST, IEC, Udyam MSME, Lab Reports | Calvara Labs &amp; Minerals",
+    page("documents", root, "documents", "Company Documents: GST, IEC, Udyam, Lab Reports | Calvara",
          f"Calvara Labs and Minerals company documents: GST registration (GSTIN {GSTIN}), Importer-Exporter Code (IEC ETMPK7731R), Udyam MSME registration and lab test reports.", body, og_image="og-documents.png")
 
 
@@ -1644,8 +1668,8 @@ def calendar_page():
 <dialog class="cal-view" aria-label="Calendar page"><div class="cal-view-in"><img alt=""><div class="cal-view-bar"><button type="button" class="cv-prev" aria-label="Previous page">&#8249;</button><span class="cv-name"></span><button type="button" class="cv-next" aria-label="Next page">&#8250;</button><button type="button" class="cv-x" aria-label="Close">&#215;</button></div></div></dialog>
 {CAL_JS}
 {cta_band(root)}"""
-    page("calendar", root, "", "2027 Calendar (Hindu festivals, holidays) | Calvara Labs &amp; Minerals",
-         "Free printable 2027 calendar from Calvara Labs & Minerals, Jodhpur: Hindu festivals and vrats, Marwari observances, purnima, amavasya, moon phases, national and bank holidays. A4 and A3 PDF.", body)
+    page("calendar", root, "", "Free 2027 Hindu Calendar PDF, Hindi + English | Calvara Labs",
+         "Free printable 2027 calendar in Hindi and English: Hindu festivals, vrats, Marwari observances, purnima, amavasya and bank holidays. A4 and A3 PDF.", body, og_image="og-calendar.png")
 
 
 # ---------- pages ----------
@@ -1731,6 +1755,7 @@ def lime():
 <div class="prose" style="gap:18px">
 <h1>Hydrated lime in four grades</h1>
 <p class="lede">Calcium hydroxide, Ca(OH)<sub>2</sub>. Fine, dry, high-purity powder from the lime belt of Jodhpur, Rajasthan. Every lot is tested and labelled, and made to the grade you need.</p>
+<p class="aka">Also called slaked lime, lime powder or <span lang="hi">चूना</span> (chuna). We make it at our own plant and supply it across India and for export.</p>
 <div class="btn-row"><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">Compare grades</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca(OH)<sub>2</sub></span><span class="meta">Calcium hydroxide · CAS 1305-62-0 · HSN 2522</span><span class="meta">Grades 92 · 90 · 85 · 80</span></div>
@@ -1808,7 +1833,7 @@ def lime():
 
 {cta_band(root, "Get a hydrated lime quote", "Send the grade, monthly quantity and delivery city or port. You hear back directly from our engineer.", product="hydrated lime")}
 '''
-    page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Grades 80–92% | Specifications | Calvara Labs, Jodhpur",
+    page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Grades 80–92% Ca(OH)2 | Specs | Calvara Labs",
          "Compare four hydrated lime grades: Ca(OH)2 80–92%, silica 1.06–8%, moisture 0.8–2.0%, 90–98.5% through 200 mesh. 25 to 40 kg bags, CoA with every lot.",
          body, [faq_ld, product_ld("Hydrated lime (calcium hydroxide)", "Hydrated lime in four grades, 80 to 92% Ca(OH)2, made at our plant near Jodhpur, Rajasthan. Packed in 25, 30, 35 or 40 kg bags or 900 kg jumbo bags, with a Certificate of Analysis for every lot.",
                                    "hydrated-lime/", "Industrial chemicals", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1305-62-0"}, {"@type": "PropertyValue", "name": "HSN", "value": "2522"}]})], og_image="og-lime.png")
@@ -1922,7 +1947,7 @@ def hap():
 
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
-    page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer India | Animal-Free | Calvara Labs",
+    page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer in India | Calvara Labs",
          "Synthetic, animal-free hydroxyapatite (micro grade, D50 3–8 µm) for toothpaste, tablets, cosmetics and labs. HAp ≥95% by XRD, Ca/P 1.67. Free 250 g sample.",
          body, [faq_ld, product_ld("Hydroxyapatite (synthetic)", "Synthetic, animal-free hydroxyapatite, micro grade D50 3 to 8 µm, made from purified calcium near Jodhpur, India. 250 g samples with a Certificate of Analysis.",
                                    "hydroxyapatite/", "Calcium phosphates", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1306-06-5"}]})], og_image="og-hap.png")

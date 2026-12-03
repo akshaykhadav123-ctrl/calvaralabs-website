@@ -264,7 +264,7 @@ def aak(x, y, s=1.0):
 def bird(x, y, s, cls):
     return f'<g class="bird {cls}" transform="translate({x} {y}) scale({s})"><path class="wing" d="M-8 0Q-4 -5 0 0Q4 -5 8 0" fill="none" stroke="#34495E" stroke-width="1.8" stroke-linecap="round"/></g>'
 
-RAIL = {"l1": (-24, 0), "l2": (-40, -36), "l3": (-28, 0), "l4": (-68, 20), "l5": (-76, -40)}   # per caption (A, dx): centre x = anchor + dx, y = A + tan30 * x
+RAIL = {"l1": (-24, 0), "l2": (-40, -32), "l3": (-70, 2), "l4": (-52, 26), "l5": (-70, -34)}   # per caption (A, dx): centre x = anchor + dx, y = A + tan30 * x
 
 def label(x, y, z, num, text, cls, up=0, tilt=0, dx=0, dy=None):
     """comic caption on a common diagonal 'rail' parallel to the island, above-left of its station,
