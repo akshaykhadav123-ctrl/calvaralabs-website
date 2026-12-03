@@ -377,7 +377,7 @@ def chain_scene(lab):
     o.append(box(2.7, 2.75, 0, 3.0, 3.0, .25, "stone") + box(2.95, 2.6, 0, 3.25, 2.85, .3, "stone"))
     o.append('</g>')
     # 2 kilns: round brick shaft kilns with a gallery and railing on top (like the Ransigaon kilns)
-    o.append('<defs><linearGradient id="kgrad" x1="0" x2="1"><stop offset="0" stop-color="#F3E3C8"/><stop offset=".45" stop-color="#E4C9A2"/><stop offset="1" stop-color="#C39C70"/></linearGradient></defs>')
+    o.append('<defs><pattern id="haz" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#13202E"/><rect width="4.5" height="9" fill="#FFD21F"/></pattern><linearGradient id="kgrad" x1="0" x2="1"><stop offset="0" stop-color="#F3E3C8"/><stop offset=".45" stop-color="#E4C9A2"/><stop offset="1" stop-color="#C39C70"/></linearGradient></defs>')
     _c = P(6.6, 1.1, 1.9); o.append(f'<g class="kiln stn" data-st="kilns" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["kilns"]}">')
     o.append(box(4.5, .15, 0, 8.6, 2.05, .62, "stone"))                     # rubble-stone base wall
     KA = (5.6, 1.1, .68, 3.5, "k1"); KB = (7.6, 1.1, .6, 3.0, "k2")
@@ -461,29 +461,41 @@ def chain_scene(lab):
     o.append('</g>')
     CX0, CX1, CY0, CY1, CZ = 13.55, 14.75, .9, 4.05, 2.75
     # ready bag waiting under the crane
-    PK = (14.15, 1.45)
+    PK = (13.62, 1.5)
     o.append(f'<g class="cr-ready">{jumbo(PK[0] - .3, PK[1] - .3, .07, PK[0] + .3, PK[1] + .3, .82, "#2F8A7E")}</g>')
     o.append(box(PK[0] - .38, PK[1] - .38, 0, PK[0] + .38, PK[1] + .38, .07, ("#C9A16E", "#A9814E", "#8F6B3E")))
+    # hydra-style pick-and-carry crane parked in the loading bay (boom is drawn later, it moves)
+    CRX, CRY = 15.38, 2.2
+    OR = ("#FFB43A", "#E8931A", "#C97A10")
+    cb_ = local(box(-.5, -.42, .2, .5, .42, .45, OR))
+    cb_ += local(f'<polygon points="{pts((-.5,.42,.22),(.5,.42,.22),(.5,.42,.34),(-.5,.42,.34))}" fill="#13202E"/>')
+    for k_ in range(5):
+        cb_ += local(f'<polygon points="{pts((-.42+k_*.2,.42,.22),(-.34+k_*.2,.42,.22),(-.26+k_*.2,.42,.34),(-.34+k_*.2,.42,.34))}" fill="#FFD21F"/>')
+    cb_ += local(box(-.5, .02, .45, -.08, .42, .98, OR))                                   # cab
+    cb_ += local(f'<polygon points="{pts((-.46,.42,.6),(-.12,.42,.6),(-.12,.42,.92),(-.46,.42,.92))}" fill="#BFE0FF"/>')
+    cb_ += local(f'<polygon points="{pts((-.08,.08,.6),(-.08,.38,.6),(-.08,.38,.92),(-.08,.08,.92))}" fill="#A9D2F5"/>')
+    cb_ += local(box(-.52, 0, .98, -.06, .44, 1.04, ("#2B3440", "#1E2630", "#151B22")))
+    cb_ += local(box(.06, -.22, .45, .42, .22, .95, OR))                                   # boom pivot post
+    cb_ += local(box(.26, -.3, .45, .5, .3, .7, ("#2B3440", "#1E2630", "#151B22")))         # counterweight
+    for (wx_, wy_) in ((-.32, .44), (.32, .44)):
+        q_ = at(wx_, wy_, .2)
+        cb_ += f'<g transform="translate({q_[0]:.1f} {q_[1]:.1f})"><ellipse rx="8" ry="9.4" fill="#1E2630" stroke="#13202E" stroke-width="1"/><ellipse rx="3.6" ry="4.2" fill="#FFB43A"/></g>'
+    cpos = P(CRX, CRY, 0)
+    o.append(f'<g class="hydra" transform="translate({cpos[0]:.1f} {cpos[1]:.1f})"><ellipse cx="0" cy="14" rx="34" ry="10" fill="#13202E" opacity=".1"/>{cb_}</g>')
+    _pv = at(.24, 0, .92); PV = (cpos[0] + _pv[0], cpos[1] + _pv[1])
     # vehicles: a short film driven by the page script (load, drive, tip, return)
     R = lambda x: P(x, 3.35, 0)
     o.append(vehicle("stone", "v1", R(2.85), R(4.95), 0, "dh"))
     o.append(vehicle("lime", "v2", R(8.0), R(11.15), 6, "dq"))
-    o.append(vehicle("bags", "v3", R(14.65), R(20.5), 3, sc=1.35))
-    # gantry crane over the loading bay
-    o.append('<g class="crane">')
-    for xx in (CX0, CX1):
-        for yy in (CY0, CY1):
-            o.append(box(xx - .06, yy - .06, 0, xx + .06, yy + .06, CZ, ("#FFD46A", "#E8B13A", "#C9922A")))
-        o.append(box(xx - .07, CY0 - .07, CZ, xx + .07, CY1 + .07, CZ + .16, ("#FFD46A", "#E8B13A", "#C9922A")))
-    o.append('</g>')
+    o.append(vehicle("bags", "v3", R(14.0), R(20.5), 3, sc=1.35))
     B0 = P(14.0, 0, 0); ex_ = [P(15.0, 0, 0)[i] - B0[i] for i in (0, 1)]; ey_ = [P(14.0, 1, 0)[i] - B0[i] for i in (0, 1)]; ez_ = [P(14.0, 0, 1)[i] - B0[i] for i in (0, 1)]
     o.append(f'<g class="crane-move" data-b="{B0[0]:.2f},{B0[1]:.2f}" data-ex="{ex_[0]:.3f},{ex_[1]:.3f}" data-ey="{ey_[0]:.3f},{ey_[1]:.3f}" data-ez="{ez_[0]:.3f},{ez_[1]:.3f}" '
-             f'data-x0="{CX0}" data-x1="{CX1}" data-cz="{CZ}" data-pk="{PK[0]},{PK[1]}">')
-    o.append(f'<g class="cr-bridge">{local(box(CX0 - .07 - 14.0, -.08, CZ + .16, CX1 + .07 - 14.0, .08, CZ + .32, ("#FFD46A", "#E8B13A", "#C9922A")))}</g>')
+             f'data-x0="{CX0}" data-x1="{CX1}" data-cz="{CZ}" data-pk="{PK[0]},{PK[1]}" data-pv="{PV[0]:.1f},{PV[1]:.1f}">')
+    o.append('<path class="cr-boom" d="" fill="#FFB43A" stroke="#13202E" stroke-width="1.5" stroke-linejoin="round"/><path class="cr-tip" d="" fill="url(#haz)" stroke="#13202E" stroke-width="1.5" stroke-linejoin="round"/>')
     o.append('<path class="cr-cable" d="M0 0L0 0" stroke="#13202E" stroke-width="1.6"/>')
     o.append(f'<g class="cr-bag" style="opacity:0">{local(jumbo(-.365, -.365, -.81, .365, .365, 0, "#2F8A7E"))}</g>')
-    o.append(f'<g class="cr-hook">{local(box(-.06, -.06, -.02, .06, .06, .1, "steel"))}</g>')
-    o.append(f'<g class="cr-trolley">{local(box(-.18, -.16, CZ + .32, .18, .16, CZ + .48, "coral"))}</g>')
+    o.append(f'<g class="cr-hook">{local(box(-.09, -.09, -.02, .09, .09, .16, ("#FFD21F", "#E0B400", "#C49A00")))}<path d="M0 2q-4 5 0 8q4 2 4 -2" fill="none" stroke="#13202E" stroke-width="2"/></g>')
+    o.append(f'<g class="cr-head">{local(box(-.13, -.13, -.16, .13, .13, .06, ("#2B3440", "#1E2630", "#151B22")))}</g>')
     o.append('</g>')
     # station labels
     # comic sound effects, popped by the script at the right moments
