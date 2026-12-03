@@ -40,7 +40,7 @@ WORKS = "Ransigaon, Tehsil Bilara, District Jodhpur, Rajasthan, India"
 # Real business facts for the LocalBusiness schema. Left unset (None) so nothing
 # is invented: set them to real values, then rebuild and the fields appear on
 # every page's JSON-LD automatically.
-OFFICE_HOURS = None    # e.g. (("Monday", "Friday", "09:30", "18:30"),)  -> openingHoursSpecification
+OFFICE_HOURS = ((["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "10:00", "20:00"),)  # e.g. (("Monday", "Friday", "09:30", "18:30"),)  -> openingHoursSpecification
 PLANT_GEO = None       # e.g. (26.42, 73.56) lat/long of the Ransigaon plant  -> geo
 
 # grade, label, Ca(OH)2 min, CaO eq, moisture max, acid insoluble max, passing 200 mesh min
@@ -2141,6 +2141,7 @@ def contact():
 <div class="contact-line"><span>Email</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div class="contact-line"><span>Office</span><p>{OFFICE}<br><a href="{MAPS}" target="_blank" rel="noopener">Find us on Google Maps</a></p></div>
 <div class="contact-line"><span>Works</span><p>{WORKS}</p></div>
+<div class="contact-line"><span>Hours</span><p>Monday to Saturday, 10 am to 8 pm</p></div>
 </div>
 <div class="side-card light">
 <h2 style="font-size:20px">Ask us for</h2>

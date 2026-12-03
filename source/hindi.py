@@ -619,6 +619,7 @@ def build(B):
 <div class="contact-line"><span>ईमेल</span><a href="mailto:{B.EMAIL}">{B.EMAIL}</a></div>
 <div class="contact-line"><span>ऑफ़िस</span><p>{B.OFFICE}<br><a href="{B.MAPS}" target="_blank" rel="noopener">Google Maps पर देखें</a></p></div>
 <div class="contact-line"><span>प्लांट</span><p>{B.WORKS}</p></div>
+<div class="contact-line"><span>समय</span><p>सोमवार से शनिवार, सुबह 10 से रात 8 बजे</p></div>
 </div>
 <div class="side-card light">
 <h2 style="font-size:20px">हमसे माँगें</h2>
