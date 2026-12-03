@@ -580,69 +580,54 @@ def hero_preload(root):
 ISO_JS = """<script>
 (function(){
 var h=document.querySelector('.hero-iso'); if(!h) return;
-var svg=h.querySelector('svg.iso'), pin=h.querySelector('.iso-pin'), cap=h.querySelector('.iso-cap'), capT=cap.querySelector('span'), tip=h.querySelector('.iso-tip'), world=h.querySelector('.hero-world');
+var svg=h.querySelector('svg.iso'), tip=h.querySelector('.iso-tip'), world=h.querySelector('.hero-world');
 var T=JSON.parse(h.getAttribute('data-tips'));
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var wk=svg.querySelector('.walker-pos'), ax=+wk.dataset.ax, ay=+wk.dataset.ay, bx=+wk.dataset.bx, by=+wk.dataset.by;
-var sacks=[].slice.call(svg.querySelectorAll('.sack')), spin=svg.querySelector('.crystal-spin');
-function cl(v){return v<0?0:v>1?1:v} function seg(p,a,b){return cl((p-a)/(b-a))}
-function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-var last=-1, stage=-1, lastW=-1, tick=false, stopT;
-function prog(){ if(rm) return 1; var r=h.getBoundingClientRect();
-  if(getComputedStyle(pin).position==='sticky'){ var top=parseFloat(getComputedStyle(pin).top)||0, d=h.offsetHeight-pin.offsetHeight; return d>0?cl((top-r.top)/(d*.9)):1; }
-  return cl(scrollY/380); }
-function draw(){ tick=false; var p=prog(); if(p===last) return; last=p;
-  svg.style.setProperty('--b',ease(seg(p,.03,.28)).toFixed(3));
-  var w=ease(seg(p,.31,.58)), x=ax+(bx-ax)*w, y=ay+(by-ay)*w;
-  wk.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
-  if(w!==lastW && w>0 && w<1){ wk.classList.add('walking'); clearTimeout(stopT); stopT=setTimeout(function(){wk.classList.remove('walking')},160); } lastW=w;
-  sacks.forEach(function(s,i){ var k=seg(p,.6+i*.055,.7+i*.055); s.style.setProperty('--sk',(k<1?k*(1+.35*Math.sin(k*Math.PI)):1).toFixed(3)); });
-  spin.style.transform='scaleX('+Math.cos(p*Math.PI*4).toFixed(3)+')';
-  var st=p<.29?0:p<.6?1:2;
-  if(st!==stage){ stage=st; capT.textContent=T.cap[st]; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop'); }
-}
-function req(){ if(!tick){ tick=true; requestAnimationFrame(draw); } }
-addEventListener('scroll',req,{passive:true}); addEventListener('resize',function(){last=-1;req();}); draw();
-function bump(el,c){ el.classList.remove(c); requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add(c); }); }); setTimeout(function(){el.classList.remove(c)},1000); }
+if(matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
+function bump(el,c){ if(!el) return; el.classList.remove(c); requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add(c); }); }); setTimeout(function(){el.classList.remove(c)},1000); }
 var hideT;
 function show(el,html){ var wr=world.getBoundingClientRect(), b=el.getBoundingClientRect(); tip.innerHTML=html; tip.hidden=false;
   var half=Math.min(tip.offsetWidth/2, wr.width/2), cx=b.left+b.width/2-wr.left, l=Math.max(half+4,Math.min(wr.width-half-4,cx));
   tip.style.left=l+'px'; tip.style.top=(b.top-wr.top)+'px'; tip.style.setProperty('--ar',(50+(cx-l)/tip.offsetWidth*100)+'%');
-  clearTimeout(hideT); hideT=setTimeout(function(){tip.hidden=true},6000); }
+  clearTimeout(hideT); hideT=setTimeout(function(){tip.hidden=true},6500); }
+var SEL='.mine,.kiln,.hydrator,.lab,.crystal-wrap,.gtile';
 function act(t){
-  if(t.classList.contains('sack')){ bump(t,'hop'); show(t,T.g[t.dataset.g]+' <a href="'+T.gl+'">'+T.gt+'</a>'); }
+  if(t.classList.contains('gtile')){ bump(t,'hop'); show(t,T.g[t.dataset.g]+' <a href="'+T.gl+'">'+T.gt+'</a>'); }
+  else if(t.classList.contains('mine')){ bump(t.querySelector('.exc-arm'),'dig'); show(t,T.mine); }
   else if(t.classList.contains('kiln')){ bump(t,'burst'); show(t,T.kiln); }
-  else if(t.classList.contains('crystal-wrap')){ bump(t.querySelector('.crystal-tw'),'twirl'); show(t,T.cr+' <a href="'+T.crl+'">'+T.crt+'</a>'); }
-  else { bump(t.querySelector('.walker-body'),'jump'); show(t,T.wk); } }
-svg.addEventListener('click',function(e){ var t=e.target.closest('.sack,.kiln,.crystal-wrap,.walker-pos'); if(t) act(t); else tip.hidden=true; });
-svg.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var t=e.target.closest('.sack,.kiln,.crystal-wrap,.walker-pos'); if(t){ e.preventDefault(); act(t); } } });
-if(!rm && matchMedia('(pointer:fine)').matches){ var mt=false; h.addEventListener('pointermove',function(e){ if(mt) return; mt=true; requestAnimationFrame(function(){ mt=false;
+  else if(t.classList.contains('hydrator')){ bump(t,'burst'); show(t,T.hyd); }
+  else { bump(svg.querySelector('.crystal-tw'),'twirl'); show(svg.querySelector('.crystal-wrap'),T.cr+' <a href="'+T.crl+'">'+T.crt+'</a>'); } }
+h.addEventListener('click',function(e){ var t=e.target.closest(SEL); if(t) act(t); else if(!e.target.closest('.iso-tip')) tip.hidden=true; });
+h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var t=e.target.closest(SEL); if(t){ e.preventDefault(); act(t); } } });
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches){ var mt=false; h.addEventListener('pointermove',function(e){ if(mt) return; mt=true; requestAnimationFrame(function(){ mt=false;
   svg.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3)); svg.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3)); }); }); }
 })();
 </script>"""
 
 
 def iso_hero(copy_html, tips):
-    """light isometric hero; copy_html is the inner markup of .hero-copy, tips the per-language strings"""
+    """light hero with the looping supply-chain scene; copy_html is the inner markup of .hero-copy"""
     sys.path.insert(0, str(ROOT / "tools"))
-    from iso_scene import scene
+    from iso_scene import chain_scene
     import html as _h
+    tiles = "".join(f'<button type="button" class="gtile g{g}" data-g="{g}">{g}</button>' for g in ("92", "90", "85", "80"))
     return (f'<section class="hero hero-iso" data-tips="{_h.escape(json.dumps(tips, ensure_ascii=False))}"><div class="iso-pin"><div class="wrap hero-grid">'
             f'<div class="hero-copy">{copy_html}</div>'
-            f'<div class="hero-world">{scene()}<p class="iso-cap" aria-live="polite"><i aria-hidden="true">&#8595;</i><span>{tips["cap"][0]}</span></p><div class="iso-tip" hidden></div></div>'
+            f'<div class="hero-world">{chain_scene(tips["st"])}<div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
             f'</div></div></section>{ISO_JS}')
 
 
 ISO_TIPS_EN = {
-    "cap": ["Scroll to raise the bridge", "Every lot is tested in our plant lab", "Four grades, ready to ship. Tap a sack."],
+    "st": {"mine": "Mine", "kilns": "Kilns", "hydrator": "Hydrator", "bagging": "Bagging &amp; dispatch", "lab": "Hydroxyapatite lab"},
+    "gh": "Four grades",
     "g": {"92": "<b>Grade 92</b>: at least 92 % Ca(OH)<sub>2</sub>, silica up to 1.06 %.",
           "90": "<b>Grade 90</b>: at least 90 % Ca(OH)<sub>2</sub>, silica up to 3 %.",
           "85": "<b>Grade 85</b>: at least 85 % Ca(OH)<sub>2</sub>, silica up to 5 %.",
           "80": "<b>Grade 80</b>: at least 80 % Ca(OH)<sub>2</sub>, silica up to 8 %."},
     "gl": "hydrated-lime/", "gt": "See all grades",
-    "kiln": "Our kilns at Ransigaon turn limestone into quicklime. Then we hydrate it, mill it and test it.",
-    "cr": "Hydroxyapatite, our calcium phosphate for oral care and more.", "crl": "hydroxyapatite/", "crt": "Read more",
-    "wk": "Namaste! Every lot ships with its Certificate of Analysis.",
+    "mine": "<b>1 Mine</b>: limestone is quarried and trucked to the plant.",
+    "kiln": "<b>2 Kilns</b>: our kilns at Ransigaon burn the limestone into quicklime.",
+    "hyd": "<b>3 Hydrator</b>: quicklime meets a measured dose of water and becomes hydrated lime, then it is milled and tested.",
+    "cr": "<b>5 Hydroxyapatite</b>: made in our own laboratory from our lime, a step further down the chain.", "crl": "hydroxyapatite/", "crt": "Read more",
 }
 
 
