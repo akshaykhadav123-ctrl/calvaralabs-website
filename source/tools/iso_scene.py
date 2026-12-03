@@ -205,14 +205,17 @@ def truck(load):
         s += f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="4.6" ry="5.4" fill="#2B3440"/><ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="1.8" ry="2.1" fill="#C9D1D9"/>'
     return s
 
-def label(x, y, z, num, text, cls):
+def label(x, y, z, num, text, cls, below=0):
+    """station name pill; with below>0 the pill hangs that many px under the anchor, stem pointing up"""
     sx, sy = P(x, y, z)
     import unicodedata
     w = 32 + sum(0 if unicodedata.category(ch) == 'Mn' else (8.4 if ord(ch) > 0x900 else 7.6) for ch in text.replace('&amp;', '&'))
-    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in"><path d="M0 0V14" stroke="#13202E" stroke-width="1.4" stroke-dasharray="2 3"/>'
-            f'<rect x="{-w/2:.1f}" y="-26" width="{w:.1f}" height="26" rx="13" fill="#fff" stroke="#13202E" stroke-width="1.5"/>'
-            f'<circle cx="{-w/2+13:.1f}" cy="-13" r="9" fill="#13202E"/><text x="{-w/2+13:.1f}" y="-9" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
-            f'<text x="{-w/2+28:.1f}" y="-8.5" font-size="13.5" font-weight="600" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g>')
+    top = below if below else -26
+    stem = f'M0 0V{below}' if below else 'M0 0V14'
+    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in"><path d="{stem}" stroke="#13202E" stroke-width="1.4" stroke-dasharray="2 3"/>'
+            f'<rect x="{-w/2:.1f}" y="{top}" width="{w:.1f}" height="26" rx="13" fill="#fff" stroke="#13202E" stroke-width="1.5"/>'
+            f'<circle cx="{-w/2+13:.1f}" cy="{top+13}" r="9" fill="#13202E"/><text x="{-w/2+13:.1f}" y="{top+17}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
+            f'<text x="{-w/2+28:.1f}" y="{top+17.5}" font-size="13.5" font-weight="600" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g>')
 
 def ell(cx, cy, z, r):
     X, Y = P(cx, cy, z); return X, Y, r * S * 1.2247, r * S * .7071
@@ -377,6 +380,6 @@ def chain_scene(lab):
              f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="6s" begin="2.6s" repeatCount="indefinite"/></g>')
     # station labels
     o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1") + label(6.6, 1.1, 4.7, 2, lab["kilns"], "l2") +
-             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3") + label(14.0, 1.75, 1.25, 4, lab["bagging"], "l4") + label(16.65, .45, 5.4, 5, lab["lab"], "l5"))
+             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3") + label(13.6, 2.05, .45, 4, lab["bagging"], "l4", below=74) + label(16.65, .45, 5.4, 5, lab["lab"], "l5"))
     o.append('</svg>')
     return "".join(o)
