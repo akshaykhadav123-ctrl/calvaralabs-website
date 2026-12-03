@@ -7,7 +7,11 @@ S = 30.0                    # px per iso unit
 C30, S30 = math.cos(math.radians(30)), math.sin(math.radians(30))
 OX, OY = 330.0, 250.0       # screen origin of iso (0,0,0) inside the 760 x 600 viewBox
 
+GAPS = ()                   # (x threshold, extra width) pairs: spreads stations apart
+
 def P(x, y, z=0.0):
+    for t, g in GAPS:
+        if x > t: x += g
     return (OX + (x - y) * C30 * S, OY + (x + y) * S30 * S - z * S)
 
 def pts(*xyz):
@@ -210,14 +214,74 @@ def label(x, y, z, num, text, cls):
             f'<circle cx="{-w/2+13:.1f}" cy="-13" r="9" fill="#13202E"/><text x="{-w/2+13:.1f}" y="-9" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Jost,system-ui,sans-serif">{num}</text>'
             f'<text x="{-w/2+28:.1f}" y="-8.5" font-size="13.5" font-weight="600" fill="#13202E" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g>')
 
+def ell(cx, cy, z, r):
+    X, Y = P(cx, cy, z); return X, Y, r * S * 1.2247, r * S * .7071
+
+def round_kiln(cx, cy, r, h, cls):
+    X, Yb, rx, ry = ell(cx, cy, 0, r); _, Yt, _, _ = ell(cx, cy, h, r)
+    o = [f'<path d="M{X-rx:.1f} {Yt:.1f}L{X-rx:.1f} {Yb:.1f}A{rx:.1f} {ry:.1f} 0 0 0 {X+rx:.1f} {Yb:.1f}L{X+rx:.1f} {Yt:.1f}Z" fill="url(#kgrad)"/>']
+    z = .3
+    while z < h - .3:                                                    # brick courses
+        _, Y, _, _ = ell(cx, cy, z, r)
+        o.append(f'<path d="M{X-rx:.1f} {Y:.1f}A{rx:.1f} {ry:.1f} 0 0 0 {X+rx:.1f} {Y:.1f}" fill="none" stroke="#9C7650" stroke-opacity=".22" stroke-width=".8"/>')
+        z += .32
+    for fx, fz in ((-.5, 1.0), (.35, 1.75), (-.15, 2.5), (.62, .9), (-.62, 2.0)):  # poke holes
+        if fz < h - .4:
+            _, Y, _, _ = ell(cx, cy, fz, r)
+            o.append(f'<ellipse cx="{X + fx * rx:.1f}" cy="{Y + ry * (1 - fx * fx) ** .5:.1f}" rx="1.9" ry="1.5" fill="#6E4E34"/>')
+    # gallery platform with railing
+    R = r * 1.42; zp = h - .2
+    Xp, Yp, RX, RY = ell(cx, cy, zp, R); th = .16 * S
+    o.append(f'<path d="M{Xp-RX:.1f} {Yp:.1f}L{Xp-RX:.1f} {Yp+th:.1f}A{RX:.1f} {RY:.1f} 0 0 0 {Xp+RX:.1f} {Yp+th:.1f}L{Xp+RX:.1f} {Yp:.1f}Z" fill="#C98F52"/>')
+    o.append(f'<ellipse cx="{Xp:.1f}" cy="{Yp:.1f}" rx="{RX:.1f}" ry="{RY:.1f}" fill="#EBC48E"/>')
+    # kiln mouth above the platform
+    _, Ym, _, _ = ell(cx, cy, h, r * .78)
+    o.append(f'<path d="M{X-rx*.78:.1f} {Ym:.1f}L{X-rx*.78:.1f} {Yp:.1f}A{rx*.78:.1f} {ry*.78:.1f} 0 0 0 {X+rx*.78:.1f} {Yp:.1f}L{X+rx*.78:.1f} {Ym:.1f}Z" fill="#D6B48A"/>')
+    o.append(f'<ellipse cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.78:.1f}" ry="{ry*.78:.1f}" fill="#E8D2B0"/><ellipse cx="{X:.1f}" cy="{Ym:.1f}" rx="{rx*.45:.1f}" ry="{ry*.45:.1f}" fill="#7A5A3E"/>')
+    # railing: posts on the front half, rail ring
+    rail = .42 * S
+    for k in range(9):
+        t = math.pi * k / 8
+        px, py = Xp - RX * math.cos(t), Yp + RY * math.sin(t)
+        o.append(f'<path d="M{px:.1f} {py:.1f}V{py-rail:.1f}" stroke="#8D8475" stroke-width="1.3"/>')
+    o.append(f'<ellipse cx="{Xp:.1f}" cy="{Yp-rail:.1f}" rx="{RX:.1f}" ry="{RY:.1f}" fill="none" stroke="#8D8475" stroke-width="1.5"/>')
+    # chimney stub and smoke
+    o.append(box(cx - .12, cy - r * .9, h - .2, cx + .14, cy - r * .9 + .26, h + .75, ("#E2DCD2", "#C9C1B4", "#AFA696")))
+    sx, sy = P(cx + .01, cy - r * .9 + .13, h + .78)
+    o.append(f'<g class="smoke {cls}" transform="translate({sx:.1f} {sy:.1f})">' + ''.join(f'<circle class="puff p{i}" r="{7 + i * 2}" fill="#fff"/>' for i in range(4)) + '</g>')
+    return "".join(o)
+
+def truss(B, T, w=.42):
+    """inclined lattice truss (skip hoist) from B (bottom) to T (top), drawn in iso"""
+    def lerp(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+    B2, T2 = (B[0], B[1] - w, B[2]), (T[0], T[1] - w, T[2])
+    o = []
+    # legs to the ground
+    for t in (.35, .7):
+        q = lerp(B, T, t); a_, b_ = P(*q); _, g = P(q[0], q[1], 0)
+        o.append(f'<path d="M{a_:.1f} {b_:.1f}V{g:.1f}" stroke="#8D8475" stroke-width="3.2"/><path d="M{a_:.1f} {b_:.1f}V{g:.1f}" stroke="#F4EEE3" stroke-width="1.8"/>')
+    lines = [(B, T), (B2, T2)]
+    n = 10
+    for i in range(n):
+        lines.append((lerp(B, T, i / n), lerp(B2, T2, (i + 1) / n)))
+        lines.append((lerp(B, T, i / n), lerp(B2, T2, i / n)))
+    for a_, b_ in lines:
+        p0, p1 = P(*a_), P(*b_)
+        o.append(f'<path d="M{p0[0]:.1f} {p0[1]:.1f}L{p1[0]:.1f} {p1[1]:.1f}" stroke="#8D8475" stroke-width="3"/>')
+    for a_, b_ in lines:
+        p0, p1 = P(*a_), P(*b_)
+        o.append(f'<path d="M{p0[0]:.1f} {p0[1]:.1f}L{p1[0]:.1f} {p1[1]:.1f}" stroke="#F6F1E7" stroke-width="1.6"/>')
+    return "".join(o)
+
 def chain_scene(lab):
     """lab: dict with keys mine, kilns, hydrator, bagging, lab (station names)"""
-    global OX, OY
+    global OX, OY, GAPS
     OX, OY = 150.0, 170.0
-    o = ['<svg class="iso chain" viewBox="-88 8 736 540" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
-    o.append('<circle cx="560" cy="64" r="72" fill="#FFF7D6" opacity=".8" class="sun-halo"/><circle class="sun" cx="560" cy="64" r="46" fill="#FFE38A"/>')
-    o.append(cloud(110, 58, .9, "cl cl1") + cloud(420, 40, .7, "cl cl2") + cloud(610, 230, .6, "cl cl3"))
-    o.append(island(-.6, -.6, 18.3, 4.2, -1.3, 0, depth=3.6))
+    GAPS = ((3.5, 1.1), (8.9, .8), (11.6, .7), (15.5, .7))
+    o = ['<svg class="iso chain" viewBox="-92 62 834 545" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
+    o.append('<circle cx="680" cy="128" r="58" fill="#FFF7D6" opacity=".8" class="sun-halo"/><circle class="sun" cx="680" cy="128" r="37" fill="#FFE38A"/>')
+    o.append(cloud(30, 120, .8, "cl cl1") + cloud(430, 100, .65, "cl cl2") + cloud(720, 250, .55, "cl cl3"))
+    o.append(island(-.6, -.6, 18.3, 4.2, -1.3, 0, depth=1.3))
     # road along the front
     o.append(f'<polygon points="{pts((2.4,2.95,0),(18.3,2.95,0),(18.3,3.75,0),(2.4,3.75,0))}" fill="#EBD3A6"/>')
     o.append(''.join(f'<polygon points="{pts((x,3.33,0),(x+.45,3.33,0),(x+.45,3.39,0),(x,3.39,0))}" fill="#fff" opacity=".8"/>' for x in [2.8 + i * 1.0 for i in range(15)]))
@@ -233,20 +297,21 @@ def chain_scene(lab):
              f'<path d="M-30 0L-22 0L-24 8L-31 7Z" fill="#4C5762"/></g></g>')
     o.append(box(2.7, 2.75, 0, 3.0, 3.0, .25, "stone") + box(2.95, 2.6, 0, 3.25, 2.85, .3, "stone"))
     o.append('</g>')
-    # 2 kilns: two towers with jharokha windows and smoke
+    # 2 kilns: round brick shaft kilns with a gallery and railing on top (like the Ransigaon kilns)
+    o.append('<defs><linearGradient id="kgrad" x1="0" x2="1"><stop offset="0" stop-color="#F3E3C8"/><stop offset=".45" stop-color="#E4C9A2"/><stop offset="1" stop-color="#C39C70"/></linearGradient></defs>')
     o.append('<g class="kiln" tabindex="0" role="button" aria-label="' + lab["kilns"] + '">')
-    for (x0, h, cls) in ((5.0, 3.3, "k1"), (7.0, 2.8, "k2")):
-        x1 = x0 + 1.2
-        o.append(box(x0, .5, 0, x1, 1.7, h, "coral"))
-        for z in (.45, 1.55) if h > 3 else (.45, 1.45):
-            o.append(arch_window(x1, .75, 1.05, z, z + .75) + arch_window(x1, 1.15, 1.45, z, z + .75))
-            o.append(arch_window_y(1.7, x0 + .2, x0 + .5, z, z + .75, "#C94F42") + arch_window_y(1.7, x0 + .65, x0 + .95, z, z + .75, "#C94F42"))
-        o.append(box(x0 - .1, .4, h, x1 + .1, 1.8, h + .22, "lime"))
-        o.append(box(x0 + .4, .9, h + .22, x0 + .8, 1.3, h + 1.1, "lime"))
-        sx, sy = P(x0 + .6, 1.1, h + 1.12)
-        o.append(f'<g class="smoke {cls}" transform="translate({sx:.1f} {sy:.1f})">' + ''.join(f'<circle class="puff p{i}" r="{7 + i * 2}" fill="#fff"/>' for i in range(4)) + '</g>')
-    # stone hopper between kilns
+    o.append(box(4.5, .15, 0, 8.6, 2.05, .62, "stone"))                     # rubble-stone base wall
+    KA = (5.6, 1.1, .68, 3.5, "k1"); KB = (7.6, 1.1, .6, 3.0, "k2")
+    for (cx, cy, r, h, cls) in (KA, KB):
+        o.append(round_kiln(cx, cy, r, h, cls))
     o.append('</g>')
+    # skip-hoist truss feeding stone to the top of kiln 1, with stones riding up
+    B, T = (3.9, 2.75, 0.0), (5.55, 1.95, KA[3] - .05)
+    o.append(truss(B, T))
+    b0, t0 = P(B[0], B[1] - .2, B[2] + .15), P(T[0], T[1] - .2, T[2] + .15)
+    lift = f'M{b0[0]:.1f} {b0[1]:.1f}L{t0[0]:.1f} {t0[1]:.1f}'
+    for i in range(3):
+        o.append(f'<rect x="-4" y="-4" width="8" height="7" rx="1.5" fill="#EFEAE0" stroke="#A89C88" stroke-width=".8"><animateMotion path="{lift}" dur="3.6s" begin="{-i * 1.2:.1f}s" repeatCount="indefinite"/></rect>')
     # conveyor from kilns up into the hydrator
     a0, a1 = (8.4, 2.0, .25), (9.7, 2.0, 1.7)
     o.append(f'<polygon points="{pts((8.4,1.8,.25),(9.7,1.8,1.7),(9.7,2.2,1.7),(8.4,2.2,.25))}" fill="#5D6873"/>')
@@ -311,7 +376,7 @@ def chain_scene(lab):
     o.append(f'<g class="truck t2" opacity="0">{truck("bags")}<animateMotion path="{road_path(11.4, 18.8)}" dur="6s" begin="2.6s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;.2;1" calcMode="linear"/>'
              f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="6s" begin="2.6s" repeatCount="indefinite"/></g>')
     # station labels
-    o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1") + label(6.6, 1.0, 4.6, 2, lab["kilns"], "l2") +
+    o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1") + label(6.6, 1.1, 4.7, 2, lab["kilns"], "l2") +
              label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3") + label(14.0, 1.75, 1.25, 4, lab["bagging"], "l4") + label(16.65, .45, 5.4, 5, lab["lab"], "l5"))
     o.append('</svg>')
     return "".join(o)

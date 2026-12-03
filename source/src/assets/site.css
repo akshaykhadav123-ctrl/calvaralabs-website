@@ -1098,14 +1098,18 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 /* ===== Hero: light sky with a looping mine-to-lime supply chain (no scroll pinning) ===== */
 .hero.hero-iso{position:relative;background:linear-gradient(180deg,#CBE7FF 0%,#E6F4FF 55%,#FFFFFF 100%);color:var(--ink);border:0;overflow:hidden;isolation:auto}
 .hero.hero-iso::before,.hero.hero-iso::after{content:none;display:none}
-.hero-iso .hero-grid{width:100%;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);gap:clamp(12px,2.5vw,36px);padding-block:clamp(24px,3.5vw,48px);align-items:center}
+.hero-iso .hero-grid{width:100%;grid-template-columns:minmax(0,.7fr) minmax(0,1.9fr);gap:clamp(12px,2.5vw,36px);padding-block:clamp(24px,3.5vw,48px);align-items:center}
 .hero-iso .eyebrow-plain{color:var(--red-deep);font-weight:600}
-.hero-iso h1{color:var(--ink);font-size:clamp(36px,4.2vw,58px);max-width:13ch}
+.hero-iso h1{color:var(--ink);font-size:clamp(32px,3.3vw,48px);max-width:12ch}
 .hero-iso .lede{color:#2C3947}
 .hero-iso .btn-solid{background:var(--ink);border-color:var(--ink);color:#fff}
 .hero-iso .btn-red{background:#fff;border-color:var(--ink);color:var(--ink)}
 .hero-iso .btn-red:hover{background:var(--ink);color:#fff}
-.hero-world{position:relative;margin-right:clamp(-120px,-7vw,0px)}
+.hero-world{position:relative}
+@media (min-width:900px){
+  .hero-world{margin-right:clamp(-150px,-8vw,0px)}
+  .hero-iso .hero-copy>*{animation:none}
+}
 .iso{display:block;width:100%;height:auto;overflow:visible}
 .iso [role=button]{cursor:pointer;outline:none}
 .iso [role=button]:focus-visible{filter:drop-shadow(0 0 3px #13202E)}
