@@ -256,18 +256,24 @@ def aak(x, y, s=1.0):
 def bird(x, y, s, cls):
     return f'<g class="bird {cls}" transform="translate({x} {y}) scale({s})"><path class="wing" d="M-8 0Q-4 -5 0 0Q4 -5 8 0" fill="none" stroke="#34495E" stroke-width="1.8" stroke-linecap="round"/></g>'
 
+RAIL = {"l1": (-24, 0), "l2": (-40, -36), "l3": (-28, 0), "l4": (-68, 20), "l5": (-76, -40)}   # per caption (A, dx): centre x = anchor + dx, y = A + tan30 * x
+
 def label(x, y, z, num, text, cls, up=0, tilt=0, dx=0, dy=None):
-    """comic caption box (no numbers) above its anchor, with a dotted stem"""
+    """comic caption on a common diagonal 'rail' parallel to the island, above-left of its station,
+    joined to the station by a dotted pointer"""
     sx, sy = P(x, y, z)
     import unicodedata
     w = 24 + sum(0 if unicodedata.category(ch) == 'Mn' else (8.4 if ord(ch) > 0x900 else 7.8) for ch in text.replace('&amp;', '&'))
-    cy = -14 - up; top = cy - 14
+    A_, dx_ = RAIL[cls]
+    cx = sx + dx_
+    cy = A_ + math.tan(math.radians(30)) * cx
+    ox, oy = cx - sx, cy - sy
     st_ = {"l1": "mine", "l2": "kilns", "l3": "hydrator", "l4": "bagging", "l5": "lab"}.get(cls, "")
-    return (f'<g class="st-label {cls}" data-st="{st_}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in">'
-            f'<path d="M0 0V{cy + 14}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/><circle class="ring" r="5" fill="none" stroke="#D9342D" stroke-width="2"/><circle r="2.8" fill="#D9342D" stroke="#13202E" stroke-width="1"/>'
-            f'<g transform="rotate({tilt} 0 {cy})"><rect x="{-w/2+3:.1f}" y="{top+3}" width="{w:.1f}" height="28" rx="4" fill="#13202E"/>'
-            f'<rect x="{-w/2:.1f}" y="{top}" width="{w:.1f}" height="28" rx="4" fill="#FFF0A8" stroke="#13202E" stroke-width="2"/>'
-            f'<text x="0" y="{cy+5}" font-size="14.5" font-weight="700" fill="#13202E" text-anchor="middle" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g></g>')
+    return (f'<g class="st-label {cls}" data-st="{st_}" transform="translate({sx:.1f} {sy:.1f})">'
+            f'<path d="M0 0L{ox:.1f} {oy + 14:.1f}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/><circle class="ring" r="5" fill="none" stroke="#D9342D" stroke-width="2"/><circle r="2.8" fill="#D9342D" stroke="#13202E" stroke-width="1"/>'
+            f'<g transform="translate({ox:.1f} {oy:.1f})"><g class="st-in"><g transform="rotate({tilt})"><rect x="{-w/2+3:.1f}" y="-11" width="{w:.1f}" height="28" rx="4" fill="#13202E"/>'
+            f'<rect class="cap-box" x="{-w/2:.1f}" y="-14" width="{w:.1f}" height="28" rx="4" fill="#FFF0A8" stroke="#13202E" stroke-width="2"/>'
+            f'<text x="0" y="5" font-size="14.5" font-weight="700" fill="#13202E" text-anchor="middle" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g></g></g>')
 
 def burst(x, y, text, cls, r=26):
     """comic sound-effect starburst (hidden until the script pops it)"""
@@ -342,10 +348,10 @@ def chain_scene(lab):
     global OX, OY, GAPS
     OX, OY = 150.0, 170.0
     GAPS = ((3.5, 1.4), (9.2, 1.3), (11.6, 2.7), (15.5, 1.6))
-    o = ['<svg class="iso chain" viewBox="12 66 852 592" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
+    o = ['<svg class="iso chain" viewBox="12 22 852 636" role="img" aria-label="Illustration of our supply chain: limestone mine, kilns, hydrator, bagging and dispatch">']
     o.append('<circle cx="806" cy="130" r="56" fill="#FFF7D6" opacity=".8" class="sun-halo"/><circle class="sun" cx="806" cy="130" r="36" fill="#FFE38A"/>')
     o.append(bird(160, 160, 1, "bd1") + bird(190, 150, .8, "bd2"))
-    o.append(cloud(80, 130, .8, "cl cl1") + cloud(480, 110, .65, "cl cl2") + cloud(830, 270, .55, "cl cl3"))
+    o.append(cloud(640, 160, .7, "cl cl1") + cloud(480, 110, .65, "cl cl2") + cloud(830, 270, .55, "cl cl3"))
     o.append(island(-.6, -.6, 18.3, 4.2, -1.3, 0, depth=1.3))
     # road along the front
     o.append(f'<polygon points="{pts((2.4,2.95,0),(18.3,2.95,0),(18.3,3.75,0),(2.4,3.75,0))}" fill="#EBD3A6"/>')
@@ -450,8 +456,8 @@ def chain_scene(lab):
     fxw = lab.get("fx", {"thud": "Thud!", "vroom": "Vroom!", "zoom": "Zoom!"})
     o.append(burst(hx - 18, hy - 10, fxw["thud"], "fx-thud1") + burst(qx - 14, qy - 12, fxw["thud"], "fx-thud2") +
              burst(vx, vy, fxw["vroom"], "fx-vroom") + burst(zx, zy, fxw["zoom"], "fx-zoom"))
-    o.append(label(1.0, .6, 2.6, 1, lab["mine"], "l1", tilt=-2) + label(6.6, 1.1, 4.7, 2, lab["kilns"], "l2", tilt=2) +
-             label(10.3, 1.0, 3.6, 3, lab["hydrator"], "l3", tilt=-2) + label(13.6, 1.75, .95, 4, lab["bagging"], "l4", up=34, tilt=2) +
-             label(16.65, .45, 5.4, 5, lab["lab"], "l5", tilt=-2))
+    o.append(label(1.0, .6, 2.0, 1, lab["mine"], "l1", tilt=-2) + label(5.9, 1.6, 3.4, 2, lab["kilns"], "l2", tilt=2) +
+             label(10.3, 1.0, 2.85, 3, lab["hydrator"], "l3", tilt=-2) + label(13.6, 1.75, .85, 4, lab["bagging"], "l4", tilt=2) +
+             label(16.65, .45, 1.74, 5, lab["lab"], "l5", tilt=-2))
     o.append('</svg>')
     return "".join(o)

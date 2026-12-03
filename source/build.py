@@ -708,6 +708,47 @@ ISO_TIPS_EN = {
 HI_ALT = {"": "hi/", "hydrated-lime": "hi/hydrated-lime/", "contact": "hi/contact/"}  # English page -> Hindi page
 
 
+def cal_sticker(root, lang, path):
+    """flashy round sticker for the free 2027 calendar (all pages except the calendar page)"""
+    if path == "calendar" or path.endswith(".html"):
+        return ""
+    hi = lang == "hi"
+    ring = ("मुफ़्त 2027 कैलेंडर ✦ हिंदी + English ✦" if hi else "FREE 2027 CALENDAR ✦ HINDI + ENGLISH ✦")
+    t_title = "Calvara 2027 कैलेंडर" if hi else "Calvara 2027 calendar"
+    t_sub = "हिंदी और English दोनों में। त्योहार, व्रत, पूर्णिमा और छुट्टियाँ।" if hi else "In Hindi and English. Festivals, vrats, purnima and holidays."
+    t_view = "ऑनलाइन देखें" if hi else "View online"
+    t_dl = "PDF डाउनलोड करें" if hi else "Download PDF"
+    t_open = "मुफ़्त 2027 कैलेंडर" if hi else "Free 2027 calendar"
+    t_close = "बंद करें" if hi else "Close"
+    cal = f"{root}calendar/"
+    return f'''<div class="cal-stk" hidden>
+<button type="button" class="cal-stk-btn" aria-expanded="false" aria-label="{t_open}">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stkr" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+<circle cx="63" cy="63" r="56" fill="#13202E"/><circle cx="60" cy="60" r="56" fill="#D9342D" stroke="#13202E" stroke-width="3"/>
+<g class="stk-spin"><text font-size="12" font-weight="800" fill="#fff" font-family="Jost,Hind,system-ui,sans-serif"><textPath href="#stkr" textLength="280" lengthAdjust="spacingAndGlyphs">{ring}</textPath></text></g>
+<circle cx="60" cy="60" r="31" fill="#FFF0A8" stroke="#13202E" stroke-width="2.5"/>
+<rect x="44" y="44" width="32" height="30" rx="4" fill="#fff" stroke="#13202E" stroke-width="2"/><rect x="44" y="44" width="32" height="9" rx="3" fill="#13202E"/>
+<path d="M51 40v8M69 40v8" stroke="#13202E" stroke-width="2.5" stroke-linecap="round"/>
+<text x="60" y="68.5" text-anchor="middle" font-size="12" font-weight="800" fill="#D9342D" font-family="Jost,system-ui,sans-serif">2027</text></svg>
+</button>
+<div class="cal-stk-card" role="dialog" aria-label="{t_title}">
+<button type="button" class="cal-stk-x" aria-label="{t_close}">&#215;</button>
+<a class="cal-stk-thumb" href="{cal}"><img src="{cal}cover-s.webp" alt="" width="420" height="594" loading="lazy"></a>
+<div><b>{t_title}</b><p>{t_sub}</p>
+<div class="cal-stk-acts"><a class="cal-stk-view" href="{cal}">{t_view}</a><a class="cal-stk-dl" href="{cal}Calvara-Calendar-2027-A4.pdf" download>{lic("download")}{t_dl}</a></div></div>
+</div></div>
+<script>
+(function(){{var s=document.querySelector('.cal-stk'); if(!s) return; var k='calstk-off', now=Date.now();
+try{{ if(+localStorage.getItem(k)>now) return; }}catch(e){{}}
+s.hidden=false; requestAnimationFrame(function(){{ s.classList.add('in'); }});
+var b=s.querySelector('.cal-stk-btn');
+b.addEventListener('click',function(){{ var o=!s.classList.contains('open'); s.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }});
+s.querySelector('.cal-stk-x').addEventListener('click',function(){{ s.classList.remove('open'); s.classList.add('gone'); try{{ localStorage.setItem(k, now+3*864e5); }}catch(e){{}} setTimeout(function(){{ s.hidden=true; }},400); }});
+document.addEventListener('click',function(e){{ if(!s.contains(e.target)) {{ s.classList.remove('open'); b.setAttribute('aria-expanded',false); }} }});
+}})();
+</script>'''
+
+
 def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, lang="en", alt=None, head_html=None, foot_html=None, ui=None, og_image=None, head_extra=""):
 
     canonical = SITE + "/" + (path + "/" if path and not path.endswith(".html") else "")
@@ -771,6 +812,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 </main>
 {foot_html or footer(root)}
 <a class="wa-float" href="{WHATSAPP}" aria-label="{ui['wa']}">{lic("message-circle")}</a>
+{cal_sticker(root, lang, path)}
 <button class="to-top" type="button" aria-label="{ui['top_label']}" hidden>{lic("arrow-up")}<span>{ui['top']}</span></button>
 <a class="jump-quote" href="#quote" aria-label="{ui.get('quote_label', 'Jump to the quote form')}" hidden>{lic("indian-rupee", "ic")}<span>{ui.get('quote', 'Quote')}</span></a>
 <script>
@@ -1388,11 +1430,6 @@ def process_section(root):
 </div>
 <div class="story-steps">{steps}</div>
 </div>
-<div class="reels reels-2">
-{vid("plant-tour", "Inside the plant", "Kiln, hydrators, classifier, packing and the plant lab.")}
-{vid("packing-dispatch", "Packing and dispatch", "25 to 40 kg bags and 900 kg jumbo bags, ready stock.")}
-</div>
-<p class="swipe-hint">Swipe to see both videos.</p>
 </div></section>
 <script>
 (function(){{
@@ -1643,7 +1680,7 @@ def home():
 '''
     page("", root, "", "Hydrated Lime Manufacturer, Jodhpur | Grades 80–92 | Calvara Labs",
          "Hydrated lime in four grades, 80 to 92% Ca(OH)2, made at our plant near Jodhpur. Silica from 1.06%, up to 98.5% through 200 mesh, CoA with every lot.",
-         body, extra_ld=video_ld(), head_extra=hero_preload(root))
+         body, head_extra=hero_preload(root))
 
 
 

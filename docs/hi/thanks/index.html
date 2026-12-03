@@ -63,6 +63,32 @@
 <div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN 08ETMPK7731R1ZN · HSN 2522 · CAS 1305-62-0</div>
 </footer>
 <a class="wa-float" href="https://wa.me/919892727068?text=Hello%20Calvara%2C%20I%20would%20like%20to%20ask%20about%20hydrated%20lime." aria-label="व्हाट्सऐप पर अक्षय से बात करें"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg></a>
+<div class="cal-stk" hidden>
+<button type="button" class="cal-stk-btn" aria-expanded="false" aria-label="मुफ़्त 2027 कैलेंडर">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stkr" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+<circle cx="63" cy="63" r="56" fill="#13202E"/><circle cx="60" cy="60" r="56" fill="#D9342D" stroke="#13202E" stroke-width="3"/>
+<g class="stk-spin"><text font-size="12" font-weight="800" fill="#fff" font-family="Jost,Hind,system-ui,sans-serif"><textPath href="#stkr" textLength="280" lengthAdjust="spacingAndGlyphs">मुफ़्त 2027 कैलेंडर ✦ हिंदी + English ✦</textPath></text></g>
+<circle cx="60" cy="60" r="31" fill="#FFF0A8" stroke="#13202E" stroke-width="2.5"/>
+<rect x="44" y="44" width="32" height="30" rx="4" fill="#fff" stroke="#13202E" stroke-width="2"/><rect x="44" y="44" width="32" height="9" rx="3" fill="#13202E"/>
+<path d="M51 40v8M69 40v8" stroke="#13202E" stroke-width="2.5" stroke-linecap="round"/>
+<text x="60" y="68.5" text-anchor="middle" font-size="12" font-weight="800" fill="#D9342D" font-family="Jost,system-ui,sans-serif">2027</text></svg>
+</button>
+<div class="cal-stk-card" role="dialog" aria-label="Calvara 2027 कैलेंडर">
+<button type="button" class="cal-stk-x" aria-label="बंद करें">&#215;</button>
+<a class="cal-stk-thumb" href="../../calendar/"><img src="../../calendar/cover-s.webp" alt="" width="420" height="594" loading="lazy"></a>
+<div><b>Calvara 2027 कैलेंडर</b><p>हिंदी और English दोनों में। त्योहार, व्रत, पूर्णिमा और छुट्टियाँ।</p>
+<div class="cal-stk-acts"><a class="cal-stk-view" href="../../calendar/">ऑनलाइन देखें</a><a class="cal-stk-dl" href="../../calendar/Calvara-Calendar-2027-A4.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg>PDF डाउनलोड करें</a></div></div>
+</div></div>
+<script>
+(function(){var s=document.querySelector('.cal-stk'); if(!s) return; var k='calstk-off', now=Date.now();
+try{ if(+localStorage.getItem(k)>now) return; }catch(e){}
+s.hidden=false; requestAnimationFrame(function(){ s.classList.add('in'); });
+var b=s.querySelector('.cal-stk-btn');
+b.addEventListener('click',function(){ var o=!s.classList.contains('open'); s.classList.toggle('open',o); b.setAttribute('aria-expanded',o); });
+s.querySelector('.cal-stk-x').addEventListener('click',function(){ s.classList.remove('open'); s.classList.add('gone'); try{ localStorage.setItem(k, now+3*864e5); }catch(e){} setTimeout(function(){ s.hidden=true; },400); });
+document.addEventListener('click',function(e){ if(!s.contains(e.target)) { s.classList.remove('open'); b.setAttribute('aria-expanded',false); } });
+})();
+</script>
 <button class="to-top" type="button" aria-label="पेज के ऊपर जाएँ" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg><span>ऊपर</span></button>
 <a class="jump-quote" href="#quote" aria-label="भाव के फ़ॉर्म पर जाएँ" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12" /> <path d="M6 8h12" /> <path d="m6 13 8.5 8" /> <path d="M6 13h3" /> <path d="M9 13c6.667 0 6.667-10 0-10" /></svg><span>भाव</span></a>
 <script>
