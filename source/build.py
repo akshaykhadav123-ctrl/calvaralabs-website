@@ -538,7 +538,7 @@ def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us
 
 
 ORG_LD = {
-    "@context": "https://schema.org", "@type": "Organization", "name": "Calvara Labs & Minerals",
+    "@context": "https://schema.org", "@type": "Organization", "name": "Calvara Labs & Minerals", "foundingDate": "2026",
     "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "email": EMAIL, "telephone": PHONE_TEL,
     "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7 Extension, New Power House Road",
                 "addressLocality": "Jodhpur", "addressRegion": "Rajasthan", "postalCode": "342003", "addressCountry": "IN"},
