@@ -262,8 +262,9 @@ def label(x, y, z, num, text, cls, up=0, tilt=0, dx=0, dy=None):
     import unicodedata
     w = 24 + sum(0 if unicodedata.category(ch) == 'Mn' else (8.4 if ord(ch) > 0x900 else 7.8) for ch in text.replace('&amp;', '&'))
     cy = -14 - up; top = cy - 14
-    return (f'<g class="st-label {cls}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in">'
-            f'<path d="M0 0V{cy + 14}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/><circle r="2.6" fill="#13202E"/>'
+    st_ = {"l1": "mine", "l2": "kilns", "l3": "hydrator", "l4": "bagging", "l5": "lab"}.get(cls, "")
+    return (f'<g class="st-label {cls}" data-st="{st_}" transform="translate({sx:.1f} {sy:.1f})"><g class="st-in">'
+            f'<path d="M0 0V{cy + 14}" stroke="#13202E" stroke-width="1.6" stroke-dasharray="2 3"/><circle class="ring" r="5" fill="none" stroke="#D9342D" stroke-width="2"/><circle r="2.8" fill="#D9342D" stroke="#13202E" stroke-width="1"/>'
             f'<g transform="rotate({tilt} 0 {cy})"><rect x="{-w/2+3:.1f}" y="{top+3}" width="{w:.1f}" height="28" rx="4" fill="#13202E"/>'
             f'<rect x="{-w/2:.1f}" y="{top}" width="{w:.1f}" height="28" rx="4" fill="#FFF0A8" stroke="#13202E" stroke-width="2"/>'
             f'<text x="0" y="{cy+5}" font-size="14.5" font-weight="700" fill="#13202E" text-anchor="middle" font-family="Jost,Hind,system-ui,sans-serif">{text}</text></g></g></g>')
@@ -351,7 +352,7 @@ def chain_scene(lab):
     o.append(''.join(f'<polygon points="{pts((x,3.33,0),(x+.45,3.33,0),(x+.45,3.39,0),(x,3.39,0))}" fill="#fff" opacity=".8"/>' for x in [2.8 + i * 1.0 for i in range(15)]))
     o.append(tree(4.1, -.3, 0, 1.3, .4) + tree(8.4, -.4, 0, 1.2, .38) + tree(18.0, 2.2, 0, 1.4, .42))
     # 1 mine: terraced limestone quarry with an excavator
-    o.append('<g class="mine" tabindex="0" role="button" aria-label="' + lab["mine"] + '">')
+    _c = P(1.3, 1.1, 1.0); o.append(f'<g class="mine stn" data-st="mine" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["mine"]}">')
     for k, (x1, y1) in enumerate(((3.0, 2.7), (2.4, 2.1), (1.8, 1.5), (1.2, .9))):
         o.append(box(-.5, -.5, k * .5, x1, y1, k * .5 + .5, "stone"))
         o.append(f'<polygon points="{pts((-.5,y1,k*.5+.18),(x1,y1,k*.5+.18),(x1,y1,k*.5+.24),(-.5,y1,k*.5+.24))}" fill="#C9BFAE" opacity=".6"/>')
@@ -363,7 +364,7 @@ def chain_scene(lab):
     o.append('</g>')
     # 2 kilns: round brick shaft kilns with a gallery and railing on top (like the Ransigaon kilns)
     o.append('<defs><linearGradient id="kgrad" x1="0" x2="1"><stop offset="0" stop-color="#F3E3C8"/><stop offset=".45" stop-color="#E4C9A2"/><stop offset="1" stop-color="#C39C70"/></linearGradient></defs>')
-    o.append('<g class="kiln" tabindex="0" role="button" aria-label="' + lab["kilns"] + '">')
+    _c = P(6.6, 1.1, 1.9); o.append(f'<g class="kiln stn" data-st="kilns" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["kilns"]}">')
     o.append(box(4.5, .15, 0, 8.6, 2.05, .62, "stone"))                     # rubble-stone base wall
     KA = (5.6, 1.1, .68, 3.5, "k1"); KB = (7.6, 1.1, .6, 3.0, "k2")
     for (cx, cy, r, h, cls) in (KA, KB):
@@ -392,7 +393,7 @@ def chain_scene(lab):
     # hoppers where the trucks tip their loads
     o.append(hopper(3.95, 2.4, 4.45, 2.92, .5, "dh"))
     # 3 hydrator with water tank and steam
-    o.append('<g class="hydrator" tabindex="0" role="button" aria-label="' + lab["hydrator"] + '">')
+    _c = P(10.5, 1.3, 1.1); o.append(f'<g class="hydrator stn" data-st="hydrator" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["hydrator"]}">')
     o.append(box(9.7, .3, 0, 11.4, 2.3, 2.0, "teal"))
     o.append(f'<polygon points="{pts((11.4,.7,.6),(11.4,1.3,.6),(11.4,1.3,1.4),(11.4,.7,1.4))}" fill="#3E8F85"/>')
     dm = [(10.95, 2.3, 1.55), (11.15, 2.3, 1.3), (10.95, 2.3, 1.05), (10.75, 2.3, 1.3)]
@@ -416,7 +417,7 @@ def chain_scene(lab):
     o.append(f'<path d="{pipe}" fill="none" stroke="#9AA6B2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>')
     for i in range(5):
         o.append(f'<circle r="2" fill="#fff"><animateMotion path="{pipe}" dur="3.2s" begin="{-i * .64:.2f}s" repeatCount="indefinite"/></circle>')
-    o.append('<g class="lab" tabindex="0" role="button" aria-label="' + lab["lab"] + '">')
+    _c = P(16.65, .45, 1.6); o.append(f'<g class="lab stn" data-st="lab" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["lab"]}">')
     o.append(box(L, -.6, 0, L + 1.9, 1.5, 1.6, ("#FFFFFF", "#E9EFF5", "#D3DDE7")))
     for k in range(4):
         o.append(f'<polygon class="{"blink" if k == 2 else ""}" points="{pts((L+1.9,-.35+k*.47,.55),(L+1.9,-.05+k*.47,.55),(L+1.9,-.05+k*.47,1.15),(L+1.9,-.35+k*.47,1.15))}" fill="#9CCBF2"/>')
@@ -427,9 +428,9 @@ def chain_scene(lab):
     o.append(f'<g transform="translate({fx:.1f} {fy:.1f})"><path d="M-3.5 -18V-10L-11 3H11L3.5 -10V-18Z" fill="#fff" stroke="#13202E" stroke-width="1.7" stroke-linejoin="round"/><path d="M-7.8 -2H7.8L11 3H-11Z" fill="#7FD0C5"/><circle class="bub b0" cx="-2" cy="-4" r="1.6" fill="#fff"/><circle class="bub b1" cx="2.5" cy="-5" r="1.2" fill="#fff"/><circle class="bub b2" cx="0" cy="-3" r="1" fill="#fff"/></g>')
     o.append('</g>')
     cx, cy = P(L + .95, .45, 3.9)
-    o.append(f'<g class="crystal-wrap" tabindex="0" role="button" aria-label="Hydroxyapatite" transform="translate({cx:.1f} {cy:.1f})"><g class="crystal"><g class="crystal-tw">{crystal(0, 0, 18, 30)}</g></g></g>')
+    o.append(f'<g class="crystal-wrap stn" data-st="lab" tabindex="0" role="button" aria-label="Hydroxyapatite" transform="translate({cx:.1f} {cy:.1f})"><g class="crystal"><g class="crystal-tw">{crystal(0, 0, 18, 30)}</g></g></g>')
     # 4 bagging: sacks in the four grade colours, and a signboard with the grades
-    o.append('<g class="bagging">')
+    _c = P(13.6, 1.9, .5); o.append(f'<g class="bagging stn" data-st="bagging" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["bagging"]}">')
     GR = (("92", "#D9342D"), ("90", "#C46A12"), ("85", "#2F8A7E"), ("80", "#3F6FC2"))
     for i, (g, band) in enumerate(GR):
         x, y, z, w, h = 12.2 + i * .95, 1.75, 0, .66, .82

@@ -624,23 +624,55 @@ function step(now){
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ requestAnimationFrame(step); }
 else { V.forEach(function(v){ v.it.forEach(function(e){ e.style.opacity=1; }); }); }
 var pan=h.querySelector('.scene-pan');
-if(pan && !matchMedia('(prefers-reduced-motion: reduce)').matches){ var held=0, mine=false, t0=performance.now();
-  var hold=function(){ held=performance.now()+7000; }; ['touchstart','pointerdown','wheel'].forEach(function(ev){ pan.addEventListener(ev,hold,{passive:true}); });
+h._held=0;
+if(pan && !matchMedia('(prefers-reduced-motion: reduce)').matches){ var mine=false, t0=performance.now();
+  var hold=function(){ if(h._held!==Infinity) h._held=performance.now()+7000; }; ['touchstart','pointerdown','wheel'].forEach(function(ev){ pan.addEventListener(ev,hold,{passive:true}); });
   pan.addEventListener('scroll',function(){ if(!mine) hold(); },{passive:true});
   (function glide(now){ var m=pan.scrollWidth-pan.clientWidth;
-    if(m>4 && now>held){ var x=(1-Math.cos((now-t0)/22000*2*Math.PI))/2*m; mine=true; pan.scrollLeft=x; requestAnimationFrame(function(){ mine=false; }); }
-    else if(now<=held){ t0=now - Math.acos(1-2*(pan.scrollLeft/(m||1)))/(2*Math.PI)*22000; }
+    if(m>4 && now>h._held){ var x=(1-Math.cos((now-t0)/22000*2*Math.PI))/2*m; mine=true; pan.scrollLeft=x; requestAnimationFrame(function(){ mine=false; }); }
+    else if(now<=h._held && h._held!==Infinity){ t0=now - Math.acos(1-2*(pan.scrollLeft/(m||1)))/(2*Math.PI)*22000; }
     requestAnimationFrame(glide); })(t0);
 }
-var SEL='.mine,.kiln,.hydrator,.lab,.crystal-wrap,.gtile';
-function act(t){
-  if(t.classList.contains('gtile')){ bump(t,'hop'); show(t,T.g[t.dataset.g]+' <a href="'+T.gl+'">'+T.gt+'</a>'); }
-  else if(t.classList.contains('mine')){ bump(t.querySelector('.exc-arm'),'dig'); show(t,T.mine); }
-  else if(t.classList.contains('kiln')){ bump(t,'burst'); show(t,T.kiln); }
-  else if(t.classList.contains('hydrator')){ bump(t,'burst'); show(t,T.hyd); }
-  else { bump(svg.querySelector('.crystal-tw'),'twirl'); show(svg.querySelector('.crystal-wrap'),T.cr+' <a href="'+T.crl+'">'+T.crt+'</a>'); } }
-h.addEventListener('click',function(e){ var t=e.target.closest(SEL); if(t) act(t); else if(!e.target.closest('.iso-tip')) tip.hidden=true; });
-h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var t=e.target.closest(SEL); if(t){ e.preventDefault(); act(t); } } });
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var det=h.querySelector('.detail'), hint=h.querySelector('.iso-hint'), ORDER=['mine','kilns','hydrator','bagging','lab'], cur=-1, vbRaf=0;
+function phone(){ return matchMedia('(max-width:899px)').matches; }
+function vbGet(){ var v=svg.viewBox.baseVal; return [v.x,v.y,v.width,v.height]; }
+var vbA=vbGet(), vbCur=vbA.slice();
+function vbSet(v){ vbCur=v; svg.setAttribute('viewBox',v.map(function(n){ return n.toFixed(1); }).join(' ')); }
+function ez(t){ return t>=1?1:1-Math.pow(2,-10*t); }
+function vbTo(v,dur){ cancelAnimationFrame(vbRaf); if(rm||dur<5){ vbSet(v); return; } var f=vbCur.slice(), s=performance.now();
+  (function k(now){ var t=Math.min(1,(now-s)/dur), e=ez(t); vbSet(f.map(function(a,i){ return a+(v[i]-a)*e; })); if(t<1) vbRaf=requestAnimationFrame(k); })(s); }
+function target(st){ var g=svg.querySelector('.stn[data-st="'+st+'"][data-cx]'), sx=+g.dataset.cx, sy=+g.dataset.cy, P=phone(), Z=P?1.8:1.9,
+  Wp=svg.clientWidth, Hp=svg.clientHeight, s=Wp/vbA[2]*Z, visL=pan?pan.scrollLeft:0, visW=pan?pan.clientWidth:Wp, cxp=visL+visW*(P?.5:.3), cyp=Hp*(P?.42:.5);
+  return [sx-cxp/s, sy-cyp/s, vbA[2]/Z, vbA[3]/Z]; }
+function setPane(st,dir){ [].forEach.call(det.querySelectorAll('.dt-pane'),function(p){ var on=p.dataset.st===st; p.classList.toggle('on',on); p.classList.remove('in');
+    if(on){ p.style.setProperty('--dx',(dir||0)*40+'px'); void p.offsetWidth; p.classList.add('in'); } });
+  [].forEach.call(det.querySelectorAll('.dt-dots i'),function(d){ d.classList.toggle('on',d.dataset.st===st); });
+  det.querySelector('.dt-prev').disabled=st===ORDER[0]; det.querySelector('.dt-next').disabled=st===ORDER[ORDER.length-1]; }
+function openSt(st,ev){ tip.hidden=true; var i=ORDER.indexOf(st), first=cur<0, dir=first?0:(i>cur?1:-1); if(i===cur) return; cur=i;
+  h._held=Infinity; h.classList.add('zoomed'); if(hint) hint.classList.add('gone');
+  setPane(st,dir); vbTo(target(st),first?800:700);
+  if(first){ det.hidden=false; var r=det.getBoundingClientRect(), ox=ev&&ev.clientX?ev.clientX-r.left:r.width/2, oy=ev&&ev.clientY?ev.clientY-r.top:r.height/2;
+    det.style.setProperty('--ox',ox+'px'); det.style.setProperty('--oy',oy+'px');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ det.classList.add('open'); }); }); }
+  var g=svg.querySelector('.stn[data-st="'+st+'"]');
+  if(st==='kilns'||st==='hydrator') bump(g,'burst'); if(st==='mine') bump(svg.querySelector('.exc-arm'),'dig'); if(st==='lab') bump(svg.querySelector('.crystal-tw'),'twirl'); }
+function closeSt(){ if(cur<0) return; cur=-1; det.classList.remove('open'); h.classList.remove('zoomed'); vbTo(vbA,700);
+  setTimeout(function(){ if(cur<0) det.hidden=true; },520); h._held=performance.now()+2500; }
+det.querySelector('.dt-x').addEventListener('click',closeSt);
+det.querySelector('.dt-prev').addEventListener('click',function(){ if(cur>0) openSt(ORDER[cur-1]); });
+det.querySelector('.dt-next').addEventListener('click',function(){ if(cur<ORDER.length-1) openSt(ORDER[cur+1]); });
+document.addEventListener('keydown',function(e){ if(cur<0) return; if(e.key==='Escape') closeSt(); else if(e.key==='ArrowRight'&&cur<ORDER.length-1) openSt(ORDER[cur+1]); else if(e.key==='ArrowLeft'&&cur>0) openSt(ORDER[cur-1]); });
+var tx=null, ty=null; det.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+det.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
+  if(dy>70&&Math.abs(dx)<50) closeSt(); else if(Math.abs(dx)>60&&Math.abs(dy)<50){ if(dx<0&&cur<ORDER.length-1) openSt(ORDER[cur+1]); if(dx>0&&cur>0) openSt(ORDER[cur-1]); } },{passive:true});
+addEventListener('resize',function(){ if(cur>=0) vbTo(target(ORDER[cur]),1); });
+h.addEventListener('click',function(e){ if(e.target.closest('.detail')) return;
+  var gt=e.target.closest('.gtile'); if(gt){ bump(gt,'hop'); show(gt,T.g[gt.dataset.g]+' <a href="'+T.gl+'">'+T.gt+'</a>'); return; }
+  var s=e.target.closest('.stn,.st-label'); if(s&&s.dataset.st){ openSt(s.dataset.st,e); return; }
+  if(!e.target.closest('.iso-tip')) tip.hidden=true;
+  if(cur>=0&&e.target.closest('svg.iso')) closeSt(); });
+h.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var s=e.target.closest('.stn'); if(s&&s.dataset.st){ e.preventDefault(); openSt(s.dataset.st); } } });
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches){ var mt=false; h.addEventListener('pointermove',function(e){ if(mt) return; mt=true; requestAnimationFrame(function(){ mt=false;
   svg.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3)); svg.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3)); }); }); }
 })();
@@ -651,11 +683,12 @@ def iso_hero(copy_html, tips):
     """light hero with the looping supply-chain scene; copy_html is the inner markup of .hero-copy"""
     sys.path.insert(0, str(ROOT / "tools"))
     from iso_scene import chain_scene
+    import iso_detail as D
     import html as _h
     tiles = "".join(f'<button type="button" class="gtile g{g}" data-g="{g}">{g}</button>' for g in ("92", "90", "85", "80"))
     return (f'<section class="hero hero-iso" data-tips="{_h.escape(json.dumps(tips, ensure_ascii=False))}"><div class="iso-pin"><div class="wrap hero-grid">'
             f'<div class="hero-copy">{copy_html}</div>'
-            f'<div class="hero-world"><div class="scene-pan">{chain_scene(tips["st"])}</div><div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
+            f'<div class="hero-world"><div class="scene-pan">{chain_scene(tips["st"])}</div>{D.panel(D.DET_HI if tips.get("lang") == "hi" else D.DET_EN, D.UI_HI if tips.get("lang") == "hi" else D.UI_EN)}<div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
             f'</div></div></section>{ISO_JS}')
 
 

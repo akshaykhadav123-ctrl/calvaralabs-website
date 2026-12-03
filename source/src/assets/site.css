@@ -1149,7 +1149,7 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .iso .crystal-tw{transform-box:fill-box;transform-origin:center}
 .iso .crystal-tw.twirl{animation:twirl .9s cubic-bezier(.3,1.2,.4,1)}
 @keyframes twirl{0%{transform:scaleX(1)}25%{transform:scaleX(-1) translateY(-8px)}50%{transform:scaleX(1) translateY(-14px)}75%{transform:scaleX(-1) translateY(-6px)}100%{transform:scaleX(1)}}
-.iso .st-label{pointer-events:none}
+.iso .st-label{pointer-events:auto;cursor:pointer;transition:opacity .3s}
 .scene-pan{position:relative}
 .iso .st-in{transform-box:view-box}
 /* gentle mouse parallax on desktop */
@@ -1217,6 +1217,75 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .iso .blink{animation:blink 4s steps(1) infinite}
 @keyframes blink{0%,60%{fill:#9CCBF2}61%,100%{fill:#FFE38A}}
 .iso .veh{will-change:transform}
+/* ===== explore: hotspots, zoom and detail cards (Material-style motion) ===== */
+.iso .ring{transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+.iso-hint{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px 6px 10px;font-family:var(--display);font-weight:600;font-size:14px;color:var(--ink);box-shadow:0 4px 0 rgba(19,32,46,.14);white-space:nowrap;pointer-events:none;transition:opacity .3s cubic-bezier(.2,0,0,1),transform .3s cubic-bezier(.2,0,0,1);margin:0}
+.iso-hint span{width:10px;height:10px;border-radius:50%;background:#D9342D;animation:hintPulse 1.6s infinite}
+@keyframes hintPulse{0%{box-shadow:0 0 0 0 rgba(217,52,45,.55)}70%,100%{box-shadow:0 0 0 9px rgba(217,52,45,0)}}
+.iso-hint.gone{opacity:0;transform:translate(-50%,-10px)}
+.zoomed .iso .st-label,.zoomed .grade-legend{opacity:0;pointer-events:none}
+.zoomed .iso{overflow:hidden}
+.grade-legend{transition:opacity .3s}
+.detail{position:absolute;z-index:6;right:clamp(0px,8vw,150px);top:3%;width:min(380px,44%);clip-path:circle(0px at var(--ox,50%) var(--oy,50%));transition:clip-path .65s cubic-bezier(.2,0,0,1)}
+.detail.open{clip-path:circle(2400px at var(--ox,50%) var(--oy,50%))}
+.dt-card{background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:14px 18px 16px;margin:0 6px 6px 0}
+.dt-top{display:flex;align-items:center;justify-content:space-between}
+.dt-dots{display:flex;gap:6px}
+.dt-dots i{display:block;width:8px;height:8px;border-radius:999px;background:#CDD3DA;transition:width .35s cubic-bezier(.2,0,0,1),background .35s}
+.dt-dots i.on{width:24px;background:#D9342D}
+.dt-x{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.dt-x:hover{background:var(--ink);color:#fff}
+.dt-pane{display:none}
+.dt-pane.on{display:block}
+.dt-pane h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.2;margin:8px 0 8px;color:var(--ink)}
+.dt-ill{background:#EEF7FF;border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;margin:0 0 12px}
+.dt-ill svg{display:block;width:100%;height:auto}
+.dt-pane p{font-size:15.5px;line-height:1.5;color:#2C3947;margin:0 0 8px}
+.dt-link{display:inline-block;font-weight:600;color:var(--red-deep);margin-top:2px}
+.dt-pane.in>*{animation:dtIn .55s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i,0) * 55ms + 80ms)}
+@keyframes dtIn{from{opacity:0;transform:translate(var(--dx,0px),14px)}}
+.dt-nav{display:flex;gap:10px;margin-top:12px}
+.dt-nav button{flex:1;height:44px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--display);font-weight:600;font-size:15px;cursor:pointer;transition:transform .15s,opacity .2s}
+.dt-nav button:active{transform:scale(.97)}
+.dt-nav .dt-next{background:var(--ink);color:#fff}
+.dt-nav button:disabled{opacity:.3;cursor:default}
+/* little method animations inside the cards */
+.ill .pick{transform-box:view-box;transform-origin:0 0;animation:pick 1.1s ease-in-out infinite}
+@keyframes pick{0%,100%{transform:rotate(0)}45%{transform:rotate(-30deg)}58%{transform:rotate(8deg)}}
+.ill .chip{opacity:0;animation:chip 1.1s ease-out infinite}
+.ill .c1{animation-delay:.08s}.ill .c2{animation-delay:.16s}
+@keyframes chip{0%,52%{opacity:0;transform:translate(0,0)}58%{opacity:1}100%{opacity:0;transform:translate(24px,-20px) rotate(120deg)}}
+.ill .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(1.1,.88) skewX(5deg)}}
+.ill .co2{opacity:0;animation:co2 2.6s ease-out infinite}
+.ill .b1{animation-delay:1.3s}
+@keyframes co2{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(22px,-74px)}}
+.ill .drop{opacity:0;animation:drop 1.2s ease-in infinite}
+.ill .d1{animation-delay:.3s}.ill .d2{animation-delay:.6s}
+@keyframes drop{0%{opacity:0;transform:translateY(-8px)}20%{opacity:1}100%{opacity:0;transform:translateY(44px)}}
+.ill .heat{opacity:0;animation:heat 1.8s ease-in-out infinite}
+.ill .h1{animation-delay:.6s}.ill .h2{animation-delay:1.2s}
+@keyframes heat{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.ill .pw{animation:pw 2.2s ease-in-out infinite}
+.ill .p1{animation-delay:.3s}.ill .p2{animation-delay:.7s}.ill .p3{animation-delay:1.1s}
+@keyframes pw{50%{transform:translateY(-4px)}}
+.ill .fill{animation:fillUp 3.2s cubic-bezier(.2,0,0,1) infinite}
+@keyframes fillUp{0%{transform:translateY(90px)}75%,100%{transform:translateY(0)}}
+.ill .spout{animation:spout .35s linear infinite}
+@keyframes spout{to{stroke-dashoffset:-8}}
+.ill .spin{transform-box:fill-box;transform-origin:center;animation:spinx 3.2s ease-in-out infinite}
+@keyframes spinx{50%{transform:scaleX(-1)}}
+.ill .fb{transform-box:fill-box;transform-origin:center;opacity:0;animation:bub 1.6s ease-in infinite}
+.ill .f1{animation-delay:.5s}.ill .f2{animation-delay:1s}
+@media (max-width:899px){
+  .detail{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;z-index:80;max-height:66vh;overflow:auto;transition:clip-path .55s cubic-bezier(.2,0,0,1)}
+  .dt-card{padding:12px 14px 14px}
+  .dt-pane h3{font-size:19px;margin:6px 0}
+  .dt-pane p{font-size:15px}
+  .iso-hint{font-size:13px;top:1%}
+}
+@media (prefers-reduced-motion:reduce){.ill *,.detail,.dt-pane.in>*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){.iso *{animation:none!important}}
 /* top moving strip: light, so the first thing on screen is bright */
 .ticker-top{background:#FFF3D6;color:#2C3947;border-bottom:1px solid #F1DDAA}
