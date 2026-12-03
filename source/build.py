@@ -560,9 +560,8 @@ if PLANT_GEO:
 
 
 def video_ld():
-    """VideoObject for the three plant clips shown on the home page."""
+    """VideoObject for the plant clips shown on the home page."""
     clips = [
-        ("hero-bg", "Calvara lime plant, Ransigaon", "Our own lime plant near Jodhpur: limestone kilns feeding the hydrators, our signature clip over the home page.", "hero-bg-poster.jpg", 25),
         ("plant-tour", "Inside the plant: kiln to lab", "Walk-through of the plant at Ransigaon, Jodhpur: kiln, raw-material stock, hydrators, classifier, bag and jumbo-bag packing and the plant lab.", "plant-tour-poster.jpg", 22),
         ("packing-dispatch", "Packing and dispatch", "Packing and dispatch at our Ransigaon plant: 25 to 40 kg bags and 900 kg jumbo bags, ready stock.", "packing-dispatch-poster.jpg", 14),
     ]
@@ -575,10 +574,76 @@ def video_ld():
 
 
 def hero_preload(root):
-    m = f"{root}assets/media/hero-bg-poster"
-    return (f'<link rel="preload" as="image" href="{m}-m.webp" media="(max-width:600px)" fetchpriority="high">\n'
-            f'<link rel="preload" as="image" href="{m}-768.webp" media="(min-width:601px) and (max-width:768px)" fetchpriority="high">\n'
-            f'<link rel="preload" as="image" href="{m}.webp" media="(min-width:769px)" fetchpriority="high">\n')
+    return ""   # the hero is an inline SVG scene now: nothing to preload
+
+
+ISO_JS = """<script>
+(function(){
+var h=document.querySelector('.hero-iso'); if(!h) return;
+var svg=h.querySelector('svg.iso'), pin=h.querySelector('.iso-pin'), cap=h.querySelector('.iso-cap'), capT=cap.querySelector('span'), tip=h.querySelector('.iso-tip'), world=h.querySelector('.hero-world');
+var T=JSON.parse(h.getAttribute('data-tips'));
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var wk=svg.querySelector('.walker-pos'), ax=+wk.dataset.ax, ay=+wk.dataset.ay, bx=+wk.dataset.bx, by=+wk.dataset.by;
+var sacks=[].slice.call(svg.querySelectorAll('.sack')), spin=svg.querySelector('.crystal-spin');
+function cl(v){return v<0?0:v>1?1:v} function seg(p,a,b){return cl((p-a)/(b-a))}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+var last=-1, stage=-1, lastW=-1, tick=false, stopT;
+function prog(){ if(rm) return 1; var r=h.getBoundingClientRect();
+  if(getComputedStyle(pin).position==='sticky'){ var top=parseFloat(getComputedStyle(pin).top)||0, d=h.offsetHeight-pin.offsetHeight; return d>0?cl((top-r.top)/(d*.9)):1; }
+  return cl(scrollY/380); }
+function draw(){ tick=false; var p=prog(); if(p===last) return; last=p;
+  svg.style.setProperty('--b',ease(seg(p,.03,.28)).toFixed(3));
+  var w=ease(seg(p,.31,.58)), x=ax+(bx-ax)*w, y=ay+(by-ay)*w;
+  wk.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
+  if(w!==lastW && w>0 && w<1){ wk.classList.add('walking'); clearTimeout(stopT); stopT=setTimeout(function(){wk.classList.remove('walking')},160); } lastW=w;
+  sacks.forEach(function(s,i){ var k=seg(p,.6+i*.055,.7+i*.055); s.style.setProperty('--sk',(k<1?k*(1+.35*Math.sin(k*Math.PI)):1).toFixed(3)); });
+  spin.style.transform='scaleX('+Math.cos(p*Math.PI*4).toFixed(3)+')';
+  var st=p<.29?0:p<.6?1:2;
+  if(st!==stage){ stage=st; capT.textContent=T.cap[st]; cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop'); }
+}
+function req(){ if(!tick){ tick=true; requestAnimationFrame(draw); } }
+addEventListener('scroll',req,{passive:true}); addEventListener('resize',function(){last=-1;req();}); draw();
+function bump(el,c){ el.classList.remove(c); requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add(c); }); }); setTimeout(function(){el.classList.remove(c)},1000); }
+var hideT;
+function show(el,html){ var wr=world.getBoundingClientRect(), b=el.getBoundingClientRect(); tip.innerHTML=html; tip.hidden=false;
+  var half=Math.min(tip.offsetWidth/2, wr.width/2), cx=b.left+b.width/2-wr.left, l=Math.max(half+4,Math.min(wr.width-half-4,cx));
+  tip.style.left=l+'px'; tip.style.top=(b.top-wr.top)+'px'; tip.style.setProperty('--ar',(50+(cx-l)/tip.offsetWidth*100)+'%');
+  clearTimeout(hideT); hideT=setTimeout(function(){tip.hidden=true},6000); }
+function act(t){
+  if(t.classList.contains('sack')){ bump(t,'hop'); show(t,T.g[t.dataset.g]+' <a href="'+T.gl+'">'+T.gt+'</a>'); }
+  else if(t.classList.contains('kiln')){ bump(t,'burst'); show(t,T.kiln); }
+  else if(t.classList.contains('crystal-wrap')){ bump(t.querySelector('.crystal-tw'),'twirl'); show(t,T.cr+' <a href="'+T.crl+'">'+T.crt+'</a>'); }
+  else { bump(t.querySelector('.walker-body'),'jump'); show(t,T.wk); } }
+svg.addEventListener('click',function(e){ var t=e.target.closest('.sack,.kiln,.crystal-wrap,.walker-pos'); if(t) act(t); else tip.hidden=true; });
+svg.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ var t=e.target.closest('.sack,.kiln,.crystal-wrap,.walker-pos'); if(t){ e.preventDefault(); act(t); } } });
+if(!rm && matchMedia('(pointer:fine)').matches){ var mt=false; h.addEventListener('pointermove',function(e){ if(mt) return; mt=true; requestAnimationFrame(function(){ mt=false;
+  svg.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3)); svg.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3)); }); }); }
+})();
+</script>"""
+
+
+def iso_hero(copy_html, tips):
+    """light isometric hero; copy_html is the inner markup of .hero-copy, tips the per-language strings"""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from iso_scene import scene
+    import html as _h
+    return (f'<section class="hero hero-iso" data-tips="{_h.escape(json.dumps(tips, ensure_ascii=False))}"><div class="iso-pin"><div class="wrap hero-grid">'
+            f'<div class="hero-copy">{copy_html}</div>'
+            f'<div class="hero-world">{scene()}<p class="iso-cap" aria-live="polite"><i aria-hidden="true">&#8595;</i><span>{tips["cap"][0]}</span></p><div class="iso-tip" hidden></div></div>'
+            f'</div></div></section>{ISO_JS}')
+
+
+ISO_TIPS_EN = {
+    "cap": ["Scroll to raise the bridge", "Every lot is tested in our plant lab", "Four grades, ready to ship. Tap a sack."],
+    "g": {"92": "<b>Grade 92</b>: at least 92 % Ca(OH)<sub>2</sub>, silica up to 1.06 %.",
+          "90": "<b>Grade 90</b>: at least 90 % Ca(OH)<sub>2</sub>, silica up to 3 %.",
+          "85": "<b>Grade 85</b>: at least 85 % Ca(OH)<sub>2</sub>, silica up to 5 %.",
+          "80": "<b>Grade 80</b>: at least 80 % Ca(OH)<sub>2</sub>, silica up to 8 %."},
+    "gl": "hydrated-lime/", "gt": "See all grades",
+    "kiln": "Our kilns at Ransigaon turn limestone into quicklime. Then we hydrate it, mill it and test it.",
+    "cr": "Hydroxyapatite, our calcium phosphate for oral care and more.", "crl": "hydroxyapatite/", "crt": "Read more",
+    "wk": "Namaste! Every lot ships with its Certificate of Analysis.",
+}
 
 
 HI_ALT = {"": "hi/", "hydrated-lime": "hi/hydrated-lime/", "contact": "hi/contact/"}  # English page -> Hindi page
@@ -1429,16 +1494,12 @@ import hindi  # noqa: E402  (Hindi pages; uses the helpers above)
 def home():
     root = ""
     motion_js = motion_section(root).split("</section>", 1)[1]  # reuse the play/pause script only
-    body = f'''
-<section class="hero hero-video"><video class="hero-bg" muted loop playsinline preload="none" data-poster="assets/media/hero-bg-poster.webp" aria-hidden="true"><source src="assets/media/hero-bg.webm" type="video/webm"><source src="assets/media/hero-bg.mp4" type="video/mp4"></video><div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="eyebrow-plain">Hydrated lime · Jodhpur, Rajasthan</p>
+    hero_copy = f'''<p class="eyebrow-plain">Hydrated lime · Jodhpur, Rajasthan</p>
 <h1>Hydrated lime, made to the grade you need.</h1>
 <p class="lede">Four grades from 80 to 92 % Ca(OH)<sub>2</sub>, made at our own plant in Ransigaon, Jodhpur. Every lot is tested in our plant lab and ships with a Certificate of Analysis.</p>
-<div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>
-</div>
-<div class="hero-ladder">{ladder()}</div>
-</div></section>
+<div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
+    body = f'''
+{iso_hero(hero_copy, ISO_TIPS_EN)}
 
 {path_tiles(root)}
 {marquee(MQ_HOME, "lg", speed=55)}

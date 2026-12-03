@@ -461,16 +461,23 @@ def build(B):
 
     # ---------- /hi/ home ----------
     root = "../"
-    body = f'''
-<section class="hero hero-video"><video class="hero-bg" muted loop playsinline preload="none" data-poster="{root}assets/media/hero-bg-poster.webp" aria-hidden="true"><source src="{root}assets/media/hero-bg.webm" type="video/webm"><source src="{root}assets/media/hero-bg.mp4" type="video/mp4"></video><div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="eyebrow-plain">हाइड्रेटेड लाइम · जोधपुर, राजस्थान</p>
+    ISO_TIPS_HI = {
+        "cap": ["पुल उठाने के लिए नीचे स्क्रॉल करें", "हर लॉट की जाँच हमारी प्लांट लैब में", "चार ग्रेड, डिस्पैच के लिए तैयार। किसी बोरी पर टैप करें।"],
+        "g": {"92": "<b>ग्रेड 92</b>: कम से कम 92 % Ca(OH)<sub>2</sub>, सिलिका 1.06 % तक।",
+              "90": "<b>ग्रेड 90</b>: कम से कम 90 % Ca(OH)<sub>2</sub>, सिलिका 3 % तक।",
+              "85": "<b>ग्रेड 85</b>: कम से कम 85 % Ca(OH)<sub>2</sub>, सिलिका 5 % तक।",
+              "80": "<b>ग्रेड 80</b>: कम से कम 80 % Ca(OH)<sub>2</sub>, सिलिका 8 % तक।"},
+        "gl": "hydrated-lime/", "gt": "सभी ग्रेड देखें",
+        "kiln": "रणसीगांव में हमारे भट्ठे चूना पत्थर को चूने में बदलते हैं। फिर हम उसे हाइड्रेट करते हैं, पीसते हैं और जाँचते हैं।",
+        "cr": "हाइड्रॉक्सीएपेटाइट, हमारा कैल्शियम फ़ॉस्फ़ेट।", "crl": "../hydroxyapatite/", "crt": "और पढ़ें",
+        "wk": "नमस्ते! हर लॉट के साथ उसका सर्टिफ़िकेट ऑफ़ एनालिसिस जाता है।",
+    }
+    hero_copy = f'''<p class="eyebrow-plain">हाइड्रेटेड लाइम · जोधपुर, राजस्थान</p>
 <h1>आपकी ज़रूरत के ग्रेड का हाइड्रेटेड लाइम</h1>
 <p class="lede">80 से 92 % Ca(OH)<sub>2</sub> तक चार ग्रेड, जोधपुर के रणसीगांव में हमारे अपने प्लांट में बने। हर लॉट की जाँच हमारी प्लांट लैब में होती है और उसके साथ सर्टिफ़िकेट ऑफ़ एनालिसिस (CoA) आता है।</p>
-<div class="btn-row"><a class="btn btn-solid" href="#quote">भाव पूछें</a><a class="btn btn-red" href="{B.brochure_href(root, 'lime')}" download>{lic("download")}ब्रोशर डाउनलोड करें</a></div>
-</div>
-<div class="hero-ladder">{ladder()}</div>
-</div></section>
+<div class="btn-row"><a class="btn btn-solid" href="#quote">भाव पूछें</a><a class="btn btn-red" href="{B.brochure_href(root, 'lime')}" download>{lic("download")}ब्रोशर डाउनलोड करें</a></div>'''
+    body = f'''
+{B.iso_hero(hero_copy, ISO_TIPS_HI)}
 {B.marquee(["चार ग्रेड", "80 से 92 % Ca(OH)<sub>2</sub>", "हर लॉट की जाँच", "हर डिस्पैच के साथ CoA", "जोधपुर, राजस्थान में निर्मित", "पहले सैंपल, फिर ऑर्डर"], "lg", speed=55)}
 
 {motion(root)}
