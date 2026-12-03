@@ -34,7 +34,7 @@ AUTORESPONSE = ("Thank you for contacting Calvara Labs & Minerals. Akshay Khadav
                 "For a faster reply, WhatsApp +91 98927 27068.\n\n"
                 "Calvara Labs & Minerals, Jodhpur, Rajasthan, India · calvaralabs.com")
 MAPS = "https://www.google.com/maps/search/?api=1&query=Calvara+Labs+and+Minerals+Jodhpur"
-OFFICE = "54 Patrakar Colony, Section 7, New Power House Road, Jodhpur, Rajasthan 342003, India"
+OFFICE = "54 Patrakar Colony, Section 7 Extension, New Power House Road, Jodhpur, Rajasthan 342003, India"
 WORKS = "Ransigaon, Tehsil Bilara, District Jodhpur, Rajasthan, India"
 
 # Real business facts for the LocalBusiness schema. Left unset (None) so nothing
@@ -527,7 +527,7 @@ def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us
 ORG_LD = {
     "@context": "https://schema.org", "@type": "Organization", "name": "Calvara Labs & Minerals",
     "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "email": EMAIL, "telephone": PHONE_TEL,
-    "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7, New Power House Road",
+    "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7 Extension, New Power House Road",
                 "addressLocality": "Jodhpur", "addressRegion": "Rajasthan", "postalCode": "342003", "addressCountry": "IN"},
     "hasMap": MAPS,
     "description": "Hydrated lime (calcium hydroxide) in four grades, 80 to 92% Ca(OH)2, made at Ransigaon, Jodhpur, Rajasthan, India.",
@@ -540,7 +540,7 @@ LOCAL_BUSINESS_LD = {
     "legalName": "Calvara Labs and Minerals",
     "url": SITE + "/", "telephone": PHONE_TEL, "email": EMAIL,
     "image": SITE + "/assets/logo-512.png",
-    "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7, New Power House Road",
+    "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7 Extension, New Power House Road",
                 "addressLocality": "Jodhpur", "addressRegion": "Rajasthan", "postalCode": "342003", "addressCountry": "IN"},
     "areaServed": "IN",
     "taxId": GSTIN,
