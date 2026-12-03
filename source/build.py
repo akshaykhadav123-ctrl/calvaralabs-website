@@ -623,6 +623,15 @@ function step(now){
 }
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ requestAnimationFrame(step); }
 else { V.forEach(function(v){ v.it.forEach(function(e){ e.style.opacity=1; }); }); }
+var pan=h.querySelector('.scene-pan');
+if(pan && !matchMedia('(prefers-reduced-motion: reduce)').matches){ var held=0, mine=false, t0=performance.now();
+  var hold=function(){ held=performance.now()+7000; }; ['touchstart','pointerdown','wheel'].forEach(function(ev){ pan.addEventListener(ev,hold,{passive:true}); });
+  pan.addEventListener('scroll',function(){ if(!mine) hold(); },{passive:true});
+  (function glide(now){ var m=pan.scrollWidth-pan.clientWidth;
+    if(m>4 && now>held){ var x=(1-Math.cos((now-t0)/22000*2*Math.PI))/2*m; mine=true; pan.scrollLeft=x; requestAnimationFrame(function(){ mine=false; }); }
+    else if(now<=held){ t0=now - Math.acos(1-2*(pan.scrollLeft/(m||1)))/(2*Math.PI)*22000; }
+    requestAnimationFrame(glide); })(t0);
+}
 var SEL='.mine,.kiln,.hydrator,.lab,.crystal-wrap,.gtile';
 function act(t){
   if(t.classList.contains('gtile')){ bump(t,'hop'); show(t,T.g[t.dataset.g]+' <a href="'+T.gl+'">'+T.gt+'</a>'); }
@@ -646,7 +655,7 @@ def iso_hero(copy_html, tips):
     tiles = "".join(f'<button type="button" class="gtile g{g}" data-g="{g}">{g}</button>' for g in ("92", "90", "85", "80"))
     return (f'<section class="hero hero-iso" data-tips="{_h.escape(json.dumps(tips, ensure_ascii=False))}"><div class="iso-pin"><div class="wrap hero-grid">'
             f'<div class="hero-copy">{copy_html}</div>'
-            f'<div class="hero-world">{chain_scene(tips["st"])}<ol class="st-key">{"".join(f"<li><b>{i}</b>{tips['st'][k]}</li>" for i, k in enumerate(("mine", "kilns", "hydrator", "bagging", "lab"), 1))}</ol><div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
+            f'<div class="hero-world"><div class="scene-pan">{chain_scene(tips["st"])}</div><div class="grade-legend"><span>{tips["gh"]}</span>{tiles}</div><div class="iso-tip" hidden></div></div>'
             f'</div></div></section>{ISO_JS}')
 
 
