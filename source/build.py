@@ -693,7 +693,7 @@ def iso_hero(copy_html, tips):
 
 
 ISO_TIPS_EN = {
-    "st": {"mine": "Mine", "kilns": "Kilns", "hydrator": "Hydrator", "bagging": "Bagging &amp; dispatch", "lab": "Hydroxyapatite lab", "fx": {"thud": "Thud!", "vroom": "Vroom!", "zoom": "Zoom!"}},
+    "st": {"mine": "Mine", "kilns": "Kilns", "hydrator": "Hydrator", "bagging": "Bagging &amp; dispatch", "lab": "Hydroxyapatite reactor", "fx": {"thud": "Thud!", "vroom": "Vroom!", "zoom": "Zoom!"}},
     "gh": "Four grades",
     "g": {"92": "<b>Grade 92</b>: at least 92 % Ca(OH)<sub>2</sub>, silica up to 1.06 %.",
           "90": "<b>Grade 90</b>: at least 90 % Ca(OH)<sub>2</sub>, silica up to 3 %.",
@@ -703,7 +703,7 @@ ISO_TIPS_EN = {
     "mine": "<b>1 Mine</b>: limestone is quarried and trucked to the plant.",
     "kiln": "<b>2 Kilns</b>: our kilns at Ransigaon burn the limestone into quicklime.",
     "hyd": "<b>3 Hydrator</b>: quicklime meets a measured dose of water and becomes hydrated lime, then it is milled and tested.",
-    "cr": "<b>5 Hydroxyapatite</b>: made in our own laboratory from our lime, a step further down the chain.", "crl": "hydroxyapatite/", "crt": "Read more",
+    "cr": "<b>Hydroxyapatite reactor</b>: hydroxyapatite made from our own lime, a step further down the chain.", "crl": "hydroxyapatite/", "crt": "Read more",
 }
 
 

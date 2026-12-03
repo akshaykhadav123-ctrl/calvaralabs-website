@@ -88,8 +88,8 @@ DET_EN = {
     "bagging": {"t": "Bagging and dispatch", "kg": ["25 kg", "30 kg", "35 kg", "40 kg", "900 kg jumbo"],
                 "p": ["Four grades, 80 to 92 % Ca(OH)₂, packed in 25, 30, 35 or 40 kg bags or 900 kg jumbo bags.",
                       "Every dispatch goes out with its Certificate of Analysis."], "href": "hydrated-lime/", "link": "See all grades"},
-    "lab": {"t": "Hydroxyapatite in our lab", "p": ["Our own calcium hydroxide is the calcium source for hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂.",
-                                                    "It is precipitated with phosphoric acid under controlled pH, then washed, dried and milled."],
+    "lab": {"t": "Hydroxyapatite reactor", "p": ["Our own calcium hydroxide is the calcium source for hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂.",
+                                                    "In our reactor it is precipitated with phosphoric acid under controlled pH, then washed, dried and milled."],
             "href": "hydroxyapatite/", "link": "About hydroxyapatite"},
 }
 UI_EN = {"hint": "Tap a building to explore", "prev": "Previous", "next": "Next", "close": "Close", "dlg": "How we make it"}
@@ -104,8 +104,8 @@ DET_HI = {
     "bagging": {"t": "पैकिंग और डिस्पैच", "kg": ["25 किलो", "30 किलो", "35 किलो", "40 किलो", "900 किलो जंबो"],
                 "p": ["चार ग्रेड, 80 से 92 % Ca(OH)₂, 25, 30, 35 या 40 किलो के बैग या 900 किलो जंबो बैग में।",
                       "हर डिस्पैच के साथ उसका सर्टिफ़िकेट ऑफ़ एनालिसिस जाता है।"], "href": "hydrated-lime/", "link": "सभी ग्रेड देखें"},
-    "lab": {"t": "हमारी लैब में हाइड्रॉक्सीएपेटाइट", "p": ["हमारा अपना कैल्शियम हाइड्रॉक्साइड हाइड्रॉक्सीएपेटाइट, Ca₁₀(PO₄)₆(OH)₂, के लिए कैल्शियम का स्रोत है।",
-                                                         "इसे नियंत्रित pH पर फ़ॉस्फ़ोरिक एसिड के साथ अवक्षेपित किया जाता है, फिर धोया, सुखाया और पीसा जाता है।"],
+    "lab": {"t": "हाइड्रॉक्सीएपेटाइट रिएक्टर", "p": ["हमारा अपना कैल्शियम हाइड्रॉक्साइड हाइड्रॉक्सीएपेटाइट, Ca₁₀(PO₄)₆(OH)₂, के लिए कैल्शियम का स्रोत है।",
+                                                         "हमारे रिएक्टर में इसे नियंत्रित pH पर फ़ॉस्फ़ोरिक एसिड के साथ अवक्षेपित किया जाता है, फिर धोया, सुखाया और पीसा जाता है।"],
             "href": "../hydroxyapatite/", "link": "हाइड्रॉक्सीएपेटाइट के बारे में"},
 }
 UI_HI = {"hint": "किसी इमारत पर टैप करके देखें", "prev": "पिछला", "next": "अगला", "close": "बंद करें", "dlg": "हम इसे कैसे बनाते हैं"}
