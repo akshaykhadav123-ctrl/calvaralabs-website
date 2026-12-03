@@ -199,7 +199,7 @@ def build(B):
 <div class="wrap foot-grid">
 <div>{B.brand(root, dark=True)}<p>हाइड्रेटेड लाइम के चार ग्रेड, जोधपुर के रणसीगांव में हमारे अपने प्लांट में बने।</p></div>
 <div><h2>उत्पाद</h2><ul><li><a href="{href(root, 'hi/hydrated-lime')}">हाइड्रेटेड लाइम ग्रेड</a></li><li><a href="{B.brochure_href(root, 'lime')}" download>हाइड्रेटेड लाइम ब्रोशर (PDF, अंग्रेज़ी)</a></li><li><a href="{href(root, 'hydroxyapatite')}" hreflang="en">हाइड्रॉक्सीएपेटाइट</a></li><li><a href="{href(root, 'export')}" hreflang="en">एक्सपोर्ट और भाव</a></li></ul></div>
-<div><h2>कंपनी</h2><ul><li><a href="{href(root, 'documents')}" hreflang="en">दस्तावेज़ (GST, IEC)</a></li><li><a href="{href(root, 'hi/contact')}">भाव पूछें</a></li><li>ऑफ़िस: {B.OFFICE}</li></ul></div>
+<div><h2>कंपनी</h2><ul><li><a href="{href(root, 'documents')}" hreflang="en">दस्तावेज़ (GST, IEC)</a></li><li><a href="{href(root, 'calendar')}" hreflang="en">2027 कैलेंडर (मुफ़्त PDF)</a></li><li><a href="{href(root, 'hi/contact')}">भाव पूछें</a></li><li>ऑफ़िस: {B.OFFICE}</li></ul></div>
 <div><h2>संपर्क</h2><ul><li><a href="tel:{B.PHONE_TEL}">{B.PHONE_DISPLAY}</a></li><li><a href="{B.WHATSAPP}">व्हाट्सऐप करें</a></li><li><a href="mailto:{B.EMAIL}">{B.EMAIL}</a></li></ul></div>
 </div>
 <div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN {B.GSTIN} · HSN 2522 · CAS 1305-62-0</div>

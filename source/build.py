@@ -508,7 +508,7 @@ def footer(root):
 <div class="wrap foot-grid">
 <div>{brand(root, dark=True)}<p>Hydrated lime in four grades, made at our own plant in Ransigaon, Jodhpur.</p></div>
 <div><h2>Products</h2><ul><li><a href="{href(root, 'hydrated-lime')}">Hydrated lime grades</a></li><li><a href="{href(root, 'export')}">Prices &amp; export</a></li><li><a href="{brochure_href(root, 'lime')}" download>Hydrated lime brochure (PDF)</a></li><li><a href="{href(root, 'hydroxyapatite')}">Hydroxyapatite</a></li><li><a href="{brochure_href(root, 'hap')}" download>Hydroxyapatite brochure (PDF)</a></li></ul></div>
-<div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
+<div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'calendar')}">2027 calendar (free PDF)</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WHATSAPP}">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
 </div>
 <div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN {GSTIN} · HSN 2522 · CAS 1305-62-0</div>
@@ -1538,6 +1538,7 @@ def documents():
 <div class="docs">{labs}</div>
 <p class="doc-note">As the lab states on each report: results refer only to the sample tested, and no endorsement of products is implied. Every lot you buy ships with its own Certificate of Analysis.</p>
 </div></section>
+<section class="section"><div class="wrap cal-promo"><a href="{href(root, 'calendar')}"><img src="{root}calendar/cover-s.webp" alt="Calvara Labs 2027 calendar cover" width="420" height="594" loading="lazy"></a><div><h2>Calvara Labs 2027 calendar</h2><p class="lede">A free printable calendar with Hindu festivals, Marwari observances, purnima, moon phases and holidays.</p><a class="btn btn-solid" href="{href(root, 'calendar')}">See the calendar</a></div></div></section>
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>Product documents on request</h2><p class="lede">Sent the same day on WhatsApp or email, matched to your grade.</p></div>
 <div class="asks">{req}</div>
@@ -1546,6 +1547,49 @@ def documents():
     page("documents", root, "documents", "Documents: GST, IEC, Udyam MSME, Lab Reports | Calvara Labs &amp; Minerals",
          f"Calvara Labs and Minerals company documents: GST registration (GSTIN {GSTIN}), Importer-Exporter Code (IEC ETMPK7731R), Udyam MSME registration and lab test reports.", body, og_image="og-documents.png")
 
+
+
+CAL_PAGES = [("cover", "Cover"), ("2026-12", "December 2026")] + [(f"2027-{m:02d}", n + " 2027") for m, n in enumerate(
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)] + [("2027-glance", "2027 at a glance")]
+
+CAL_JS = """<script>
+(function(){var d=document.querySelector('.cal-view'),im=d.querySelector('img'),nm=d.querySelector('.cv-name'),T=[].slice.call(document.querySelectorAll('.cal-tile')),i=0;
+function load(n){i=(n+T.length)%T.length;var t=T[i];im.src=t.dataset.big;im.alt=t.dataset.name;nm.textContent=t.dataset.name;}
+function open(n){load(n);var r=T[i].getBoundingClientRect();d.style.setProperty('--fx',(r.left+r.width/2-innerWidth/2)+'px');d.style.setProperty('--fy',(r.top+r.height/2-innerHeight/2)+'px');d.style.setProperty('--fs',(r.width/Math.min(innerWidth*.92,560)).toFixed(3));d.showModal();requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('in');});});}
+function close(){d.classList.remove('in');setTimeout(function(){d.close();},300);}
+T.forEach(function(t,n){t.addEventListener('click',function(){open(n);});});
+d.querySelector('.cv-x').onclick=close;d.querySelector('.cv-prev').onclick=function(){load(i-1);};d.querySelector('.cv-next').onclick=function(){load(i+1);};
+d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('cancel',function(e){e.preventDefault();close();});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')load(i+1);if(e.key==='ArrowLeft')load(i-1);});
+var x0=null;im.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});im.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)load(i+(dx<0?1:-1));},{passive:true});
+})();
+</script>"""
+
+
+def calendar_page():
+    root = "../"
+    tiles = ""
+    for i, (k, n) in enumerate(CAL_PAGES):
+        lazy = "eager" if i < 4 else "lazy"
+        tiles += (f'<li><button type="button" class="cal-tile" data-big="{k}-l.webp" data-name="{n}" aria-label="Open {n}">'
+                  f'<img src="{k}-s.webp" alt="Calvara Labs calendar page: {n}" width="420" height="594" loading="{lazy}"></button><span>{n}</span></li>')
+    body = f"""
+<section class="page-head"><div class="wrap">
+{crumbs(root, "2027 Calendar")}
+<h1>Calvara Labs 2027 calendar</h1>
+<p class="lede">December 2026 to December 2027, with Hindu festivals and vrats, Marwari observances, purnima and amavasya, moon phases, and national and bank holidays. Black and white, made to print. Free to download.</p>
+<div class="btn-row"><a class="btn btn-solid" href="Calvara-Calendar-2027-A4.pdf" download>{lic("download")}Download A4 (PDF)</a><a class="btn btn-line" href="Calvara-Calendar-2027-A3.pdf" download>{lic("download")}Download A3 wall size (PDF)</a></div>
+<p class="cal-note">15 pages: cover, December 2026, January to December 2027, and the year at a glance. Print A4 at the office, or A3 at a print shop for the wall.</p>
+</div></section>
+<section class="section section-tint"><div class="wrap">
+<ul class="cal-grid">{tiles}</ul>
+<p class="cal-note">Festival dates follow the New Delhi panchang; a few local observances can differ by a day in Jodhpur. Bank holidays follow the RBI list for Rajasthan.</p>
+</div></section>
+<dialog class="cal-view" aria-label="Calendar page"><div class="cal-view-in"><img alt=""><div class="cal-view-bar"><button type="button" class="cv-prev" aria-label="Previous page">&#8249;</button><span class="cv-name"></span><button type="button" class="cv-next" aria-label="Next page">&#8250;</button><button type="button" class="cv-x" aria-label="Close">&#215;</button></div></div></dialog>
+{CAL_JS}
+{cta_band(root)}"""
+    page("calendar", root, "", "2027 Calendar (Hindu festivals, holidays) | Calvara Labs &amp; Minerals",
+         "Free printable 2027 calendar from Calvara Labs & Minerals, Jodhpur: Hindu festivals and vrats, Marwari observances, purnima, amavasya, moon phases, national and bank holidays. A4 and A3 PDF.", body)
 
 
 # ---------- pages ----------
@@ -2061,6 +2105,7 @@ def extras():
     inline_home_css(css.strip())
     shutil.copytree(ROOT / "src" / "brochures", OUT / "brochures", dirs_exist_ok=True)
     shutil.copytree(ROOT / "src" / "documents", OUT / "documents", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "src" / "calendar", OUT / "calendar", dirs_exist_ok=True)
     shutil.copytree(ROOT / "src" / "icons", OUT / "assets" / "icons", dirs_exist_ok=True)
     if (ROOT / "src" / "photos").exists():
         shutil.copytree(ROOT / "src" / "photos", OUT / "assets" / "photos", dirs_exist_ok=True)
@@ -2071,7 +2116,7 @@ def extras():
         shutil.copy(ROOT / "src" / f, OUT / f)
     (OUT / ".htaccess").write_text("ErrorDocument 404 /404.html\nDirectoryIndex index.html\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "about/", "contact/",
+    urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "contact/",
             "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + (
         ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
         if HINDI_READY else [])
@@ -2083,7 +2128,7 @@ if __name__ == "__main__":
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    home(); lime(); export(); hap(); about(); contact(); documents(); thanks(); not_found()
+    home(); lime(); export(); hap(); about(); contact(); documents(); calendar_page(); thanks(); not_found()
     industry_index()
     for _slug in IND_ORDER:
         industry(_slug)
