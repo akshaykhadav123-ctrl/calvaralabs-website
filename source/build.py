@@ -253,6 +253,7 @@ def industry(slug):
 <section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>How it is used</h2></div>
 <div class="prose" style="max-width:760px">{"".join(f"<p>{p}</p>" for p in c["use"])}</div>
+<p class="more-link"><a href="{href(root, 'guides/hydrated-lime-grades-explained')}">How the grades differ</a> · <a href="{href(root, 'guides/lime-dosage-calculator')}">Lime dosage calculator</a> · <a href="{href(root, 'guides/reading-a-hydrated-lime-coa')}">Reading a CoA</a></p>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -407,6 +408,7 @@ def brand(root, dark=False):
 
 
 NAV = [("hydrated-lime", "Hydrated lime"), ("industries", "Industries"), ("export", "Prices &amp; export"), ("hydroxyapatite", "Hydroxyapatite"), ("documents", "Documents"), ("about", "About"), ("contact", "Contact")]
+GUIDE_URLS = []
 HINDI_READY = True  # switch on once the Hindi pages are complete
 GSTIN = "08ETMPK7731R1ZN"
 # Documents page. Only real documents supplied by Akshay; files live in src/documents/.
@@ -510,7 +512,7 @@ def footer(root):
 <div>{brand(root, dark=True)}<p>Hydrated lime in four grades, made at our own plant in Ransigaon, Jodhpur.</p></div>
 <div><h2>Products</h2><ul><li><a href="{href(root, 'hydrated-lime')}">Hydrated lime grades</a></li><li><a href="{href(root, 'export')}">Prices &amp; export</a></li><li><a href="{brochure_href(root, 'lime')}" download>Hydrated lime brochure (PDF)</a></li><li><a href="{href(root, 'hydroxyapatite')}">Hydroxyapatite</a></li><li><a href="{brochure_href(root, 'hap')}" download>Hydroxyapatite brochure (PDF)</a></li></ul></div>
 <div><h2>Industries</h2><ul>{"".join(f'<li><a href="{href(root, "industries/" + s)}">{IND_CONTENT[s]["title"].replace("Hydrated lime for ", "").capitalize()}</a></li>' for s in IND_ORDER)}</ul></div>
-<div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'calendar')}">2027 calendar (free PDF)</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
+<div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'guides')}">Buyer guides</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'calendar')}">2027 calendar (free PDF)</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WHATSAPP}">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
 </div>
 <div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN {GSTIN} · HSN 2522 · CAS 1305-62-0</div>
@@ -728,12 +730,12 @@ ISO_TIPS_EN = {
 }
 
 
-HI_ALT = {"": "hi/", "hydrated-lime": "hi/hydrated-lime/", "contact": "hi/contact/"}  # English page -> Hindi page
+HI_ALT = {"": "hi/", "hydrated-lime": "hi/hydrated-lime/", "contact": "hi/contact/", "hydroxyapatite": "hi/hydroxyapatite/", "export": "hi/export/", "about": "hi/about/", "calendar": "hi/calendar/"}  # English page -> Hindi page
 
 
 def cal_sticker(root, lang, path):
     """flashy round sticker for the free 2027 calendar (all pages except the calendar page)"""
-    if path == "calendar" or path.endswith(".html"):
+    if path in ("calendar", "hi/calendar") or path.endswith(".html"):
         return ""
     hi = lang == "hi"
     ring = ("मुफ़्त 2027 कैलेंडर ✦ हिंदी + English ✦" if hi else "FREE 2027 CALENDAR ✦ HINDI + ENGLISH ✦")
@@ -743,7 +745,7 @@ def cal_sticker(root, lang, path):
     t_dl = "PDF डाउनलोड करें" if hi else "Download PDF"
     t_open = "मुफ़्त 2027 कैलेंडर" if hi else "Free 2027 calendar"
     t_close = "बंद करें" if hi else "Close"
-    cal = f"{root}calendar/"
+    cal = f"{root}{'hi/' if hi else ''}calendar/"
     return f'''<div class="cal-stk" hidden>
 <button type="button" class="cal-stk-btn" aria-expanded="false" aria-label="{t_open}">
 <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stkr" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
@@ -756,9 +758,9 @@ def cal_sticker(root, lang, path):
 </button>
 <div class="cal-stk-card" role="dialog" aria-label="{t_title}">
 <button type="button" class="cal-stk-x" aria-label="{t_close}">&#215;</button>
-<a class="cal-stk-thumb" href="{cal}"><img src="{cal}cover-s.webp" alt="" width="420" height="594" loading="lazy"></a>
+<a class="cal-stk-thumb" href="{cal}"><img src="{root}calendar/cover-s.webp" alt="" width="420" height="594" loading="lazy"></a>
 <div><b>{t_title}</b><p>{t_sub}</p>
-<div class="cal-stk-acts"><a class="cal-stk-view" href="{cal}">{t_view}</a><a class="cal-stk-dl" href="{cal}Calvara-Calendar-2027-A4.pdf" download>{lic("download")}{t_dl}</a></div></div>
+<div class="cal-stk-acts"><a class="cal-stk-view" href="{cal}">{t_view}</a><a class="cal-stk-dl" href="{root}calendar/Calvara-Calendar-2027-A4.pdf" download>{lic("download")}{t_dl}</a></div></div>
 </div></div>
 <script>
 (function(){{var s=document.querySelector('.cal-stk'); if(!s) return; var k='calstk-off', now=Date.now();
@@ -819,12 +821,17 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
             home_n, home_u, ind_n, ind_u = "Home", SITE + "/", "Industries", SITE + "/industries/"
             known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
                      "documents": "Documents", "about": "About & quality", "contact": "Contact", "calendar": "2027 calendar",
-                     "industries": "Industries"}
+                     "industries": "Industries", "guides": "Buyer guides"}
             slug = path.rsplit("/", 1)[-1]
             own = IND_CONTENT[slug]["title"] if path.startswith("industries/") and slug in IND_CONTENT else known.get(path, path.title())
+            if path.startswith("guides/"):
+                import guides as _g
+                own = _g.BY_SLUG[slug]["h1"].split(":")[0]
         items = [(home_n, home_u)]
         if "industries/" in path:
             items.append((ind_n, ind_u))
+        if path.startswith("guides/"):
+            items.append(("Buyer guides", SITE + "/guides/"))
         items.append((own, SITE + "/" + path + "/"))
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]})
@@ -862,6 +869,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 </main>
 {foot_html or footer(root)}
 <a class="wa-float" href="{WHATSAPP}" aria-label="{ui['wa']}">{lic("message-circle")}</a>
+{wa_helper(lang)}
 {cal_sticker(root, lang, path)}
 <button class="to-top" type="button" aria-label="{ui['top_label']}" hidden>{lic("arrow-up")}<span>{ui['top']}</span></button>
 <a class="jump-quote" href="#quote" aria-label="{ui.get('quote_label', 'Jump to the quote form')}" hidden>{lic("indian-rupee", "ic")}<span>{ui.get('quote', 'Quote')}</span></a>
@@ -1184,6 +1192,62 @@ WA_NUM = "919892727068"
 
 def wa(text):
     return f"https://wa.me/{WA_NUM}?text={_q(text)}"
+
+
+WAQ_TXT = {
+    "en": {"title": "Get a price on WhatsApp", "sub": "Pick what you need. We fill in the message, you press send.",
+           "prod": "Product", "lime": "Hydrated lime", "hap": "Hydroxyapatite", "grade": "Grade", "unsure": "Not sure",
+           "pack": "Packing", "packs": ["25 kg bags", "40 kg bags", "900 kg jumbo bags"], "hpacks": ["250 g sample", "1 kg", "5 kg", "25 kg"],
+           "qty": "Quantity", "qph": "10 tonnes a month", "city": "Delivery city", "cph": "Ahmedabad", "send": "Open WhatsApp",
+           "chat": "Just chat instead", "close": "Close",
+           "hello": "Hello Akshay, please quote", "l_grade": "Grade", "l_pack": "Packing", "l_qty": "Quantity", "l_city": "Delivery to",
+           "advise": "please advise", "tail": "Please share the price, lead time and spec sheet."},
+    "hi": {"title": "व्हाट्सऐप पर भाव पाएँ", "sub": "अपनी ज़रूरत चुनें। मैसेज हम लिख देंगे, आप बस भेजें।",
+           "prod": "उत्पाद", "lime": "हाइड्रेटेड लाइम", "hap": "हाइड्रॉक्सीएपेटाइट", "grade": "ग्रेड", "unsure": "पता नहीं",
+           "pack": "पैकिंग", "packs": ["25 किलो बैग", "40 किलो बैग", "900 किलो जंबो बैग"], "hpacks": ["250 ग्राम सैंपल", "1 किलो", "5 किलो", "25 किलो"],
+           "qty": "मात्रा", "qph": "10 टन महीना", "city": "डिलीवरी शहर", "cph": "अहमदाबाद", "send": "व्हाट्सऐप खोलें",
+           "chat": "सीधे बात करें", "close": "बंद करें",
+           "hello": "नमस्ते अक्षय जी, कृपया भाव बताएँ", "l_grade": "ग्रेड", "l_pack": "पैकिंग", "l_qty": "मात्रा", "l_city": "डिलीवरी",
+           "advise": "आप सुझाएँ", "tail": "कृपया भाव, डिलीवरी समय और स्पेसिफ़िकेशन भेजें।"},
+}
+
+
+def wa_helper(lang="en"):
+    t = WAQ_TXT.get(lang, WAQ_TXT["en"])
+    def chips(name, opts, checked=0, cls=""):
+        return f'<div class="qchips{cls}">' + "".join(
+            f'<label class="qchip"><input type="radio" name="{name}" value="{o}"{" checked" if i == checked else ""}><span>{o}</span></label>'
+            for i, o in enumerate(opts)) + "</div>"
+    js_t = json.dumps({k: t[k] for k in ("hello", "l_grade", "l_pack", "l_qty", "l_city", "advise", "tail", "unsure", "hap")}, ensure_ascii=False)
+    return f'''<dialog class="waq" id="waq" aria-labelledby="waq-h">
+<form method="dialog" class="waq-in" onsubmit="return false">
+<div class="waq-top"><h2 id="waq-h">{t["title"]}</h2><button class="waq-x" type="button" value="close" aria-label="{t["close"]}">{lic("x")}</button></div>
+<p class="waq-sub">{t["sub"]}</p>
+<fieldset><legend>{t["prod"]}</legend>{chips("wq-p", [t["lime"], t["hap"]])}</fieldset>
+<fieldset class="wq-lime"><legend>{t["grade"]}</legend>{chips("wq-g", ["92", "90", "85", "80", t["unsure"]], 1)}</fieldset>
+<fieldset class="wq-lime"><legend>{t["pack"]}</legend>{chips("wq-k", t["packs"])}</fieldset>
+<fieldset class="wq-hap" hidden><legend>{t["pack"]}</legend>{chips("wq-h", t["hpacks"])}</fieldset>
+<div class="waq-row"><div class="field"><label for="wq-q">{t["qty"]}</label><input id="wq-q" type="text" placeholder="{t["qph"]}"></div>
+<div class="field"><label for="wq-c">{t["city"]}</label><input id="wq-c" type="text" autocomplete="address-level2" placeholder="{t["cph"]}"></div></div>
+<a class="btn btn-wa waq-go" id="wq-go" href="{WHATSAPP}" target="_blank" rel="noopener">{lic("message-circle")}{t["send"]}</a>
+<a class="waq-chat" href="{WHATSAPP}" target="_blank" rel="noopener">{t["chat"]}</a>
+</form></dialog>
+<script>
+(function(){{var d=document.getElementById("waq"),b=document.querySelector(".wa-float");if(!d||!b||!d.showModal)return;var T={js_t};
+function v(n){{var e=d.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}}
+function build(){{var hap=v("wq-p")===T.hap;d.querySelectorAll(".wq-lime").forEach(function(e){{e.hidden=hap}});d.querySelectorAll(".wq-hap").forEach(function(e){{e.hidden=!hap}});
+var q=document.getElementById("wq-q").value.trim(),c=document.getElementById("wq-c").value.trim(),g=v("wq-g");
+var P=v("wq-p");var L=[T.hello+" "+P.charAt(0).toLowerCase()+P.slice(1)+"."];if(!hap)L.push(T.l_grade+": "+(g===T.unsure?T.advise:g));L.push(T.l_pack+": "+(hap?v("wq-h"):v("wq-k")));
+if(q)L.push(T.l_qty+": "+q);if(c)L.push(T.l_city+": "+c);L.push(T.tail);
+document.getElementById("wq-go").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(L.join("\\n"))}}
+d.addEventListener("input",build);d.addEventListener("change",build);build();
+b.addEventListener("click",function(e){{if(e.metaKey||e.ctrlKey)return;e.preventDefault();d.showModal();d.classList.add("in")}});
+function shut(){{d.classList.remove("in");setTimeout(function(){{d.close()}},180)}}
+d.querySelector(".waq-x").addEventListener("click",shut);
+d.addEventListener("click",function(e){{if(e.target===d)shut()}});
+d.addEventListener("cancel",function(e){{e.preventDefault();shut()}});
+document.getElementById("wq-go").addEventListener("click",function(){{setTimeout(shut,300)}});}})();
+</script>'''
 
 
 def quote_builder(root, heading=True):
@@ -1716,6 +1780,7 @@ def home():
 <a class="nextup-card" href="{href(root, 'industries')}"><h3>By industry</h3><p>Eleven application pages: water, effluent, sugar, mining and more — which grade, why, and how it is used.</p><span class="go">Find your use</span></a>
 <a class="nextup-card" href="{href(root, 'export')}"><h3>Prices &amp; export</h3><p>CIF, CFR and FOB terms, container quantities, packing, and ready-to-send questions.</p><span class="go">See export details</span></a>
 <a class="nextup-card" href="{href(root, 'about')}"><h3>About &amp; quality</h3><p>Our plant, the six production steps, what each lab test means, and how we prevent bad lime.</p><span class="go">Meet the plant</span></a>
+<a class="nextup-card" href="{href(root, 'guides')}"><h3>Buyer guides</h3><p>Grades explained, what decides the price, a lime dosage calculator, reading a CoA, and storage.</p><span class="go">Read the guides</span></a>
 <a class="nextup-card" href="{href(root, 'documents')}"><h3>Documents</h3><p>GST, IEC and MSME registrations, and independent lab reports, each with a verify link.</p><span class="go">Open documents</span></a>
 <a class="nextup-card" href="{href(root, 'hydroxyapatite')}"><h3>Hydroxyapatite</h3><p>Animal-free HAp for toothpaste, tablets and labs. Micro grade samples open, 250 g with CoA.</p><span class="go">Request a sample</span></a>
 </div>
@@ -2226,12 +2291,13 @@ def extras():
 - [Company documents and lab reports]({SITE}/documents/)
 - [About the plant]({SITE}/about/)
 - [Contact and quotes]({SITE}/contact/)
+- [Buyer guides: grades, price, dosage calculator, CoA, storage, HAP for toothpaste]({SITE}/guides/)
 - [Free 2027 calendar (Hindi + English)]({SITE}/calendar/)
 - [Hindi site]({SITE}/hi/)
 """, encoding="utf-8")
     urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "contact/",
-            "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + (
-        ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
+            "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + GUIDE_URLS + (
+        ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/hydroxyapatite/", "hi/export/", "hi/about/", "hi/calendar/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
         if HINDI_READY else [])
     pairs = {(k + "/" if k else ""): v for k, v in HI_ALT.items()}
     pairs.update({"industries/": "hi/industries/"}); pairs.update({f"industries/{s}/": f"hi/industries/{s}/" for s in IND_ORDER})
@@ -2252,6 +2318,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True)
     home(); lime(); export(); hap(); about(); contact(); documents(); calendar_page(); thanks(); not_found()
     industry_index()
+    import guides
+    GUIDE_URLS[:] = guides.build(sys.modules[__name__])
     for _slug in IND_ORDER:
         industry(_slug)
     hindi.build(sys.modules[__name__]); extras()

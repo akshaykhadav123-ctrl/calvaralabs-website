@@ -10,12 +10,12 @@ TICKER_HI = [
     ("मुफ़्त सैंपल", "किसी भी ग्रेड का सैंपल, उसके सर्टिफ़िकेट ऑफ़ एनालिसिस (CoA) के साथ।", "hi/contact", "अभी माँगें"),
     ("तैयार स्टॉक", "चार ग्रेड, 80 से 92 % Ca(OH)₂, 25, 30, 35 या 40 किलो के बैग में।", "hi/hydrated-lime", "ग्रेड देखें"),
     ("डिलीवरी", "जोधपुर प्लांट से या आपकी साइट तक, पैलेट पर या बिना पैलेट।", "hi/contact", "भाव पूछें"),
-    ("नया", "हाइड्रॉक्सीएपेटाइट माइक्रो ग्रेड: 250 ग्राम के सैंपल उपलब्ध।", "hydroxyapatite", "जानें"),
+    ("नया", "हाइड्रॉक्सीएपेटाइट माइक्रो ग्रेड: 250 ग्राम के सैंपल उपलब्ध।", "hi/hydroxyapatite", "जानें"),
 ]
 TICKER_HI_EXTRA = ["900 किलो के जंबो बैग", "सीधे इंजीनियर से बात करें"]
 
-NAV_HI = [("hi/hydrated-lime", "हाइड्रेटेड लाइम"), ("hydroxyapatite", "हाइड्रॉक्सीएपेटाइट"), ("documents", "दस्तावेज़"),
-          ("export", "भाव और एक्सपोर्ट"), ("hi/contact", "संपर्क")]
+NAV_HI = [("hi/hydrated-lime", "हाइड्रेटेड लाइम"), ("hi/hydroxyapatite", "हाइड्रॉक्सीएपेटाइट"), ("hi/export", "भाव और एक्सपोर्ट"),
+          ("hi/about", "हमारे बारे में"), ("documents", "दस्तावेज़"), ("hi/contact", "संपर्क")]
 
 IND_HI = {
     "Water and wastewater": ("पानी और अपशिष्ट जल", "pH सुधार, पानी को नरम करना, भारी धातु और फ़ॉस्फ़ेट हटाना"),
@@ -198,8 +198,8 @@ def build(B):
         return f'''<footer class="site-foot">
 <div class="wrap foot-grid">
 <div>{B.brand(root, dark=True)}<p>हाइड्रेटेड लाइम के चार ग्रेड, जोधपुर के रणसीगांव में हमारे अपने प्लांट में बने।</p></div>
-<div><h2>उत्पाद</h2><ul><li><a href="{href(root, 'hi/hydrated-lime')}">हाइड्रेटेड लाइम ग्रेड</a></li><li><a href="{B.brochure_href(root, 'lime')}" download>हाइड्रेटेड लाइम ब्रोशर (PDF, अंग्रेज़ी)</a></li><li><a href="{href(root, 'hydroxyapatite')}" hreflang="en">हाइड्रॉक्सीएपेटाइट</a></li><li><a href="{href(root, 'export')}" hreflang="en">एक्सपोर्ट और भाव</a></li></ul></div>
-<div><h2>कंपनी</h2><ul><li><a href="{href(root, 'documents')}" hreflang="en">दस्तावेज़ (GST, IEC)</a></li><li><a href="{href(root, 'calendar')}" hreflang="en">2027 कैलेंडर (मुफ़्त PDF)</a></li><li><a href="{href(root, 'hi/contact')}">भाव पूछें</a></li><li>ऑफ़िस: {B.OFFICE}</li></ul></div>
+<div><h2>उत्पाद</h2><ul><li><a href="{href(root, 'hi/hydrated-lime')}">हाइड्रेटेड लाइम ग्रेड</a></li><li><a href="{B.brochure_href(root, 'lime')}" download>हाइड्रेटेड लाइम ब्रोशर (PDF, अंग्रेज़ी)</a></li><li><a href="{href(root, 'hi/hydroxyapatite')}">हाइड्रॉक्सीएपेटाइट</a></li><li><a href="{href(root, 'hi/export')}">भाव और डिलीवरी</a></li></ul></div>
+<div><h2>कंपनी</h2><ul><li><a href="{href(root, 'documents')}" hreflang="en">दस्तावेज़ (GST, IEC)</a></li><li><a href="{href(root, 'hi/calendar')}">2027 कैलेंडर (मुफ़्त PDF)</a></li><li><a href="{href(root, 'hi/about')}">हमारे बारे में</a></li><li><a href="{href(root, 'hi/contact')}">भाव पूछें</a></li><li>ऑफ़िस: {B.OFFICE}</li></ul></div>
 <div><h2>संपर्क</h2><ul><li><a href="tel:{B.PHONE_TEL}">{B.PHONE_DISPLAY}</a></li><li><a href="{B.WHATSAPP}">व्हाट्सऐप करें</a></li><li><a href="mailto:{B.EMAIL}">{B.EMAIL}</a></li></ul></div>
 </div>
 <div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN {B.GSTIN} · HSN 2522 · CAS 1305-62-0</div>
@@ -646,3 +646,6 @@ def build(B):
     hi_industry_index()
     for _slug in B.IND_ORDER:
         hi_industry(_slug)
+
+    import hindi_more
+    hindi_more.build(B, hpage=hpage, crumbs=crumbs, cta=cta, quote=quote, engineer=engineer)

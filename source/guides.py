@@ -1,0 +1,378 @@
+"""Buyer guides: /guides/ and one page per article. Called from build.py with the build module."""
+import datetime
+
+UPDATED = "2026-12-03"
+
+# Each guide: slug, title (h1), seo title, desc, lede, minutes, sections [(id, h2, html)], faq [(q, a)], related slugs
+GUIDES = [
+    {
+        "slug": "hydrated-lime-vs-quicklime",
+        "h1": "Hydrated lime vs quicklime: which one should you buy?",
+        "seo": "Hydrated Lime vs Quicklime: Differences and Which to Buy",
+        "desc": "Quicklime (CaO) and hydrated lime (Ca(OH)2) do the same job in most processes. How they differ in strength, handling, safety and cost, and how to choose.",
+        "lede": "Both are lime and both raise pH. The difference is what happens at your site: quicklime has to be slaked with water before most uses, and hydrated lime arrives ready to dose.",
+        "min": 5,
+        "sections": [
+            ("what", "Two forms of the same stone", """
+<p>Limestone (calcium carbonate, CaCO<sub>3</sub>) is burnt in a kiln at around 900 to 1,000 °C. Carbon dioxide is driven off and what is left is <b>quicklime</b>, calcium oxide (CaO), as hard white lumps.</p>
+<p>When quicklime meets water it reacts strongly and gets very hot. The product is <b>hydrated lime</b>, calcium hydroxide (Ca(OH)<sub>2</sub>), also called slaked lime or chuna. A plant like ours does this in a hydrator with a measured dose of water, then mills and air-classifies the powder so it is dry and fine.</p>
+<p class="reaction"><span>CaCO<sub>3</sub> → CaO + CO<sub>2</sub></span> <span>CaO + H<sub>2</sub>O → Ca(OH)<sub>2</sub> + heat</span></p>"""),
+            ("strength", "Kilo for kilo, quicklime is stronger", """
+<p>Quicklime has no water in it yet, so each kilo carries more calcium. One kilo of pure CaO turns into about 1.32 kg of Ca(OH)<sub>2</sub>. That means a tonne of quicklime does roughly the work of 1.3 tonnes of hydrated lime, and costs less to transport per unit of alkali.</p>
+<p>That advantage only counts if you can slake it properly. Poor slaking leaves grit and unreacted lumps, which waste lime and block dosing lines.</p>"""),
+            ("compare", "Side by side", """
+<div class="table-box"><table style="min-width:0"><thead><tr><th scope="col"></th><th scope="col">Quicklime (CaO)</th><th scope="col">Hydrated lime (Ca(OH)<sub>2</sub>)</th></tr></thead><tbody>
+<tr><th scope="row">Form</th><td>Lumps or ground powder</td><td>Fine dry powder</td></tr>
+<tr><th scope="row">Before use</th><td>Usually slaked on site, needs a slaker and water</td><td>Dose dry or as a slurry straight away</td></tr>
+<tr><th scope="row">Heat</th><td>Gets very hot with water</td><td>No heat on mixing</td></tr>
+<tr><th scope="row">Storage</th><td>Picks up moisture and swells; keep sealed and dry</td><td>Keeps well in dry, covered storage</td></tr>
+<tr><th scope="row">Alkali per tonne</th><td>Higher</td><td>About 24 % lower than pure quicklime</td></tr>
+<tr><th scope="row">Best for</th><td>Large plants with a slaker: steel, big FGD units, sugar mills with lime kilns</td><td>Water and effluent plants, chemicals, construction, smaller and steady users</td></tr>
+</tbody></table></div>"""),
+            ("choose", "How to choose", """
+<ul>
+<li><b>Buy hydrated lime</b> if you do not have a slaker, dose less than a few tonnes a day, or need a consistent fine powder (water treatment, chemicals, AAC blocks, plaster, ETPs).</li>
+<li><b>Look at quicklime</b> if you use large tonnages every day, already run a slaker, and can manage the heat and safety risks.</li>
+<li><b>Compare on cost per tonne of useful lime</b>, not per tonne delivered. Our <a href="../hydrated-lime-price-india/">price guide</a> shows how to do this.</li>
+</ul>"""),
+        ],
+        "faq": [
+            ("Is slaked lime the same as hydrated lime?", "Yes. Slaked lime, hydrated lime, calcium hydroxide and chuna (चूना) are names for the same material, Ca(OH)2."),
+            ("Can I use hydrated lime where a process asks for quicklime?", "Usually yes, for neutralising, pH control and softening. Use about 1.32 kg of Ca(OH)2 for each kg of pure CaO, then adjust for the purity of both products. Processes that need the heat of slaking, or CaO itself, need quicklime."),
+            ("Is hydrated lime safer to handle?", "It is safer because it does not heat up with water, but it is still alkaline. It irritates skin and can seriously damage eyes, so wear goggles, gloves and a dust mask."),
+        ],
+        "related": ["hydrated-lime-grades-explained", "hydrated-lime-price-india", "lime-dosage-calculator"],
+    },
+    {
+        "slug": "hydrated-lime-grades-explained",
+        "h1": "Hydrated lime grades explained: what 92, 90, 85 and 80 mean",
+        "seo": "Hydrated Lime Grades 80 to 92 %: What They Mean and Which to Use",
+        "desc": "What the percentage on a hydrated lime grade means, what makes up the rest, why fineness matters, and which grade suits water, sugar, steel, construction and more.",
+        "lede": "The number on a grade is the share of calcium hydroxide in the powder. The rest is what you pay for but do not use, so it decides how much lime you dose and how much sludge you make.",
+        "min": 6,
+        "sections": [
+            ("number", "What the number means", """
+<p>A grade 90 hydrated lime contains at least 90 % calcium hydroxide, Ca(OH)<sub>2</sub>, by weight. This is the active part: the part that neutralises acid, raises pH and reacts in your process. It is measured in the lab as <b>available lime</b>, by titration.</p>
+<p>Some suppliers quote the same thing as CaO. To convert, multiply the Ca(OH)<sub>2</sub> figure by 0.757. So 92 % Ca(OH)<sub>2</sub> is about 69.6 % CaO. A sheet that says “70 % CaO” for hydrated lime is not claiming more than one that says “92 % Ca(OH)<sub>2</sub>”; they are the same.</p>"""),
+            ("rest", "What makes up the rest", """
+<ul>
+<li><b>Calcium carbonate</b>: limestone that did not burn fully in the kiln, or lime that took up CO<sub>2</sub> from air. It is inert in most uses.</li>
+<li><b>Silica and acid insolubles</b>: sand and clay from the stone. They settle as sludge and wear pumps.</li>
+<li><b>Magnesium, iron and aluminium oxides</b>: small amounts from the stone.</li>
+<li><b>Moisture</b>: free water. Too much and the powder lumps and bridges in hoppers.</li>
+</ul>"""),
+            ("ours", "Our four grades", "__GRADE_TABLE__"),
+            ("fine", "Why fineness matters", """
+<p>Fineness is reported as the share passing a 200 mesh (75 µm) sieve. Finer lime dissolves and reacts faster, stays in suspension in a slurry, and feeds smoothly from a screw feeder. Coarse particles settle in tanks and come out with the sludge, still unreacted.</p>
+<p>For drinking water, chemicals and sugar, fineness can matter as much as purity. For soil stabilisation or a steel plant, it matters less.</p>"""),
+            ("which", "Which grade for which use", """
+<p>A short rule: the more your product or water has to stay clean, the higher the grade. Where the lime is a bulk reagent and the residue does not matter, a lower grade is cheaper per tonne of work done.</p>
+<ul>
+<li><b>92</b>: drinking water, chemicals, ceramics and glass, sugar refining.</li>
+<li><b>90 and 85</b>: effluent treatment, sugar mills, flue gas scrubbing, mining.</li>
+<li><b>80</b>: construction, soil, steel, agriculture, tanneries.</li>
+</ul>
+<p>Our <a href="../../industries/#picker">grade picker</a> gives a starting grade for eleven industries. Always confirm with a sample in your own process.</p>"""),
+        ],
+        "faq": [
+            ("Is a higher grade always better?", "No. A higher grade gives less residue and needs a smaller dose, but costs more per tonne. Compare the cost per tonne of Ca(OH)2 you actually get, and check whether the residue matters in your process."),
+            ("What is the difference between Ca(OH)2 % and CaO %?", "They describe the same lime in two ways. CaO % equals Ca(OH)2 % multiplied by 0.757."),
+            ("How is the grade tested?", "Available lime is measured by titration. In India the methods are set out in IS 1514, Methods of sampling and test for quicklime and hydrated lime. Every lot we ship has a Certificate of Analysis with these results."),
+        ],
+        "related": ["reading-a-hydrated-lime-coa", "hydrated-lime-price-india", "hydrated-lime-vs-quicklime"],
+    },
+    {
+        "slug": "hydrated-lime-price-india",
+        "h1": "Hydrated lime price in India: what decides it",
+        "seo": "Hydrated Lime Price in India: What Decides the Rate per Tonne",
+        "desc": "Why hydrated lime prices vary between suppliers: grade, packing, quantity, freight, fuel and terms. How to compare quotes on the cost of useful lime, with a worked example.",
+        "lede": "Two quotes per tonne can look very different and cost you the same, or look the same and cost you very differently. Here is what moves the price, and how to compare quotes fairly.",
+        "min": 6,
+        "sections": [
+            ("factors", "What moves the price", """
+<ul>
+<li><b>Grade.</b> Higher Ca(OH)<sub>2</sub> needs better stone and tighter burning, so it costs more.</li>
+<li><b>Fuel.</b> Burning limestone is the biggest cost in making lime. When coal or petcoke prices rise, lime prices follow.</li>
+<li><b>Packing.</b> 25 to 40 kg bags, 900 kg jumbo bags, and whether bags are palletised. Smaller bags cost more per tonne to fill and handle.</li>
+<li><b>Quantity.</b> A full truck load is priced better than a part load, and a monthly contract better than a one-off order.</li>
+<li><b>Freight.</b> Road freight from Jodhpur to your site is often a large share of the delivered price, especially for distant states.</li>
+<li><b>Price basis.</b> Ex-works (you collect), delivered to site, or for export FOB, CFR or CIF.</li>
+<li><b>Payment terms.</b> Advance payment is usually quoted lower than credit.</li>
+<li><b>GST.</b> Hydrated lime falls under HSN 2522. GST is charged on top of the basic price, so check whether a quote is with or without it.</li>
+</ul>"""),
+            ("compare", "Compare on cost of useful lime", """
+<p>What you use is the calcium hydroxide, not the whole tonne. Divide the delivered price by the grade to get the price per tonne of Ca(OH)<sub>2</sub>.</p>
+<div class="g-example"><p><b>Worked example.</b> Suppose grade 85 is quoted 10 % below grade 92.</p>
+<p>Grade 92: 100 ÷ 0.92 = <b>108.7</b> per tonne of Ca(OH)<sub>2</sub>.<br>Grade 85: 90 ÷ 0.85 = <b>105.9</b> per tonne of Ca(OH)<sub>2</sub>.</p>
+<p>Grade 85 is still about 3 % cheaper for the work done. If it were only 5 % cheaper, grade 92 would win. Remember the extra sludge from the lower grade too.</p></div>
+<p>Do the same check between suppliers: a cheaper quote at a lower real purity can cost more per tonne of work.</p>"""),
+            ("ask", "What to ask for in a quote", """
+<ul>
+<li>Grade with a specification sheet and a recent Certificate of Analysis</li>
+<li>Packing, bag type and pallets</li>
+<li>Price basis and the delivery point</li>
+<li>Minimum order and lead time</li>
+<li>Payment terms, and whether GST and freight are included</li>
+<li>A sample to test before the first order</li>
+</ul>"""),
+        ],
+        "faq": [
+            ("Why don't you publish a price list?", "Because grade, packing, freight and fuel move the price, a list would be wrong for most buyers. Send your grade, quantity and city and we quote the same day."),
+            ("Is jumbo bag packing cheaper?", "Usually yes per tonne, because filling and handling cost less. You need a forklift or crane to unload 900 kg bags."),
+            ("Do you sell to small buyers?", "Yes. Start with a sample, then a trial lot. Ask us for the smallest quantity that makes sense for your city."),
+        ],
+        "related": ["hydrated-lime-grades-explained", "hydrated-lime-vs-quicklime", "storing-hydrated-lime"],
+    },
+    {
+        "slug": "lime-dosage-calculator",
+        "h1": "How much hydrated lime to neutralise acid: calculator",
+        "seo": "Lime Dosage Calculator: Hydrated Lime to Neutralise Acid",
+        "desc": "Work out how much hydrated lime you need to neutralise sulphuric, hydrochloric or nitric acid, or effluent acidity, adjusted for lime grade. Free calculator with the chemistry shown.",
+        "lede": "A starting estimate for neutralising acid or acidic effluent, adjusted for the grade you buy. Use it to size an order or a trial, then confirm with a jar test.",
+        "min": 4,
+        "sections": [
+            ("calc", "Calculator", "__CALC__"),
+            ("chem", "The chemistry behind it", """
+<p>Each acid reacts with calcium hydroxide in a fixed ratio. Per kilo of pure acid, you need:</p>
+<div class="table-box"><table style="min-width:0"><thead><tr><th scope="col">Acid</th><th scope="col">Reaction</th><th scope="col">kg Ca(OH)<sub>2</sub> per kg acid</th></tr></thead><tbody>
+<tr><th scope="row">Sulphuric</th><td>Ca(OH)<sub>2</sub> + H<sub>2</sub>SO<sub>4</sub> → CaSO<sub>4</sub> + 2 H<sub>2</sub>O</td><td class="num">0.755</td></tr>
+<tr><th scope="row">Hydrochloric</th><td>Ca(OH)<sub>2</sub> + 2 HCl → CaCl<sub>2</sub> + 2 H<sub>2</sub>O</td><td class="num">1.016</td></tr>
+<tr><th scope="row">Nitric</th><td>Ca(OH)<sub>2</sub> + 2 HNO<sub>3</sub> → Ca(NO<sub>3</sub>)<sub>2</sub> + 2 H<sub>2</sub>O</td><td class="num">0.588</td></tr>
+<tr><th scope="row">Acidity as CaCO<sub>3</sub></th><td>per kg of acidity expressed as CaCO<sub>3</sub></td><td class="num">0.740</td></tr>
+</tbody></table></div>
+<p>The calculator divides by the grade: at grade 90, only 90 % of each kilo is Ca(OH)<sub>2</sub>.</p>"""),
+            ("real", "Why real doses run higher", """
+<ul>
+<li>Dissolved metals (iron, zinc, copper) also take up lime as they precipitate.</li>
+<li>Dissolved CO<sub>2</sub> and buffers in effluent consume lime before the pH moves.</li>
+<li>Lime that is coarse, lumpy or not mixed well does not fully react.</li>
+<li>Sulphuric acid forms gypsum, which can coat lime particles and slow the reaction.</li>
+</ul>
+<p>Treat the result as a starting point. A jar test on your own effluent, with a sample of the grade you plan to buy, gives the real dose. We send samples for exactly this.</p>"""),
+        ],
+        "faq": [
+            ("How do I run a jar test?", "Take a litre of your effluent, add a weighed amount of lime as a 10 % slurry while stirring, wait 10 to 15 minutes and read the pH. Repeat with different amounts until you reach your target pH, then scale up by your flow."),
+            ("Which grade is best for effluent?", "Grade 90 is a common start; grade 85 where cost per tonne decides. If sludge volume or disposal cost is high, the higher grade often pays for itself."),
+        ],
+        "related": ["hydrated-lime-grades-explained", "reading-a-hydrated-lime-coa", "storing-hydrated-lime"],
+    },
+    {
+        "slug": "reading-a-hydrated-lime-coa",
+        "h1": "How to read a hydrated lime Certificate of Analysis",
+        "seo": "Hydrated Lime Certificate of Analysis (CoA): How to Read It",
+        "desc": "What each line on a hydrated lime CoA means: available Ca(OH)2, CaO, moisture, acid insolubles and fineness. Plus three quick checks you can do at your gate.",
+        "lede": "A Certificate of Analysis tells you what is in the lot you received. Knowing what each line means helps you accept good lots quickly and catch a bad one before it reaches your process.",
+        "min": 5,
+        "sections": [
+            ("lines", "Line by line", """
+<dl class="g-dl">
+<dt>Lot or batch number, date</dt><dd>Links the certificate to the bags in front of you. Check it matches the bag marking.</dd>
+<dt>Available lime, Ca(OH)<sub>2</sub> %</dt><dd>The active calcium hydroxide, by titration. This is the grade. It should be at or above the grade on your order.</dd>
+<dt>CaO equivalent %</dt><dd>The same result expressed as calcium oxide: Ca(OH)<sub>2</sub> % × 0.757.</dd>
+<dt>Moisture %</dt><dd>Free water, by loss on drying. Low moisture means free-flowing powder that will not lump in your hopper.</dd>
+<dt>Acid insoluble %</dt><dd>Mostly silica and clay. This becomes residue and sludge. Lower is cleaner.</dd>
+<dt>Passing 200 mesh %</dt><dd>Fineness: the share smaller than 75 µm. Higher means faster reaction and smoother dosing.</dd>
+<dt>Magnesium, iron, others</dt><dd>Reported when your use needs them, for example in glass, ceramics or chemicals.</dd>
+</dl>"""),
+            ("method", "How the tests are done", """
+<p>In India, sampling and test methods for lime are set out in IS 1514, Methods of sampling and test for quicklime and hydrated lime. Available lime is usually measured by the sugar method: lime dissolves in a sugar solution and is titrated with acid. Our plant lab runs these tests on every lot before it leaves.</p>"""),
+            ("gate", "Three checks at your gate", """
+<ul>
+<li><b>Feel and look.</b> It should be a white, dry, free-flowing powder. Hard lumps mean it has taken up moisture or air.</li>
+<li><b>Sieve it.</b> Shake 100 g through a kitchen-fine sieve. A lot of grit left on top means poor fineness.</li>
+<li><b>Vinegar test.</b> Drop a spoon of powder into vinegar. Strong fizzing means carbonate: the lime has aged or was underburnt.</li>
+</ul>
+<p>These do not replace a lab test, but they catch a bad lot in two minutes.</p>"""),
+        ],
+        "faq": [
+            ("Should every lot come with a CoA?", "Yes. Ask for a CoA per lot, not a single sheet for the year. Ours ships with every dispatch."),
+            ("What if my own test gives a lower result?", "Keep a sealed sample, note the lot number and tell the supplier. Lime that has been stored open will test lower over time because it absorbs CO2 from air."),
+        ],
+        "related": ["hydrated-lime-grades-explained", "storing-hydrated-lime", "lime-dosage-calculator"],
+    },
+    {
+        "slug": "storing-hydrated-lime",
+        "h1": "Storing and handling hydrated lime safely",
+        "seo": "How to Store and Handle Hydrated Lime: Shelf Life and Safety",
+        "desc": "How long hydrated lime keeps, how to store bags and jumbo bags, why lime loses strength in air, and the protective gear workers need.",
+        "lede": "Hydrated lime keeps well when it is dry and sealed. Left open, it slowly turns back into limestone. Here is how to keep its strength and keep your team safe.",
+        "min": 4,
+        "sections": [
+            ("why", "Why lime loses strength", """
+<p>Calcium hydroxide reacts with carbon dioxide in air and turns back into calcium carbonate. Moisture speeds this up. A torn bag left in a damp shed can lose a noticeable part of its available lime over weeks, and the powder forms hard lumps.</p>"""),
+            ("store", "How to store it", """
+<ul>
+<li>Keep it under a roof, off the ground on pallets, away from walls that sweat.</li>
+<li>Keep bags closed. Reseal or use part bags first.</li>
+<li>Stack evenly and not too high, so bottom bags do not burst.</li>
+<li>Use first in, first out. Mark the arrival date on each lot.</li>
+<li>Keep it away from acids and from aluminium powder.</li>
+</ul>
+<p>Stored like this, hydrated lime typically keeps its quality for several months. If a lot is old or has been exposed, test it before use.</p>"""),
+            ("safe", "Safety for workers", """
+<p>Hydrated lime is strongly alkaline. It irritates skin and the airways, and it can cause serious eye damage.</p>
+<ul>
+<li>Wear tight safety goggles, gloves and a dust mask when emptying bags.</li>
+<li>Keep an eye-wash bottle or clean water near the dosing point.</li>
+<li>If lime gets in the eyes, rinse with plenty of clean water for at least 15 minutes and see a doctor.</li>
+<li>Wash skin with water; do not rub dry powder into sweat.</li>
+</ul>
+<p>Ask us for the Safety Data Sheet for your grade.</p>"""),
+        ],
+        "faq": [
+            ("What is the shelf life of hydrated lime?", "There is no fixed expiry. In dry, closed storage it keeps for months. Exposure to air and damp lowers the available lime over time, so test older stock."),
+            ("Can lime bags be stored outside under a tarpaulin?", "Only for a short time. Ground damp and condensation under a tarpaulin cause lumps. A covered shed and pallets are much better."),
+        ],
+        "related": ["reading-a-hydrated-lime-coa", "hydrated-lime-price-india", "hydrated-lime-vs-quicklime"],
+    },
+    {
+        "slug": "hydroxyapatite-for-toothpaste",
+        "h1": "Hydroxyapatite for toothpaste: what formulators check",
+        "seo": "Hydroxyapatite for Toothpaste: Micro vs Nano, Specs to Check",
+        "desc": "A buyer's guide to hydroxyapatite for oral care: micro vs nano, Ca/P ratio, phase purity, heavy metals, microbiology, source, and the 2025 EU safety opinion on nano HAP.",
+        "lede": "Hydroxyapatite is the mineral that makes up most of tooth enamel. If you are adding it to toothpaste or tooth powder, these are the specifications that decide whether a supply works for you.",
+        "min": 6,
+        "sections": [
+            ("what", "What hydroxyapatite is", """
+<p>Hydroxyapatite (HAP), Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>, is a calcium phosphate. Synthetic HAP for oral care is made by reacting a calcium source with phosphoric acid and controlling pH, temperature and ageing so the right crystal forms. In toothpaste it is used as a mild polishing agent and is studied as a remineralising ingredient, including as a fluoride-free option.</p>"""),
+            ("specs", "Specifications to check", """
+<dl class="g-dl">
+<dt>Phase purity (XRD)</dt><dd>How much of the powder is actually hydroxyapatite and not other calcium phosphates such as β-TCP. Ask for an X-ray diffraction result.</dd>
+<dt>Ca/P molar ratio</dt><dd>Pure HAP is 1.67. A value close to this supports phase purity.</dd>
+<dt>Particle size</dt><dd>Micro grades (a few µm) and nano grades (under 100 nm) behave and are regulated differently. Ask for the full size distribution, not just one figure.</dd>
+<dt>Heavy metals and fluoride</dt><dd>Lead, arsenic, cadmium and mercury limits matter for anything that goes in the mouth.</dd>
+<dt>Microbiology</dt><dd>Total plate count, yeast and mould, and absence of pathogens.</dd>
+<dt>Source</dt><dd>Synthetic and animal-free, or derived from bone or fish. This matters for vegan, halal and kosher claims.</dd>
+</dl>"""),
+            ("nano", "Micro or nano?", """
+<p>Nano HAP is used for its small, enamel-like crystals. In the EU, nanomaterials in cosmetics face extra rules and must be labelled as nano. In June 2025 the EU Scientific Committee on Consumer Safety concluded that one specific type of nano HAP is safe in toothpaste up to 29.5 % and in mouthwash up to 10 %: rod-shaped particles within set length-to-width limits, without coating. Other nano types need their own assessment.</p>
+<p>Micro HAP avoids most nano questions and suits tooth powders, polishing and many toothpaste formulas. Which you need depends on your product claims and the markets you sell in, so check with your regulatory adviser.</p>"""),
+            ("ours", "Our hydroxyapatite", """
+<p>We make synthetic, animal-free hydroxyapatite from our own purified calcium hydroxide and food-grade phosphoric acid. The micro grade (D50 3 to 8 µm) is available for samples now, and a rod-shaped nano grade is in development. See the <a href="../../hydroxyapatite/#spec">full specification</a>.</p>"""),
+        ],
+        "faq": [
+            ("Is synthetic hydroxyapatite vegan?", "Synthetic HAP made from mineral calcium and phosphoric acid uses no animal material. Ours is made this way."),
+            ("Can hydroxyapatite replace fluoride?", "It is studied and sold as a fluoride-free remineralising ingredient. Whether a product can claim to replace fluoride depends on its own clinical evidence and the rules in your market."),
+            ("What sample size can I get?", "We send 250 g of the micro grade with its Certificate of Analysis."),
+        ],
+        "related": [],
+        "product": "hydroxyapatite",
+    },
+]
+
+BY_SLUG = {g["slug"]: g for g in GUIDES}
+
+
+def _calc():
+    return """<form class="g-calc" id="gcalc" onsubmit="return false">
+<div class="field"><label for="gc-kind">What are you neutralising?</label><select id="gc-kind">
+<option value="0.755">Sulphuric acid (H₂SO₄)</option><option value="1.016">Hydrochloric acid (HCl)</option>
+<option value="0.588">Nitric acid (HNO₃)</option><option value="acid">Effluent acidity, mg/L as CaCO₃</option></select></div>
+<div class="field gc-a"><label for="gc-amt">Pure acid per day, kg</label><input id="gc-amt" type="number" min="0" step="any" inputmode="decimal" value="100"></div>
+<div class="field gc-a"><label for="gc-conc">Acid strength, %</label><input id="gc-conc" type="number" min="0" max="100" step="any" inputmode="decimal" value="98"></div>
+<div class="field gc-b" hidden><label for="gc-acy">Acidity, mg/L as CaCO₃</label><input id="gc-acy" type="number" min="0" step="any" inputmode="decimal" value="500"></div>
+<div class="field gc-b" hidden><label for="gc-flow">Flow, m³ per day</label><input id="gc-flow" type="number" min="0" step="any" inputmode="decimal" value="200"></div>
+<fieldset><legend>Lime grade</legend><div class="qchips">""" + "".join(
+        f'<label class="qchip"><input type="radio" name="gc-g" value="{g}"{" checked" if g == "90" else ""}><span>{g}</span></label>' for g in ["92", "90", "85", "80"]) + """</div></fieldset>
+<output class="gc-out" for="gc-amt gc-conc gc-acy gc-flow" aria-live="polite"><span class="gc-num" id="gc-res">–</span><span id="gc-sub">kg hydrated lime per day, theoretical</span><span id="gc-month"></span></output>
+<a class="btn btn-wa" id="gc-wa" href="#">Ask for a sample for a jar test</a>
+</form>
+<script>
+(function(){var f=document.getElementById("gcalc");if(!f)return;var $=function(i){return document.getElementById(i)};
+function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0}
+function run(){var k=$("gc-kind").value,ac=k==="acid";f.querySelectorAll(".gc-a").forEach(function(e){e.hidden=ac});f.querySelectorAll(".gc-b").forEach(function(e){e.hidden=!ac});
+var g=parseFloat(f.querySelector('input[name="gc-g"]:checked').value)/100,ca;
+if(ac){ca=n("gc-acy")*n("gc-flow")/1000*0.740}else{ca=n("gc-amt")*n("gc-conc")/100*parseFloat(k)}
+var lime=ca/g;$("gc-res").textContent=lime>=100?Math.round(lime).toLocaleString("en-IN"):lime.toFixed(1);
+$("gc-month").textContent=lime>0?"≈ "+(lime*30/1000).toFixed(lime*30<10000?2:1)+" tonnes a month of grade "+Math.round(g*100):"";
+var t="Hello Akshay, I need hydrated lime to neutralise "+$("gc-kind").selectedOptions[0].text+". The calculator says about "+$("gc-res").textContent+" kg a day of grade "+Math.round(g*100)+". Please send a sample for a jar test.";
+$("gc-wa").href="https://wa.me/919892727068?text="+encodeURIComponent(t)}
+f.addEventListener("input",run);f.addEventListener("change",run);run()})();
+</script>"""
+
+
+def _grade_table(B):
+    rows = "".join(f'<tr><th scope="row">{g}</th><td>{lab}</td><td class="num">{ca}</td><td class="num">{cao}</td><td class="num">{m}</td><td class="num">{ai}</td><td class="num">{f}</td></tr>'
+                   for g, lab, ca, cao, m, ai, f in B.GRADES)
+    return ('<div class="table-box"><table><thead><tr><th scope="col">Grade</th><th scope="col">Type</th><th scope="col">Ca(OH)<sub>2</sub> min</th>'
+            '<th scope="col">CaO equiv.</th><th scope="col">Moisture max</th><th scope="col">Acid insoluble max</th><th scope="col">Passing 200 mesh</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
+def build(B):
+    lic, href = B.lic, B.href
+
+    def card(g, root):
+        return (f'<a class="nextup-card g-card" href="{href(root, "guides/" + g["slug"])}"><span class="g-min">{g["min"]} min read</span>'
+                f'<h3>{g["h1"]}</h3><p>{g["lede"]}</p><span class="go">Read the guide</span></a>')
+
+    # index
+    root = "../"
+    cards = "".join(card(g, root) for g in GUIDES)
+    body = f'''
+<section class="page-head"><div class="wrap">
+{B.crumbs(root, "Guides")}
+<div class="prose" style="gap:14px;max-width:760px">
+<h1>Buyer guides</h1>
+<p class="lede">Straight answers to the questions buyers ask us about hydrated lime and hydroxyapatite, from choosing a grade to reading a Certificate of Analysis. Written by our chemical engineer.</p>
+</div>
+</div></section>
+<section class="section"><div class="wrap"><div class="nextup g-grid">{cards}</div></div></section>
+{B.cta_band(root)}'''
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Buyer guides", "url": B.SITE + "/guides/",
+          "hasPart": [{"@type": "Article", "headline": g["h1"], "url": f'{B.SITE}/guides/{g["slug"]}/'} for g in GUIDES]}
+    B.page("guides", root, "guides", "Hydrated Lime Buyer Guides: Grades, Price, Dosage | Calvara Labs",
+           "Guides for hydrated lime and hydroxyapatite buyers: hydrated lime vs quicklime, grades, price factors in India, dosage calculator, CoA, storage and HAP for toothpaste.",
+           body, ld, og_image="og-lime.png")
+
+    # articles
+    root = "../../"
+    author = {"@type": "Person", "name": "Akshay Khadav", "jobTitle": "Chemical engineer", "alumniOf": "IIT Bombay",
+              "worksFor": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": B.SITE}}
+    for g in GUIDES:
+        secs = ""
+        for sid, h2, html in g["sections"]:
+            html = html.replace("__GRADE_TABLE__", _grade_table(B)).replace("__CALC__", _calc())
+            secs += f'<section id="{sid}" class="g-sec"><h2>{h2}</h2>{html}</section>'
+        toc = "".join(f'<li><a href="#{sid}">{h2}</a></li>' for sid, h2, _ in g["sections"])
+        faq = ""
+        if g["faq"]:
+            faq = ('<section id="faq" class="g-sec"><h2>Questions buyers ask</h2><div class="faq">' +
+                   "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in g["faq"]) + "</div></section>")
+            toc += '<li><a href="#faq">Questions buyers ask</a></li>'
+        rel = [BY_SLUG[s] for s in g["related"]] or [x for x in GUIDES if x["slug"] != g["slug"]][:3]
+        related = "".join(card(r, root) for r in rel)
+        hap = g.get("product") == "hydroxyapatite"
+        cta_side = (f'<a class="btn btn-solid" href="{href(root, "hydroxyapatite")}#quote">Ask for a 250 g sample</a>' if hap else
+                    f'<a class="btn btn-solid" href="{href(root, "contact")}">Ask for a sample</a>')
+        body = f'''
+<section class="page-head g-head"><div class="wrap">
+<nav class="crumbs" aria-label="You are here"><a href="{href(root, '')}">Home</a> / <a href="{href(root, 'guides')}">Guides</a> / <span aria-current="page">{g["h1"].split(":")[0]}</span></nav>
+<div class="prose" style="gap:14px;max-width:780px">
+<h1>{g["h1"]}</h1>
+<p class="lede">{g["lede"]}</p>
+<p class="g-by">By <b>Akshay Khadav</b>, chemical engineer (IIT Bombay) · Updated {datetime.date.fromisoformat(UPDATED).strftime("%-d %B %Y")} · {g["min"]} min read</p>
+</div>
+</div></section>
+<div class="section"><div class="wrap g-layout">
+<aside class="g-side"><nav class="g-toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}</ol></nav>
+<div class="g-ask"><p>Have a question about your process?</p>{cta_side}<a class="btn btn-wa" href="{B.wa("Hello Akshay, I read your guide " + chr(34) + g["h1"] + chr(34) + " and have a question: ")}">{lic("message-circle")}WhatsApp Akshay</a></div></aside>
+<article class="g-body prose">{secs}{faq}</article>
+</div></div>
+<section class="section section-tint"><div class="wrap">
+<div class="section-head"><h2>Keep reading</h2></div>
+<div class="nextup g-grid">{related}</div>
+</div></section>
+{B.cta_band(root, product="hydroxyapatite") if hap else B.cta_band(root)}'''
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
+               "author": author, "publisher": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": B.SITE,
+                                                "logo": {"@type": "ImageObject", "url": B.SITE + "/assets/brand/calvara-logo-2000.png"}},
+               "datePublished": UPDATED, "dateModified": UPDATED, "inLanguage": "en-IN",
+               "mainEntityOfPage": f'{B.SITE}/guides/{g["slug"]}/', "image": B.SITE + ("/assets/og-hap.png" if hap else "/assets/og-lime.png")}
+        lds = [art]
+        if g["faq"]:
+            lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]})
+        B.page(f'guides/{g["slug"]}', root, "guides", g["seo"] + (" | Calvara Labs" if len(g["seo"]) <= 50 else ""), g["desc"], body, lds,
+               og_image="og-hap.png" if hap else "og-lime.png")
+    return ["guides/"] + [f'guides/{g["slug"]}/' for g in GUIDES]
