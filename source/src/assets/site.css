@@ -1167,6 +1167,7 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
   .grade-legend span{font-size:13px}
   .gtile{min-width:36px;height:28px;font-size:15px;padding:0 6px}
   .iso .st-in{transform:scale(var(--capz,1.3))}
+  html[lang=hi] .iso .l5 .st-in{--capz:1.18}
 }
 @media (max-width:600px){
   .hero-iso .lede{display:none}

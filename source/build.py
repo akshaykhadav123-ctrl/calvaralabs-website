@@ -2197,6 +2197,30 @@ def extras():
         shutil.copy(ROOT / "src" / f, OUT / f)
     (OUT / ".htaccess").write_text("ErrorDocument 404 /404.html\nDirectoryIndex index.html\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "llms.txt").write_text(f"""# Calvara Labs & Minerals
+
+> Manufacturer of hydrated lime (calcium hydroxide, Ca(OH)2, CAS 1305-62-0, HSN 2522) at its own plant in Ransigaon, Tehsil Bilara, Jodhpur, Rajasthan, India, and maker of synthetic, animal-free hydroxyapatite.
+
+- Hydrated lime grades: 92, 90, 85 and 80 (% Ca(OH)2). Silica up to 1.06 %, 3 %, 5 % and 8 % respectively.
+- Also called: calcium hydroxide, slaked lime, lime powder, chuna (चूना).
+- Packing: 25, 30, 35 or 40 kg bags, or 900 kg jumbo bags. Every lot is tested in the plant lab and ships with a Certificate of Analysis.
+- Process: limestone is burnt in vertical shaft kilns to quicklime, hydrated with a measured dose of water, milled and air-classified.
+- Hydroxyapatite: synthetic, animal-free, micro grade (D50 3 to 8 µm), made from the company's own calcium hydroxide.
+- Supplies across India and for export (CIF, CFR, FOB quotes).
+- Office: {OFFICE}
+- Phone / WhatsApp: {PHONE_DISPLAY} · Email: {EMAIL} · GSTIN {GSTIN} · IEC ETMPK7731R
+
+## Pages
+- [Hydrated lime grades and specifications]({SITE}/hydrated-lime/)
+- [Prices, packing and export]({SITE}/export/)
+- [Hydrated lime by industry]({SITE}/industries/)
+- [Hydroxyapatite]({SITE}/hydroxyapatite/)
+- [Company documents and lab reports]({SITE}/documents/)
+- [About the plant]({SITE}/about/)
+- [Contact and quotes]({SITE}/contact/)
+- [Free 2027 calendar (Hindi + English)]({SITE}/calendar/)
+- [Hindi site]({SITE}/hi/)
+""", encoding="utf-8")
     urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "contact/",
             "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + (
         ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
