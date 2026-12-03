@@ -85,7 +85,7 @@ GUIDES = [
         "slug": "hydrated-lime-price-india",
         "h1": "Hydrated lime price in India: what decides it",
         "seo": "Hydrated Lime Price in India: What Decides the Rate per Tonne",
-        "desc": "Why hydrated lime prices vary between suppliers: grade, packing, quantity, freight, fuel and terms. How to compare quotes on the cost of useful lime, with a worked example.",
+        "desc": "Why hydrated lime prices per tonne vary in India: grade, fuel, packing, quantity, freight from Jodhpur, GST and terms. How to compare quotes fairly, with a worked example.",
         "lede": "Two quotes per tonne can look very different and cost you the same, or look the same and cost you very differently. Here is what moves the price, and how to compare quotes fairly.",
         "min": 6,
         "sections": [

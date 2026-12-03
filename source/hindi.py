@@ -318,7 +318,7 @@ def build(B):
                       "provider": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": B.SITE},
                       "areaServed": "IN", "url": B.SITE + f"/hi/industries/{slug}/"}
         hpage(f"hi/industries/{slug}", root, f"hi/industries/{slug}", f"industries/{slug}/",
-              c["h1"] + " | Calvara Labs, जोधपुर", c["lede"], body, extra_ld=service_ld)
+              c["h1"] + (" | Calvara Labs" if len(c["h1"]) > 38 else " | Calvara Labs, जोधपुर"), c["lede"], body, extra_ld=service_ld)
 
     PICKER_HI = {
         "water-treatment": ("पीने का पानी", "कम बजट पर 90", "शुद्धता: पानी में सबसे कम अवशेष"),
@@ -568,7 +568,7 @@ def build(B):
 </div></section>
 
 {cta(root, "हाइड्रेटेड लाइम का भाव पाएँ", "ग्रेड, महीने की मात्रा और डिलीवरी का शहर बताइए। जवाब सीधे हमारे इंजीनियर से आएगा।")}'''
-    hpage("hi/hydrated-lime", root, "hi/hydrated-lime", "hydrated-lime/", "हाइड्रेटेड लाइम ग्रेड 80–92 % | स्पेसिफ़िकेशन | Calvara Labs, जोधपुर",
+    hpage("hi/hydrated-lime", root, "hi/hydrated-lime", "hydrated-lime/", "हाइड्रेटेड लाइम ग्रेड 80–92 % और स्पेसिफ़िकेशन | Calvara Labs",
           "हाइड्रेटेड लाइम के चार ग्रेड: Ca(OH)2 80–92 %, सिलिका 1.06–8 %, नमी 0.8–2.0 %, 90–98.5 % तक 200 मेश से पार। 25 से 40 किलो के बैग, हर लॉट के साथ CoA।", body)
 
     # ---------- /hi/contact/ ----------

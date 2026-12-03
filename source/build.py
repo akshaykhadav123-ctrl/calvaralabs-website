@@ -519,6 +519,15 @@ def footer(root):
 </footer>'''
 
 
+def guides_strip(root, slugs, title="Buyer guides"):
+    import guides as _g
+    cards = "".join(f'<a class="nextup-card g-card" href="{href(root, "guides/" + k)}"><span class="g-min">{_g.BY_SLUG[k]["min"]} min read</span><h3>{_g.BY_SLUG[k]["h1"]}</h3><span class="go">Read the guide</span></a>' for k in slugs)
+    return f'''<section class="section"><div class="wrap">
+<div class="section-head"><h2>{title}</h2><p class="lede">Straight answers from our engineer. <a href="{href(root, 'guides')}">All guides</a></p></div>
+<div class="nextup g-grid">{cards}</div>
+</div></section>'''
+
+
 def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us your use, monthly volume and the grade you have in mind. You hear back directly from our engineer, with a sample and its Certificate of Analysis.", product=""):
     # product pre-selects the dropdown on the contact form via its ?product= reader
     contact = href(root, 'contact') + (f"?product={quote(product)}" if product else "")
@@ -1904,6 +1913,7 @@ def lime():
 <div class="faq">{faqs}</div>
 </div></section>
 
+{guides_strip(root, ["hydrated-lime-grades-explained", "hydrated-lime-price-india", "lime-dosage-calculator"])}
 {cta_band(root, "Get a hydrated lime quote", "Send the grade, monthly quantity and delivery city or port. You hear back directly from our engineer.", product="hydrated lime")}
 '''
     page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Grades 80–92% Ca(OH)2 | Specs | Calvara Labs",
@@ -2018,6 +2028,7 @@ def hap():
 <div class="faq">{faqs}</div>
 </div></section>
 
+{guides_strip(root, ["hydroxyapatite-for-toothpaste"], "Buyer guide")}
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer in India | Calvara Labs",
@@ -2080,6 +2091,7 @@ def about():
 {problems()}
 </div></section>
 
+{guides_strip(root, ["reading-a-hydrated-lime-coa", "hydrated-lime-vs-quicklime", "storing-hydrated-lime"])}
 {cta_band(root, "Talk to us about your process")}
 '''
     page("about", root, "about", "About Calvara Labs & Minerals | Lime Plant, Ransigaon, Jodhpur",
@@ -2203,6 +2215,7 @@ def export():
 <div class="faq">{faqs}</div>
 </div></section>
 
+{guides_strip(root, ["hydrated-lime-price-india", "storing-hydrated-lime", "reading-a-hydrated-lime-coa"])}
 {cta_band(root, "Tell us your port and quantity", "Send the grade, packing and destination. You get price, container quantity, lead time and terms in one reply.")}
 '''
     page("export", root, "export", "Hydrated Lime Prices CIF, CFR, FOB & Export | Calvara Labs",
@@ -2269,6 +2282,7 @@ def extras():
     for f in ["favicon.svg", "favicon-32.png", "apple-touch-icon.png"]:
         shutil.copy(ROOT / "src" / f, OUT / f)
     (OUT / ".htaccess").write_text("ErrorDocument 404 /404.html\nDirectoryIndex index.html\n", encoding="utf-8")
+    (OUT / "207c9c3b7c5ab3f3e62dcc39a0fa3712.txt").write_text("207c9c3b7c5ab3f3e62dcc39a0fa3712", encoding="utf-8")  # IndexNow key (Bing, Yandex)
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (OUT / "llms.txt").write_text(f"""# Calvara Labs & Minerals
 
