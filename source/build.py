@@ -406,7 +406,7 @@ def brand(root, dark=False):
     return f'<a class="brand" href="{href(root, "")}" aria-label="Calvara Labs &amp; Minerals, home">{svg}</a>'
 
 
-NAV = [("hydrated-lime", "Hydrated lime"), ("export", "Prices &amp; export"), ("hydroxyapatite", "Hydroxyapatite"), ("documents", "Documents"), ("about", "About"), ("contact", "Contact")]
+NAV = [("hydrated-lime", "Hydrated lime"), ("industries", "Industries"), ("export", "Prices &amp; export"), ("hydroxyapatite", "Hydroxyapatite"), ("documents", "Documents"), ("about", "About"), ("contact", "Contact")]
 HINDI_READY = True  # switch on once the Hindi pages are complete
 GSTIN = "08ETMPK7731R1ZN"
 # Documents page. Only real documents supplied by Akshay; files live in src/documents/.
@@ -509,6 +509,7 @@ def footer(root):
 <div class="wrap foot-grid">
 <div>{brand(root, dark=True)}<p>Hydrated lime in four grades, made at our own plant in Ransigaon, Jodhpur.</p></div>
 <div><h2>Products</h2><ul><li><a href="{href(root, 'hydrated-lime')}">Hydrated lime grades</a></li><li><a href="{href(root, 'export')}">Prices &amp; export</a></li><li><a href="{brochure_href(root, 'lime')}" download>Hydrated lime brochure (PDF)</a></li><li><a href="{href(root, 'hydroxyapatite')}">Hydroxyapatite</a></li><li><a href="{brochure_href(root, 'hap')}" download>Hydroxyapatite brochure (PDF)</a></li></ul></div>
+<div><h2>Industries</h2><ul>{"".join(f'<li><a href="{href(root, "industries/" + s)}">{IND_CONTENT[s]["title"].replace("Hydrated lime for ", "").capitalize()}</a></li>' for s in IND_ORDER)}</ul></div>
 <div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'calendar')}">2027 calendar (free PDF)</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WHATSAPP}">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
 </div>
