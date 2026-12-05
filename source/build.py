@@ -575,7 +575,7 @@ def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us
 
 
 ORG_LD = {
-    "@context": "https://schema.org", "@type": "Organization", "name": "Calvara Labs & Minerals", "foundingDate": "2026",
+    "@context": "https://schema.org", "@type": "Organization", "name": "Calvara Labs & Minerals", "foundingDate": "2026", "founder": {"@type": "Person", "name": "Akshay Khadav", "url": "https://calvaralabs.com/about/akshay-khadav/"},
     "url": SITE + "/", "logo": SITE + "/assets/logo-512.png", "email": EMAIL, "telephone": PHONE_TEL,
     "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7 Extension, New Power House Road",
                 "addressLocality": "Jodhpur", "addressRegion": "Rajasthan", "postalCode": "342003", "addressCountry": "IN"},
@@ -867,7 +867,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
             home_n, home_u, ind_n, ind_u = "Home", SITE + "/", "Industries", SITE + "/industries/"
             known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
                      "documents": "Documents", "about": "About & quality", "contact": "Contact", "calendar": "2027 calendar",
-                     "industries": "Industries", "guides": "Buyer guides"}
+                     "industries": "Industries", "guides": "Buyer guides", "about/akshay-khadav": "Akshay Khadav"}
             slug = path.rsplit("/", 1)[-1]
             own = IND_CONTENT[slug]["title"] if path.startswith("industries/") and slug in IND_CONTENT else known.get(path, path.title())
             if path.startswith("guides/"):
@@ -1032,7 +1032,7 @@ def engineer(root, short=False):
     more = "" if short else "<p>I am a chemical engineer from IIT&nbsp;Bombay and I lead Calvara Labs &amp; Minerals. When you write to us, you speak directly with me about chemistry, grades and dispatch, not with a call centre.</p>"
     return f'''<div class="engineer">{av}<div>
 <blockquote>“Tell me about your process. I'll suggest the grade that fits, and send you a sample to prove it.”</blockquote>
-<p class="eng-name"><b>Akshay Khadav</b></p>
+<p class="eng-name"><b><a href="{root}about/akshay-khadav/">Akshay Khadav</a></b></p>
 <p class="eng-cred">B.Tech Chemical Engineering, IIT Bombay</p>
 
 {more}
@@ -1694,6 +1694,45 @@ def product_ld(name, desc, url, category, extra=None):
 
 
 
+def author_page():
+    root = "../../"
+    import guides as _g
+    gl = "".join(f'<li><a href="{href(root, "guides/" + g["slug"])}">{g["h1"]}</a></li>' for g in _g.GUIDES)
+    body = f'''
+<section class="page-head"><div class="wrap">
+<nav class="crumbs" aria-label="You are here"><a href="{href(root, '')}">Home</a> / <a href="{href(root, 'about')}">About</a> / <span aria-current="page">Akshay Khadav</span></nav>
+<div class="prose" style="gap:16px;max-width:760px">
+<h1>Akshay Khadav</h1>
+<p class="lede">Chemical engineer (B.Tech, IIT Bombay). Leads Calvara Labs &amp; Minerals, which makes hydrated lime and hydroxyapatite at its plant in Ransigaon, Jodhpur, Rajasthan.</p>
+</div>
+</div></section>
+<section class="section"><div class="wrap split">
+<div class="prose">
+<h2>What he works on</h2>
+<ul>
+<li>Lime burning, hydration and air classification for four hydrated lime grades, 80 to 92 % Ca(OH)<sub>2</sub></li>
+<li>Quality control: available lime by titration, moisture, acid insolubles and fineness on every lot</li>
+<li>Matching lime grades to water treatment, sugar, chemical, steel and construction processes</li>
+<li>Synthesis of hydroxyapatite from purified calcium hydroxide and food-grade phosphoric acid</li>
+</ul>
+<h2>Guides he has written</h2>
+<ul>{gl}</ul>
+</div>
+{engineer(root)}
+</div></section>
+{cta_band(root)}'''
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": AUTHOR_LD, "url": f"{SITE}/about/akshay-khadav/"}
+    page("about/akshay-khadav", root, "about", "Akshay Khadav, Chemical Engineer (IIT Bombay) | Calvara Labs",
+         "Akshay Khadav is a chemical engineer from IIT Bombay who leads Calvara Labs & Minerals, maker of hydrated lime and hydroxyapatite in Jodhpur, Rajasthan.", body, ld)
+
+
+AUTHOR_LD = {"@type": "Person", "@id": "https://calvaralabs.com/about/akshay-khadav/#person", "name": "Akshay Khadav",
+             "jobTitle": "Chemical engineer", "url": "https://calvaralabs.com/about/akshay-khadav/",
+             "alumniOf": {"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Bombay", "sameAs": "https://www.iitb.ac.in/"},
+             "worksFor": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": "https://calvaralabs.com/"},
+             "knowsAbout": ["Hydrated lime", "Calcium hydroxide", "Quicklime", "Lime kilns", "Hydroxyapatite", "Water treatment chemistry", "Chemical engineering"]}
+
+
 def documents():
     root = "../"
     def doc_cards(docs):
@@ -1919,7 +1958,11 @@ def lime():
     page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Grades 80–92% Ca(OH)2 | Specs | Calvara Labs",
          "Compare four hydrated lime grades: Ca(OH)2 80–92%, silica 1.06–8%, moisture 0.8–2.0%, 90–98.5% through 200 mesh. 25 to 40 kg bags, CoA with every lot.",
          body, [faq_ld, product_ld("Hydrated lime (calcium hydroxide)", "Hydrated lime in four grades, 80 to 92% Ca(OH)2, made at our plant near Jodhpur, Rajasthan. Packed in 25, 30, 35 or 40 kg bags or 900 kg jumbo bags, with a Certificate of Analysis for every lot.",
-                                   "hydrated-lime/", "Industrial chemicals", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1305-62-0"}, {"@type": "PropertyValue", "name": "HSN", "value": "2522"}]})], og_image="og-lime.png")
+                                   "hydrated-lime/", "Industrial chemicals", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1305-62-0"}, {"@type": "PropertyValue", "name": "HSN", "value": "2522"}, {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca(OH)2"}],
+                                   "hasVariant": [{"@type": "Product", "name": f"Hydrated lime grade {g} ({kind})", "url": f"{SITE}/hydrated-lime/#spec", "additionalProperty": [
+                                       {"@type": "PropertyValue", "name": "Ca(OH)2 content, min", "value": ca}, {"@type": "PropertyValue", "name": "Moisture, max", "value": m},
+                                       {"@type": "PropertyValue", "name": "Acid insoluble, max", "value": ai}, {"@type": "PropertyValue", "name": "Passing 200 mesh", "value": f}]}
+                                       for g, kind, ca, _cao, m, ai, f in GRADES]})], og_image="og-lime.png")
 
 
 def hap():
@@ -1931,6 +1974,7 @@ def hap():
             ("Yeast and mould", "10 cfu/g max"), ("Pathogens", "Absent")]
     rows = "".join(f'<tr><th scope="row">{a}</th><td class="num">{b}</td></tr>' for a, b in spec)
     faq = [
+        ("What is the chemical formula of hydroxyapatite?", "Hydroxyapatite is Ca10(PO4)6(OH)2, often written Ca5(PO4)3(OH) for half the unit cell. Its molar mass is 1004.6 g/mol for the full formula, its calcium to phosphorus molar ratio is 1.67, and its CAS number is 1306-06-5."),
         ("Is your hydroxyapatite animal-free?", "Yes. It is made synthetically from calcium hydroxide and food-grade phosphoric acid. No bone or fish is used."),
         ("What is the difference between micro and nano hydroxyapatite?", "Nano hydroxyapatite has particles under 100 nm. Our micro grade (D50 3 to 8 µm) is available for samples now. Nano grade (20 to 100 nm, rod-shaped, Ca/P 1.65 to 1.68, purity 99 % min) is in development."),
         ("What does the Ca/P ratio tell me?", "Pure hydroxyapatite has a calcium to phosphorus molar ratio of 1.67. A ratio close to this shows the product is mostly hydroxyapatite."),
@@ -2034,7 +2078,9 @@ def hap():
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer in India | Calvara Labs",
          "Synthetic, animal-free hydroxyapatite (micro grade, D50 3–8 µm) for toothpaste, tablets, cosmetics and labs. HAp ≥95% by XRD, Ca/P 1.67. Free 250 g sample.",
          body, [faq_ld, product_ld("Hydroxyapatite (synthetic)", "Synthetic, animal-free hydroxyapatite, micro grade D50 3 to 8 µm, made from purified calcium near Jodhpur, India. 250 g samples with a Certificate of Analysis.",
-                                   "hydroxyapatite/", "Calcium phosphates", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1306-06-5"}]})], og_image="og-hap.png")
+                                   "hydroxyapatite/", "Calcium phosphates", {"alternateName": ["Hydroxylapatite", "HAp", "Calcium hydroxyapatite"], "additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1306-06-5"},
+                                   {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca10(PO4)6(OH)2"}, {"@type": "PropertyValue", "name": "Molar mass", "value": "1004.6 g/mol"},
+                                   {"@type": "PropertyValue", "name": "Ca/P molar ratio", "value": "1.67"}, {"@type": "PropertyValue", "name": "Particle size D50 (micro grade)", "value": "3 to 8 µm"}]})], og_image="og-hap.png")
 
 
 def about():
@@ -2329,7 +2375,7 @@ def extras():
 - [Free 2027 calendar (Hindi + English)]({SITE}/calendar/)
 - [Hindi site]({SITE}/hi/)
 """, encoding="utf-8")
-    urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "contact/",
+    urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "about/akshay-khadav/", "contact/",
             "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + GUIDE_URLS + (
         ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/hydroxyapatite/", "hi/export/", "hi/about/", "hi/calendar/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
         if HINDI_READY else [])
@@ -2342,7 +2388,26 @@ def extras():
             return ""
         return (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}/{en}"/><xhtml:link rel="alternate" hreflang="hi" href="{SITE}/{hi_}"/>'
                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{en}"/>')
-    items = "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod>{alt_links(u)}</url>" for u in urls)
+    import hashlib
+    man_f = ROOT / "lastmod.json"
+    try:
+        man = json.loads(man_f.read_text(encoding="utf-8"))
+    except Exception:
+        man = {}
+    today = datetime.date.today().isoformat()
+    def page_date(u):
+        f = OUT / u / "index.html"
+        if not f.exists():
+            return today
+        h = f.read_text(encoding="utf-8")
+        h = re.sub(r"<script.*?</script>|<style.*?</style>|site\.css\?v=[0-9a-f]+", "", h, flags=re.S)
+        d = hashlib.md5(h.encode()).hexdigest()
+        old = man.get(u)
+        if not old or old[0] != d:
+            man[u] = [d, today]
+        return man[u][1]
+    items = "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{page_date(u)}</lastmod>{alt_links(u)}</url>" for u in urls)
+    man_f.write_text(json.dumps(man, indent=0, sort_keys=True), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">{items}</urlset>\n', encoding="utf-8")
 
 
@@ -2354,6 +2419,7 @@ if __name__ == "__main__":
     industry_index()
     import guides
     GUIDE_URLS[:] = guides.build(sys.modules[__name__])
+    author_page()
     for _slug in IND_ORDER:
         industry(_slug)
     hindi.build(sys.modules[__name__]); extras()

@@ -226,6 +226,49 @@ GUIDES = [
         "related": ["reading-a-hydrated-lime-coa", "hydrated-lime-price-india", "hydrated-lime-vs-quicklime"],
     },
     {
+        "slug": "calcium-hydroxide-uses",
+        "h1": "Calcium hydroxide uses: where hydrated lime goes and which grade",
+        "seo": "Calcium Hydroxide Uses in Industry, with the Grade for Each",
+        "desc": "Calcium hydroxide (hydrated lime) uses across water treatment, effluent, sugar, chemicals, flue gas, construction, steel, leather, agriculture and mining, with the usual grade for each.",
+        "lede": "Calcium hydroxide, Ca(OH)<sub>2</sub>, is one of the most widely used industrial chemicals. It is cheap, strongly alkaline and supplies calcium, so it neutralises acids, softens water, precipitates metals and binds materials.",
+        "min": 5,
+        "sections": [
+            ("why", "Why so many industries use it", """
+<ul>
+<li><b>It is a strong base.</b> It raises pH and neutralises acids at low cost.</li>
+<li><b>It supplies calcium.</b> Calcium precipitates phosphate, fluoride and sulphate, and forms the binding minerals in mortar and plaster.</li>
+<li><b>It precipitates metals.</b> At high pH, iron, zinc, copper and many other metals come out of solution as hydroxides.</li>
+<li><b>It reacts with CO<sub>2</sub> and SO<sub>2</sub>.</b> That is how it softens water and scrubs flue gas.</li>
+</ul>"""),
+            ("uses", "Uses by industry, with the usual grade", """
+<div class="table-box"><table style="min-width:0"><thead><tr><th scope="col">Industry</th><th scope="col">What the lime does</th><th scope="col">Usual grade</th></tr></thead><tbody>
+<tr><th scope="row"><a href="../../industries/water-treatment/">Drinking water</a></th><td>pH correction, softening, coagulation aid</td><td class="num">92</td></tr>
+<tr><th scope="row"><a href="../../industries/effluent-treatment/">Effluent treatment</a></th><td>Neutralising acid, precipitating metals and fluoride</td><td class="num">90, 85</td></tr>
+<tr><th scope="row"><a href="../../industries/sugar/">Sugar</a></th><td>Clarifying cane juice by liming</td><td class="num">90, 92</td></tr>
+<tr><th scope="row"><a href="../../industries/chemicals/">Chemicals</a></th><td>Raw material for calcium salts, causticising, bleaching powder</td><td class="num">92, 90</td></tr>
+<tr><th scope="row"><a href="../../industries/ceramics-glass/">Ceramics and glass</a></th><td>Source of calcium oxide in batches</td><td class="num">92</td></tr>
+<tr><th scope="row"><a href="../../industries/flue-gas/">Flue gas treatment</a></th><td>Removing SO<sub>2</sub> and HCl from exhaust gas</td><td class="num">85, 90</td></tr>
+<tr><th scope="row"><a href="../../industries/construction/">Construction</a></th><td>Lime plaster, mortar, putty, soil stabilisation</td><td class="num">80, 85</td></tr>
+<tr><th scope="row"><a href="../../industries/steel/">Steel</a></th><td>Flux, slag conditioning, pickling acid neutralisation</td><td class="num">80, 85</td></tr>
+<tr><th scope="row"><a href="../../industries/paper-leather/">Leather and paper</a></th><td>Unhairing hides, causticising</td><td class="num">85, 80</td></tr>
+<tr><th scope="row"><a href="../../industries/agriculture/">Agriculture</a></th><td>Correcting acidic soil, shed hygiene</td><td class="num">80, 85</td></tr>
+<tr><th scope="row"><a href="../../industries/mining/">Mining</a></th><td>pH control in flotation and leaching, acid mine water</td><td class="num">85, 90</td></tr>
+</tbody></table></div>
+<p>The grade is a starting point. The <a href="../hydrated-lime-grades-explained/">grades guide</a> explains what each number means, and a sample in your own process gives the final answer.</p>"""),
+            ("not", "Where it is not the right choice", """
+<ul>
+<li><b>Food and pharmaceutical use</b> needs food-grade or pharmacopoeia-grade calcium hydroxide made and certified for that purpose. Industrial grades are not.</li>
+<li><b>Processes that need the heat of slaking</b> use quicklime instead. See <a href="../hydrated-lime-vs-quicklime/">hydrated lime vs quicklime</a>.</li>
+</ul>"""),
+        ],
+        "faq": [
+            ("Is calcium hydroxide the same as hydrated lime?", "Yes. Calcium hydroxide, hydrated lime, slaked lime and chuna are names for the same chemical, Ca(OH)2."),
+            ("What is the most common industrial use of calcium hydroxide?", "Water and wastewater treatment, construction and steel are among the largest users. In water and effluent plants it raises pH, neutralises acid and precipitates metals."),
+            ("Which grade should I buy?", "Grade 92 for drinking water, chemicals and glass; 90 or 85 for effluent, sugar and flue gas; 80 for construction, steel and soil. Ask for a sample to confirm in your process."),
+        ],
+        "related": ["hydrated-lime-grades-explained", "hydrated-lime-vs-quicklime", "lime-dosage-calculator"],
+    },
+    {
         "slug": "hydroxyapatite-for-toothpaste",
         "h1": "Hydroxyapatite for toothpaste: what formulators check",
         "seo": "Hydroxyapatite for Toothpaste: Micro vs Nano, Specs to Check",
@@ -327,8 +370,7 @@ def build(B):
 
     # articles
     root = "../../"
-    author = {"@type": "Person", "name": "Akshay Khadav", "jobTitle": "Chemical engineer", "alumniOf": "IIT Bombay",
-              "worksFor": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": B.SITE}}
+    author = B.AUTHOR_LD
     for g in GUIDES:
         secs = ""
         for sid, h2, html in g["sections"]:
@@ -351,7 +393,7 @@ def build(B):
 <div class="prose" style="gap:14px;max-width:780px">
 <h1>{g["h1"]}</h1>
 <p class="lede">{g["lede"]}</p>
-<p class="g-by">By <b>Akshay Khadav</b>, chemical engineer (IIT Bombay) · Updated {datetime.date.fromisoformat(UPDATED).strftime("%-d %B %Y")} · {g["min"]} min read</p>
+<p class="g-by">By <b><a href="{href(root, 'about/akshay-khadav')}" rel="author">Akshay Khadav</a></b>, chemical engineer (IIT Bombay) · Updated {datetime.date.fromisoformat(UPDATED).strftime("%-d %B %Y")} · {g["min"]} min read</p>
 </div>
 </div></section>
 <div class="section"><div class="wrap g-layout">
