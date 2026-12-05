@@ -7,6 +7,7 @@ Written for Indian buyers: plain Hindi, keeping trade words people use every day
 UI = {"wa": "व्हाट्सऐप पर अक्षय से बात करें", "top": "ऊपर", "top_label": "पेज के ऊपर जाएँ", "quote": "भाव", "quote_label": "भाव के फ़ॉर्म पर जाएँ"}
 
 TICKER_HI = [
+    ("मुफ़्त 2027 कैलेंडर", "हिंदी और अंग्रेज़ी में, त्योहार, व्रत और बैंक छुट्टियों के साथ।", "hi/calendar", "देखें या डाउनलोड करें"),
     ("मुफ़्त सैंपल", "किसी भी ग्रेड का सैंपल, उसके सर्टिफ़िकेट ऑफ़ एनालिसिस (CoA) के साथ।", "hi/contact", "अभी माँगें"),
     ("तैयार स्टॉक", "चार ग्रेड, 80 से 92 % Ca(OH)₂, 25, 30, 35 या 40 किलो के बैग में।", "hi/hydrated-lime", "ग्रेड देखें"),
     ("डिलीवरी", "जोधपुर प्लांट से या आपकी साइट तक, पैलेट पर या बिना पैलेट।", "hi/contact", "भाव पूछें"),
@@ -14,8 +15,9 @@ TICKER_HI = [
 ]
 TICKER_HI_EXTRA = ["900 किलो के जंबो बैग", "सीधे इंजीनियर से बात करें"]
 
-NAV_HI = [("hi/hydrated-lime", "हाइड्रेटेड लाइम"), ("hi/hydroxyapatite", "हाइड्रॉक्सीएपेटाइट"), ("hi/export", "भाव और एक्सपोर्ट"),
-          ("hi/about", "हमारे बारे में"), ("documents", "दस्तावेज़"), ("hi/contact", "संपर्क")]
+NAV_HI = [("उत्पाद", [("hi/hydrated-lime", "हाइड्रेटेड लाइम"), ("hi/hydroxyapatite", "हाइड्रॉक्सीएपेटाइट")]),
+          ("hi/industries", "उद्योग"), ("hi/export", "भाव और एक्सपोर्ट"),
+          ("कंपनी", [("hi/about", "हमारे बारे में"), ("documents", "दस्तावेज़"), ("hi/calendar", "2027 कैलेंडर"), ("hi/contact", "संपर्क")])]
 
 IND_HI = {
     "Water and wastewater": ("पानी और अपशिष्ट जल", "pH सुधार, पानी को नरम करना, भारी धातु और फ़ॉस्फ़ेट हटाना"),
@@ -176,7 +178,7 @@ def build(B):
 
     def header(root, current, en_path):
         cur = ' aria-current="page"'
-        links = "".join(f'<a href="{href(root, p)}"{cur if p == current else ""}{"" if p.startswith("hi/") else " hreflang=en"}>{t}</a>' for p, t in NAV_HI)
+        links, mlinks = B.nav_links(root, current, NAV_HI, attr=lambda p: "" if p.startswith("hi/") else " hreflang=en")
         en = f'{root}{en_path}' if en_path else root
         return f'''<a class="skip" href="#main">सीधे सामग्री पर जाएँ</a>
 <div class="site-top">
@@ -187,7 +189,7 @@ def build(B):
 <nav class="nav" aria-label="मुख्य">{links}<a class="lang-switch" href="{en}" hreflang="en" lang="en">English</a><a class="btn btn-solid" href="{href(root, 'hi/contact')}">भाव पूछें</a></nav>
 <a class="lang-switch lang-mob" href="{en}" hreflang="en" lang="en">English</a>
 <details class="menu"><summary aria-label="मेन्यू खोलें">{lic("menu")}मेन्यू</summary><nav class="menu-panel" aria-label="मेन्यू">
-<a href="{href(root, 'hi')}"{cur if current == 'hi' else ''}>होम</a>{links}<a href="{href(root, 'hi')}#brochure">ब्रोशर (PDF)</a>
+<a href="{href(root, 'hi')}"{cur if current == 'hi' else ''}>होम</a>{mlinks}<a href="{href(root, 'hi')}#brochure">ब्रोशर (PDF)</a>
 <div class="menu-contact"><a class="btn btn-line" href="tel:{B.PHONE_TEL}">{lic("phone")}कॉल करें</a><a class="btn btn-wa" href="{B.WHATSAPP}">{lic("message-circle")}व्हाट्सऐप</a></div>
 <a class="btn btn-solid" href="{href(root, 'hi/contact')}">भाव पूछें</a></nav></details>
 </div>

@@ -407,7 +407,27 @@ def brand(root, dark=False):
     return f'<a class="brand" href="{href(root, "")}" aria-label="Calvara Labs &amp; Minerals, home">{svg}</a>'
 
 
-NAV = [("hydrated-lime", "Hydrated lime"), ("industries", "Industries"), ("export", "Prices &amp; export"), ("hydroxyapatite", "Hydroxyapatite"), ("documents", "Documents"), ("about", "About"), ("contact", "Contact")]
+NAV = [("Products", [("hydrated-lime", "Hydrated lime"), ("hydroxyapatite", "Hydroxyapatite")]),
+       ("industries", "Industries"), ("export", "Prices &amp; export"),
+       ("Company", [("about", "About &amp; quality"), ("guides", "Buyer guides"), ("documents", "Documents"), ("calendar", "2027 calendar"), ("contact", "Contact")])]
+
+
+def nav_links(root, current, nav, attr=lambda p: ""):
+    """Desktop nav (groups become small dropdowns) and the flat list for the phone menu."""
+    cur = ' aria-current="page"'
+    def a(p, t):
+        return f'<a href="{href(root, p)}"{cur if p == current else ""}{attr(p)}>{t}</a>'
+    desk, mob = "", ""
+    for i, (k, v) in enumerate(nav):
+        if isinstance(v, list):
+            on = any(p == current for p, _ in v)
+            items = "".join(a(p, t) for p, t in v)
+            desk += (f'<div class="dd{" on" if on else ""}"><button type="button" class="dd-b" aria-expanded="false" aria-controls="dd{i}">{k}{lic("chevron-down", "ic dd-i")}</button>'
+                     f'<div class="dd-m" id="dd{i}">{items}</div></div>')
+            mob += f'<p class="menu-h">{k}</p>{items}'
+        else:
+            desk += a(k, v); mob += a(k, v)
+    return desk, mob
 GUIDE_URLS = []
 HINDI_READY = True  # switch on once the Hindi pages are complete
 GSTIN = "08ETMPK7731R1ZN"
@@ -447,6 +467,7 @@ DOCS_ON_REQUEST = [
 # Announcement bar: edit this list to change the rotating messages (tag, text, link page, link label).
 # link page: a site page key ('', 'export', 'hydroxyapatite', ...) optionally with #anchor, or a full https:// URL.
 ANNOUNCEMENTS = [
+    ("Free 2027 calendar", "Hindi and English, with festivals, vrats and bank holidays.", "calendar", "View or download"),
     ("Free sample", "Get a free sample of any grade, with its Certificate of Analysis.", "export#quote", "Ask now"),
     ("Export", "CIF and CFR quotes to your port, palletised or non-palletised.", "export#quote", "Get a price"),
     ("Ready stock", "Four grades, 80 to 92 % Ca(OH)₂, in 25, 30, 35 or 40 kg bags, palletised or non-palletised.", "hydrated-lime", "See grades"),
@@ -487,7 +508,7 @@ if(reduce)pause();else play();}})();
 
 def header(root, current, alt=None):
     cur = ' aria-current="page"'
-    links = "".join(f'<a href="{href(root, p)}"{cur if p == current else ""}>{t}</a>' for p, t in NAV)
+    links, mlinks = nav_links(root, current, NAV)
     burger = lic("menu")
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="site-top">
@@ -498,7 +519,7 @@ def header(root, current, alt=None):
 <nav class="nav" aria-label="Main">{links}{f'<a class="lang-switch" href="{root}{alt or "hi/"}" hreflang="hi" lang="hi">हिंदी</a>' if HINDI_READY else ''}<a class="btn btn-solid" href="{href(root, 'contact')}">Request a quote</a></nav>
 {f'<a class="lang-switch lang-mob" href="{root}{alt or "hi/"}" hreflang="hi" lang="hi">हिंदी</a>' if HINDI_READY else ''}
 <details class="menu"><summary aria-label="Open menu">{burger}Menu</summary><nav class="menu-panel" aria-label="Menu">
-<a href="{href(root, '')}"{cur if current in ('', 'home') else ''}>Home</a>{links}<a href="{href(root, '')}#brochure">Brochures (PDF)</a>
+<a href="{href(root, '')}"{cur if current in ('', 'home') else ''}>Home</a>{mlinks}<a href="{brochure_href(root, 'lime')}" download>Brochure (PDF)</a>
 <div class="menu-contact"><a class="btn btn-line" href="tel:{PHONE_TEL}">{lic("phone")}Call</a><a class="btn btn-wa" href="{WHATSAPP}">{lic("message-circle")}WhatsApp</a></div>
 <a class="btn btn-solid" href="{href(root, 'contact')}">Request a quote</a></nav></details>
 </div>
@@ -526,6 +547,22 @@ def guides_strip(root, slugs, title="Buyer guides"):
 <div class="section-head"><h2>{title}</h2><p class="lede">Straight answers from our engineer. <a href="{href(root, 'guides')}">All guides</a></p></div>
 <div class="nextup g-grid">{cards}</div>
 </div></section>'''
+
+
+def subnav(items, label="On this page"):
+    links = "".join(f'<a href="#{i}">{t}</a>' for i, t in items)
+    return f'''<nav class="subnav" aria-label="{label}"><div class="wrap subnav-in">{links}</div></nav>
+<script>
+addEventListener('DOMContentLoaded',function(){{
+  var nav=document.querySelector('.subnav'); if(!nav||!('IntersectionObserver' in window)) return;
+  var links=[].slice.call(nav.querySelectorAll('a')), map={{}}, vis={{}};
+  links.forEach(function(a){{ var t=document.getElementById(a.hash.slice(1)); if(t) map[t.id]=a; }});
+  function mark(id){{ links.forEach(function(a){{ var on=a===map[id]; a.classList.toggle('on',on); if(on){{ a.setAttribute('aria-current','true'); var r=a.getBoundingClientRect(), n=nav.querySelector('.subnav-in'); if(r.left<0||r.right>innerWidth) n.scrollTo({{left:a.offsetLeft-16,behavior:'smooth'}}); }} else a.removeAttribute('aria-current'); }}); }}
+  var io=new IntersectionObserver(function(es){{ es.forEach(function(e){{ vis[e.target.id]=e.isIntersecting; }});
+    var ids=Object.keys(map), cur=null; ids.forEach(function(id){{ if(vis[id]&&!cur) cur=id; }}); if(cur) mark(cur); }},{{rootMargin:'-35% 0px -55% 0px'}});
+  Object.keys(map).forEach(function(id){{ io.observe(document.getElementById(id)); }});
+}});
+</script>'''
 
 
 def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us your use, monthly volume and the grade you have in mind. You hear back directly from our engineer, with a sample and its Certificate of Analysis.", product=""):
@@ -879,12 +916,16 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 {foot_html or footer(root)}
 <a class="wa-float" href="{WHATSAPP}" aria-label="{ui['wa']}">{lic("message-circle")}</a>
 {wa_helper(lang)}
-{cal_sticker(root, lang, path)}
-<button class="to-top" type="button" aria-label="{ui['top_label']}" hidden>{lic("arrow-up")}<span>{ui['top']}</span></button>
-<a class="jump-quote" href="#quote" aria-label="{ui.get('quote_label', 'Jump to the quote form')}" hidden>{lic("indian-rupee", "ic")}<span>{ui.get('quote', 'Quote')}</span></a>
 <script>
 (function(){{
-  var top=document.querySelector('.site-top'), btn=document.querySelector('.to-top'), menu=document.querySelector('.menu');
+  var top=document.querySelector('.site-top'), menu=document.querySelector('.menu');
+  var dds=[].slice.call(document.querySelectorAll('.nav .dd'));
+  function ddClose(x){{ dds.forEach(function(d){{ if(d!==x){{ d.classList.remove('open'); d.querySelector('.dd-b').setAttribute('aria-expanded','false'); }} }}); }}
+  dds.forEach(function(d){{ var b=d.querySelector('.dd-b');
+    b.addEventListener('click',function(){{ var o=!d.classList.contains('open'); ddClose(d); d.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }});
+    d.addEventListener('keydown',function(e){{ if(e.key==='Escape'){{ ddClose(); b.focus(); }} }});
+    d.addEventListener('focusout',function(e){{ if(!d.contains(e.relatedTarget)) ddClose(); }}); }});
+  document.addEventListener('click',function(e){{ if(!e.target.closest('.nav .dd')) ddClose(); }});
   var t=document.querySelector('.ticker');
   if(t){{ var tb=t.querySelector('.ticker-btn');
     function tset(p){{ t.classList.toggle('is-paused',p); document.documentElement.classList.toggle('motion-paused',p); document.querySelectorAll('video.hero-bg').forEach(function(v){{ if(p) v.pause(); else if(v.dataset.ok) v.play().catch(function(){{}}); }}); tb.classList.toggle('is-paused',p); tb.setAttribute('aria-pressed',p); tb.setAttribute('aria-label',p?'Play moving text':'Pause moving text'); }}
@@ -892,7 +933,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) tset(true);
   }}
   var smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function pad(){{ if(top){{ document.documentElement.style.scrollPaddingTop=(top.offsetHeight+12)+'px'; document.documentElement.style.setProperty('--toph', top.offsetHeight+'px'); }} }}
+  function pad(){{ if(top){{ document.documentElement.style.scrollPaddingTop=(top.offsetHeight+12+(document.querySelector('.subnav')?56:0))+'px'; document.documentElement.style.setProperty('--toph', top.offsetHeight+'px'); }} }}
   pad(); addEventListener('resize',pad);
   var hv=document.querySelector('video.hero-bg');
   var cn=navigator.connection||{{}};
@@ -903,12 +944,6 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){{ if(document.documentElement.classList.contains('motion-paused')) return; es[0].isIntersecting ? hv.play().catch(function(){{}}) : hv.pause(); }}).observe(hv);
     hv.addEventListener('playing',function(){{ hv.classList.add('is-on'); }});
   }}
-  btn.hidden=false;
-  var jq=document.querySelector('.jump-quote'), qsec=document.getElementById('quote');
-  if(jq && qsec){{ jq.hidden=false; }}
-  function onScroll(){{ btn.classList.toggle('is-on', scrollY>600); if(jq && qsec){{ var r=qsec.getBoundingClientRect(); jq.classList.toggle('is-on', scrollY>600 && r.top<0); }} }}
-  addEventListener('scroll',onScroll,{{passive:true}}); onScroll();
-  btn.addEventListener('click',function(){{ scrollTo({{top:0,behavior:smooth?'smooth':'auto'}}); var s=document.querySelector('.skip'); }});
   if(menu){{
     menu.addEventListener('click',function(e){{ if(e.target.closest('.menu-panel a')) menu.open=false; }});
     document.addEventListener('click',function(e){{ if(menu.open && !menu.contains(e.target)) menu.open=false; }});
@@ -933,22 +968,6 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
       var io=new IntersectionObserver(function(es){{ if(es[0].isIntersecting){{ on(); t=setTimeout(off,3400); io.disconnect(); }} }},{{threshold:.6}});
       io.observe(c);
     }}
-  }});
-}})();
-</script>
-<script>
-(function(){{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var els=[].slice.call(document.querySelectorAll('.stats b, .facts b')).filter(function(e){{ return !e.children.length && /\\d/.test(e.textContent); }});
-  els.forEach(function(e){{
-    var txt=e.textContent, parts=txt.split(/(\\d+(?:\\.\\d+)?)/);
-    e.style.minWidth=e.offsetWidth+'px';
-    function frame(k){{ e.textContent=parts.map(function(x,i){{ if(i%2===0) return x; var v=parseFloat(x), d=(x.split('.')[1]||'').length; return (v*k).toFixed(d); }}).join(''); }}
-    frame(0);
-    var io=new IntersectionObserver(function(es){{ if(!es[0].isIntersecting) return; io.disconnect();
-      var t0=null; function step(ts){{ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/1300); frame(1-Math.pow(1-k,3)); if(k<1) requestAnimationFrame(step); else e.textContent=txt; }}
-      requestAnimationFrame(step); }},{{threshold:.6}});
-    io.observe(e);
   }});
 }})();
 </script>
@@ -1769,43 +1788,38 @@ def home():
 <h1>Hydrated lime, made to the grade you need.</h1>
 <p class="lede">Four grades from 80 to 92 % Ca(OH)<sub>2</sub>, made at our own plant in Ransigaon, Jodhpur. Every lot is tested in our plant lab and ships with a Certificate of Analysis.</p>
 <div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
+    cards = "".join(f'''<a class="gcard g{g}" href="{href(root, 'hydrated-lime')}#spec"><span class="gc-n">{g}</span><span class="gc-k">{kind}</span>
+<dl><div><dt>Ca(OH)<sub>2</sub></dt><dd>{ca} min</dd></div><div><dt>Acid insoluble</dt><dd>{ai} max</dd></div><div><dt>Through 200 mesh</dt><dd>{f}</dd></div></dl>
+<p>{GRADE_USES[g]}</p></a>''' for g, kind, ca, _cao, _m, ai, f in GRADES)
     body = f'''
 {iso_hero(hero_copy, ISO_TIPS_EN)}
 
-{path_tiles(root)}
-{marquee(MQ_HOME, "lg", speed=55)}
+<section class="section" id="grades"><div class="wrap">
+<div class="section-head"><h2>Four grades, one plant</h2><p class="lede">Pick by purity and what your process can tolerate. Every grade ships with a Certificate of Analysis.</p></div>
+<div class="gcards">{cards}</div>
+<p class="more-link"><a href="{href(root, 'hydrated-lime')}">Full specification and data table</a> · <a href="{href(root, 'industries')}#picker">Which grade for my industry?</a></p>
+</div></section>
 
 {process_section(root)}
 {motion_js}
 
-<section class="broch-band" id="brochure"><div class="wrap">
-{brochure_block(root)}
+<section class="section" id="proof"><div class="wrap">
+<div class="section-head"><h2>Tested before it leaves</h2><p class="lede">Every lot is tested in our plant lab. You get the results on a Certificate of Analysis, and we supply to the sample you approve.</p></div>
+<div class="proof">
+<div class="proof-photos">{lab_photos()}</div>
+<div class="proof-coa">{coa_sample()}<p class="more-link"><a href="{href(root, 'about')}">See the plant and the lab</a> · <a href="{href(root, 'documents')}">Registrations and lab reports</a></p></div>
+</div>
 </div></section>
-
-<section><div class="wrap">{stats()}</div></section>
 
 <section class="section section-tint" id="quote"><div class="wrap">
 {quote_builder(root)}
 <p class="more-link"><a href="{href(root, 'export')}">Prices, packing, containers and payment terms explained</a></p>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>Go deeper</h2><p class="lede">This page keeps things short. The detail lives on the pages below.</p></div>
-<div class="nextup">
-<a class="nextup-card" href="{href(root, 'hydrated-lime')}"><h3>Hydrated lime</h3><p>Grades and specifications, uses by industry, storage, and the grade-by-grade data table.</p><span class="go">Read the spec</span></a>
-<a class="nextup-card" href="{href(root, 'industries')}"><h3>By industry</h3><p>Eleven application pages: water, effluent, sugar, mining and more — which grade, why, and how it is used.</p><span class="go">Find your use</span></a>
-<a class="nextup-card" href="{href(root, 'export')}"><h3>Prices &amp; export</h3><p>CIF, CFR and FOB terms, container quantities, packing, and ready-to-send questions.</p><span class="go">See export details</span></a>
-<a class="nextup-card" href="{href(root, 'about')}"><h3>About &amp; quality</h3><p>Our plant, the six production steps, what each lab test means, and how we prevent bad lime.</p><span class="go">Meet the plant</span></a>
-<a class="nextup-card" href="{href(root, 'guides')}"><h3>Buyer guides</h3><p>Grades explained, what decides the price, a lime dosage calculator, reading a CoA, and storage.</p><span class="go">Read the guides</span></a>
-<a class="nextup-card" href="{href(root, 'documents')}"><h3>Documents</h3><p>GST, IEC and MSME registrations, and independent lab reports, each with a verify link.</p><span class="go">Open documents</span></a>
-<a class="nextup-card" href="{href(root, 'hydroxyapatite')}"><h3>Hydroxyapatite</h3><p>Animal-free HAp for toothpaste, tablets and labs. Micro grade samples open, 250 g with CoA.</p><span class="go">Request a sample</span></a>
-</div>
-</div></section>
-
-<section class="section section-tint"><div class="wrap split">
-<div class="prose"><h2>Also from our calcium: hydroxyapatite</h2><p>We make synthetic, animal-free hydroxyapatite from purified calcium for toothpaste, tablets, cosmetics and labs. Micro grade samples are open now.</p><p><a href="{href(root, 'hydroxyapatite')}">Hydroxyapatite specification</a></p></div>
+<section class="section"><div class="wrap hap-band">
+<div class="prose"><h2>Also from our calcium: hydroxyapatite</h2><p>Synthetic, animal-free hydroxyapatite for toothpaste, tablets, cosmetics and labs. Micro grade samples are open now.</p>
+<div class="btn-row"><a class="btn btn-solid" href="{href(root, 'hydroxyapatite')}">Hydroxyapatite specification</a><a class="btn btn-line" href="{brochure_href(root, 'hap')}" download>{lic("download")}Brochure (PDF)</a></div></div>
 <div class="mini-tile"><span class="formula">Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></span><span class="meta">CAS 1306-06-5 · Ca/P 1.67 · D50 3 to 8 µm</span></div>
-
 </div></section>
 
 {cta_band(root)}
@@ -1850,7 +1864,7 @@ def lime():
 <div class="mini-tile"><span class="formula">Ca(OH)<sub>2</sub></span><span class="meta">Calcium hydroxide · CAS 1305-62-0 · HSN 2522</span><span class="meta">Grades 92 · 90 · 85 · 80</span></div>
 </div>
 </div></section>
-{marquee([f"Grade {g[0]}" for g in GRADES], "lg", speed=40)}
+{subnav([("spec", "Specs"), ("quote", "Price"), ("packing", "Packing"), ("industries", "Industries"), ("storage", "Storage"), ("faq", "Questions")])}
 
 <section class="section" id="spec"><div class="wrap">
 <div class="section-head"><h2>Typical specification by grade</h2><p class="lede">The grade number is the minimum Ca(OH)<sub>2</sub> content. Higher grades carry less silica and are finer.</p></div>
@@ -1884,7 +1898,7 @@ def lime():
 <div style="margin-top:clamp(28px,4vw,44px)">{industries()}</div>
 </div></section>
 
-<section class="section section-tint"><div class="wrap">
+<section class="section section-tint" id="packing"><div class="wrap">
 <div class="section-head"><h2>Packed your way, delivered as agreed</h2><p class="lede">Fully sealed, laminated bags and a fixed, checked container-loading method keep your lime dry all the way to your plant, including on board ship.</p></div>
 {bags()}
 <div class="facts" style="margin-top:24px">
@@ -1901,7 +1915,7 @@ def lime():
 {container}
 </div></section>
 
-<section class="section section-tint"><div class="wrap">
+<section class="section section-tint" id="storage"><div class="wrap">
 <div class="section-head"><h2>Storage and safe handling</h2></div>
 <div class="facts facts-3">
 <div><b>Keep it dry and sealed</b><p>Store in a cool, dry place in the sealed original bags. Stack on pallets, away from walls.</p></div>
@@ -1915,7 +1929,7 @@ def lime():
 {start_steps()}
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section" id="faq"><div class="wrap">
 <div class="section-head"><h2>Questions buyers ask</h2></div>
 <div class="faq">{faqs}</div>
 </div></section>
