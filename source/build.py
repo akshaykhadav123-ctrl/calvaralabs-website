@@ -1207,7 +1207,7 @@ def wide_photos():
 
 def lab_photos():
     figs = [("lab-titration", "Titration: available Ca(OH)₂ content"), ("lab-balance", "Precision balance for the lime sugar test"),
-            ("lab-hotplate", "Hot plate: sample digestion and drying")]
+            ("lab-hotplate", "Magnetic stirrer with hot plate: sample digestion and drying")]
     out = "".join(f'<figure><img src="{photo(k)}" alt="{c}" loading="lazy" width="{img_size(k)[0]}" height="{img_size(k)[1]}"><figcaption>{c}</figcaption></figure>' for k, c in figs if photo(k))
     return f'<div class="wide-photos">{out}</div>' if out else ""
 

@@ -191,7 +191,7 @@ def build(B, hpage, crumbs, cta, quote, engineer):
     pf = "".join(f'<div class="pf-row"><div class="bad"><h3>{a}</h3><p>{b}</p></div><div class="good"><h3>{c}</h3><p>{d}</p></div></div>' for a, b, c, d in PROBLEMS_HI)
     labs = B.lab_photos().replace("Titration: available Ca(OH)₂ content", "टाइट्रेशन: उपलब्ध Ca(OH)₂ की मात्रा").replace(
         "Precision balance for the lime sugar test", "लाइम शुगर टेस्ट के लिए सटीक तराज़ू").replace(
-        "Hot plate: sample digestion and drying", "हॉट प्लेट: सैंपल को पचाना और सुखाना")
+        "Magnetic stirrer with hot plate: sample digestion and drying", "मैग्नेटिक स्टिरर और हॉट प्लेट: सैंपल को पचाना और सुखाना")
     body = f'''
 <section class="page-head"><div class="wrap">
 {crumbs(root, "हमारे बारे में")}

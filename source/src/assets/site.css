@@ -1537,3 +1537,4 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .hap-band{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 @media (max-width:760px){.hap-band{grid-template-columns:1fr}}
 .wa-float{bottom:calc(18px + env(safe-area-inset-bottom))}
+.wide-photos img{aspect-ratio:1/1;height:auto}
