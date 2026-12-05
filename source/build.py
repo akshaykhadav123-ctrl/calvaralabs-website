@@ -532,7 +532,7 @@ def footer(root):
 <div class="wrap foot-grid">
 <div>{brand(root, dark=True)}<p>Hydrated lime in four grades, made at our own plant in Ransigaon, Jodhpur.</p></div>
 <div><h2>Products</h2><ul><li><a href="{href(root, 'hydrated-lime')}">Hydrated lime grades</a></li><li><a href="{href(root, 'export')}">Prices &amp; export</a></li><li><a href="{brochure_href(root, 'lime')}" download>Hydrated lime brochure (PDF)</a></li><li><a href="{href(root, 'hydroxyapatite')}">Hydroxyapatite</a></li><li><a href="{brochure_href(root, 'hap')}" download>Hydroxyapatite brochure (PDF)</a></li></ul></div>
-<div><h2>Industries</h2><ul>{"".join(f'<li><a href="{href(root, "industries/" + s)}">{IND_CONTENT[s]["title"].replace("Hydrated lime for ", "").capitalize()}</a></li>' for s in IND_ORDER)}</ul></div>
+<div><h2>Industries</h2><ul>{"".join(f'<li><a href="{href(root, "industries/" + s)}">{IND_CONTENT[s]["title"].replace("Hydrated lime for ", "").capitalize()}</a></li>' for s in IND_ORDER)}<li class="foot-all"><a href="{href(root, 'industries')}">All 11 industries</a></li></ul></div>
 <div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'guides')}">Buyer guides</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'calendar')}">2027 calendar (free PDF)</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WHATSAPP}">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
 </div>
@@ -1209,7 +1209,7 @@ def lab_photos():
     figs = [("lab-titration", "Titration: available Ca(OH)₂ content"), ("lab-balance", "Precision balance for the lime sugar test"),
             ("lab-hotplate", "Magnetic stirrer with hot plate: sample digestion and drying")]
     out = "".join(f'<figure><img src="{photo(k)}" alt="{c}" loading="lazy" width="{img_size(k)[0]}" height="{img_size(k)[1]}"><figcaption>{c}</figcaption></figure>' for k, c in figs if photo(k))
-    return f'<div class="wide-photos">{out}</div>' if out else ""
+    return f'<div class="wide-photos lab-photos">{out}</div>' if out else ""
 
 
 # Inserted into build.py: buyer-question components and the Prices & export page.
@@ -1847,14 +1847,6 @@ def lime():
     faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    container = buy_steps([
-        ("Container checked", "Clean, dry, with no holes or odour, before any bag goes in."),
-        ("Moisture-lined", "A moisture barrier lines the floor and walls first."),
-        ("Stacked tight", "Even rows with no gaps, so bags cannot shift or rub."),
-        ("Braced and secured", "Gaps are filled and the load is secured against movement."),
-        ("Loading photographed", "We photograph the loading for your records."),
-        ("Sealed and numbered", "Closed with a numbered seal before it leaves our plant."),
-    ])
     body = f'''
 <section class="page-head"><div class="wrap">
 {crumbs(root, "Hydrated lime")}
@@ -1873,33 +1865,20 @@ def lime():
 <section class="section" id="spec"><div class="wrap">
 <div class="section-head"><h2>Typical specification by grade</h2><p class="lede">The grade number is the minimum Ca(OH)<sub>2</sub> content. Higher grades carry less silica and are finer.</p></div>
 {spec_table()}
+<details class="props"><summary>Properties every grade shares</summary>{common_props()}</details>
 <p class="table-note">Typical, indicative values. Final specifications are confirmed against an agreed sample and the Certificate of Analysis for each lot.</p>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>Bad lime costs you money. Here's how we prevent it.</h2><p class="lede">Most lime problems show up in your plant, not on the invoice. These are the five we hear about most often.</p></div>
-{problems()}
-</div></section>
 
 <section class="section section-tint" id="quote"><div class="wrap">
 {quote_builder(root)}
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>Prices, packing and documents</h2><p class="lede">Tap a card to ask Akshay with the question already written.</p></div>
-{asks_grid(6)}
-<p style="margin-top:22px"><a class="btn btn-line" href="{href(root, 'export')}">All export details</a></p>
-</div></section>
 
-<section class="section section-tint"><div class="wrap split">
-<div class="prose"><h2>Grade ranges and shared properties</h2><p>Which range suits which work, and the properties every grade shares.</p>{ranges().replace('class="ranges"', 'class="ranges" style="grid-template-columns:1fr;margin-top:8px"')}</div>
-{common_props()}
-</div></section>
 
 <section class="section" id="industries"><div class="wrap">
 <div class="section-head"><h2>Find your grade by industry</h2><p class="lede">Start on the grade shown, then step up or down on the factor that decides it. Each industry has its own page: grade, why and the typical use.</p></div>
 {grade_picker("../")}
-<div style="margin-top:clamp(28px,4vw,44px)">{industries()}</div>
 </div></section>
 
 <section class="section section-tint" id="packing"><div class="wrap">
@@ -1914,10 +1893,6 @@ def lime():
 {wide_photos()}
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>How we stuff your container</h2></div>
-{container}
-</div></section>
 
 <section class="section section-tint" id="storage"><div class="wrap">
 <div class="section-head"><h2>Storage and safe handling</h2></div>
@@ -2185,6 +2160,14 @@ def contact():
 
 
 def export():
+    CONTAINER_STEPS = buy_steps([
+        ("Container checked", "Clean, dry, with no holes or odour, before any bag goes in."),
+        ("Moisture-lined", "A moisture barrier lines the floor and walls first."),
+        ("Stacked tight", "Even rows with no gaps, so bags cannot shift or rub."),
+        ("Braced and secured", "Gaps are filled and the load is secured against movement."),
+        ("Loading photographed", "We photograph the loading for your records."),
+        ("Sealed and numbered", "Closed with a numbered seal before it leaves our plant."),
+    ])
     root = "../"
     faq = [
         ("What is the difference between FOB, CFR and CIF?", "FOB: we deliver the lime loaded on the ship at the Indian port; you pay sea freight and insurance. CFR: we also pay sea freight to your port. CIF: CFR plus marine insurance. Ex-works means you collect from our plant in Jodhpur."),
@@ -2214,6 +2197,11 @@ def export():
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>Container load calculator</h2><p class="lede">How much lime fits in your box — pick the container, packing and pallets, then send Akshay the figure for a CIF quote.</p></div>
 {container_calc(root)}
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>How we stuff your container</h2><p class="lede">The same six checks on every container, so your lime arrives dry.</p></div>
+{CONTAINER_STEPS}
 </div></section>
 
 <section class="section section-tint"><div class="wrap">

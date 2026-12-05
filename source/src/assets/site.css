@@ -1537,7 +1537,9 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .hap-band{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 @media (max-width:760px){.hap-band{grid-template-columns:1fr}}
 .wa-float{bottom:calc(18px + env(safe-area-inset-bottom))}
-.wide-photos img{aspect-ratio:1/1;height:auto}
+.wide-photos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide-photos img{height:auto;width:100%;object-fit:cover}
+.lab-photos img{aspect-ratio:1/1}
 
 /* ===== v22: compact brochure cards, book opens on a loop ===== */
 .broch-band{padding-block:clamp(28px,4vw,48px)}
@@ -1570,3 +1572,15 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .gc-t b{font-size:15px;font-weight:600}
 .gc-t span{font-size:13.5px;color:var(--ink-soft);line-height:1.35}
 @media (max-width:520px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.gc-n{font-size:26px}}
+details.props{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.props > summary{cursor:pointer;padding:14px 18px;font-family:var(--display);font-weight:600;min-height:48px;display:flex;align-items:center}
+details.props[open] > summary{border-bottom:1px solid var(--line)}
+details.props > *:not(summary){margin:14px 18px}
+.foot-all{display:none}
+@media (max-width:640px){
+  .foot-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .foot-grid > div:first-child{grid-column:1/-1}
+  .foot-grid > div:nth-child(3) li:not(.foot-all):nth-child(n+5){display:none}
+  .foot-grid .foot-all{display:list-item}
+  .foot-grid .foot-all a{font-weight:600}
+}
