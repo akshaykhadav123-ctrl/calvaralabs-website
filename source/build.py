@@ -1788,14 +1788,14 @@ def home():
 <h1>Hydrated lime, made to the grade you need.</h1>
 <p class="lede">Four grades from 80 to 92 % Ca(OH)<sub>2</sub>, made at our own plant in Ransigaon, Jodhpur. Every lot is tested in our plant lab and ships with a Certificate of Analysis.</p>
 <div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
-    cards = "".join(f'''<a class="gcard g{g}" href="{href(root, 'hydrated-lime')}#spec"><span class="gc-n">{g}</span><span class="gc-k">{kind}</span>
-<dl><div><dt>Ca(OH)<sub>2</sub></dt><dd>{ca} min</dd></div><div><dt>Acid insoluble</dt><dd>{ai} max</dd></div><div><dt>Through 200 mesh</dt><dd>{f}</dd></div></dl>
-<p>{GRADE_USES[g]}</p></a>''' for g, kind, ca, _cao, _m, ai, f in GRADES)
+    short = {"92": "Water, chemicals, glass", "90": "Effluent, sugar, chemicals", "85": "ETPs, flue gas, mining", "80": "Construction, steel, farms"}
+    cards = "".join(f'''<a class="gcard g{g}" href="{href(root, 'hydrated-lime')}#spec"><span class="gc-n">{g}</span><span class="gc-t"><b>{ca} Ca(OH)<sub>2</sub></b><span>{short[g]}</span></span></a>'''
+                    for g, kind, ca, _cao, _m, ai, f in GRADES)
     body = f'''
 {iso_hero(hero_copy, ISO_TIPS_EN)}
 
 <section class="section" id="grades"><div class="wrap">
-<div class="section-head"><h2>Four grades, one plant</h2><p class="lede">Pick by purity and what your process can tolerate. Every grade ships with a Certificate of Analysis.</p></div>
+<div class="section-head"><h2>Four grades, one plant</h2><p class="lede">Every grade ships with a Certificate of Analysis.</p></div>
 <div class="gcards">{cards}</div>
 <p class="more-link"><a href="{href(root, 'hydrated-lime')}">Full specification and data table</a> · <a href="{href(root, 'industries')}#picker">Which grade for my industry?</a></p>
 </div></section>
@@ -2296,6 +2296,12 @@ def extras():
     css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css).replace(";}", "}")
     (OUT / "assets" / "site.css").write_text(css.strip() + "\n", encoding="utf-8")
     inline_home_css(css.strip())
+    import hashlib
+    v = hashlib.md5(css.encode()).hexdigest()[:8]
+    for f in OUT.rglob("*.html"):
+        h = f.read_text(encoding="utf-8")
+        if 'assets/site.css"' in h:
+            f.write_text(h.replace('assets/site.css"', f'assets/site.css?v={v}"'), encoding="utf-8")
     shutil.copytree(ROOT / "src" / "brochures", OUT / "brochures", dirs_exist_ok=True)
     shutil.copytree(ROOT / "src" / "documents", OUT / "documents", dirs_exist_ok=True)
     shutil.copytree(ROOT / "src" / "calendar", OUT / "calendar", dirs_exist_ok=True)

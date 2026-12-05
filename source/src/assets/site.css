@@ -1561,3 +1561,12 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 @media (max-width:1000px){.brochures-sm{grid-template-columns:1fr}}
 .brochures-sm .btn{white-space:nowrap}
 @media (max-width:560px){.brochures-sm .broch{flex-direction:column;align-items:stretch;gap:10px}.brochures-sm .broch-stage{--bw:96px;align-self:center}.brochures-sm .btn{flex:1 1 0;justify-content:center;padding-inline:10px}}
+/* v23: compact grade cards */
+.gcards{gap:12px}
+.gcard{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:12px}
+.gcard::before{top:0;bottom:0;left:0;right:auto;width:4px;height:auto}
+.gc-n{font-size:30px}
+.gc-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gc-t b{font-size:15px;font-weight:600}
+.gc-t span{font-size:13.5px;color:var(--ink-soft);line-height:1.35}
+@media (max-width:520px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.gc-n{font-size:26px}}
