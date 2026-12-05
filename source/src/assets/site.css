@@ -1538,3 +1538,26 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 @media (max-width:760px){.hap-band{grid-template-columns:1fr}}
 .wa-float{bottom:calc(18px + env(safe-area-inset-bottom))}
 .wide-photos img{aspect-ratio:1/1;height:auto}
+
+/* ===== v22: compact brochure cards, book opens on a loop ===== */
+.broch-band{padding-block:clamp(28px,4vw,48px)}
+.brochures-sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.brochures-sm .broch{flex-direction:row;align-items:center;gap:clamp(14px,2.4vw,28px);padding:clamp(16px,2vw,22px) clamp(16px,2vw,24px);overflow:visible;border-radius:16px}
+.brochures-sm .broch-main{background:var(--sand)}
+.brochures-sm .broch-hap{background:#fff;border:1px solid var(--line)}
+.brochures-sm .broch-stage{background:none;padding:6px 0;flex:none;width:calc(var(--bw) * 2 + 8px);display:flex;justify-content:flex-start;--bw:clamp(84px,9vw,112px)}
+.brochures-sm .broch-stage .book{--w:var(--bw)}
+.brochures-sm .broch.is-open .book-in{transform:translateX(100%) scale(1) rotate(0deg)}
+.brochures-sm .broch .broch-body{padding:0;gap:8px;min-width:0}
+.brochures-sm .broch-title{font-size:clamp(20px,1.9vw,24px)}
+.brochures-sm .broch-what{font-size:14.5px;color:var(--ink-soft);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.brochures-sm .broch-kicker{font-size:13px}
+.brochures-sm .broch-meta{font-size:13px}
+.brochures-sm .btn-row{gap:8px;flex-wrap:wrap}
+.brochures-sm .btn{min-height:46px;padding-inline:16px;font-size:15px}
+.brochures-sm .btn-view{flex:1 1 auto;justify-content:center}
+.brochures-sm .btn .ic{width:18px;height:18px}
+.book{cursor:pointer}
+@media (max-width:1000px){.brochures-sm{grid-template-columns:1fr}}
+.brochures-sm .btn{white-space:nowrap}
+@media (max-width:560px){.brochures-sm .broch{flex-direction:column;align-items:stretch;gap:10px}.brochures-sm .broch-stage{--bw:96px;align-self:center}.brochures-sm .btn{flex:1 1 0;justify-content:center;padding-inline:10px}}

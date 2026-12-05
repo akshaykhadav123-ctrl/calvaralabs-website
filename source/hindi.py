@@ -440,6 +440,7 @@ def build(B):
             ("Micro and nano grades, full specification, how we make it, and how to start with a 250 g sample.",
              "माइक्रो और नैनो ग्रेड, पूरी स्पेसिफ़िकेशन, बनाने का तरीका और 250 ग्राम के सैंपल से शुरुआत। ब्रोशर अंग्रेज़ी में है।"),
             ("Download brochure (PDF)", "ब्रोशर डाउनलोड करें (PDF)"), (">View online<", ">ऑनलाइन देखें<"),
+            ("View brochure", "ब्रोशर देखें"), ("Download PDF", "PDF डाउनलोड करें"),
             ("10 pages · PDF", "10 पेज · PDF"), ("6 pages · PDF", "6 पेज · PDF"),
             ('aria-label="View the Hydrated Lime Brochure online"', 'aria-label="हाइड्रेटेड लाइम ब्रोशर ऑनलाइन देखें"'),
             ('aria-label="View the Hydroxyapatite Brochure online"', 'aria-label="हाइड्रॉक्सीएपेटाइट ब्रोशर ऑनलाइन देखें"'),

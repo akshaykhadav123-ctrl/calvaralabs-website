@@ -954,20 +954,20 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 <script>
 (function(){{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.broch').forEach(function(c){{
+  document.querySelectorAll('.broch').forEach(function(c,idx){{
     if(!c.querySelector('.book')) return;
-    var t=null;
-    function on(){{ clearTimeout(t); c.classList.add('is-open'); }}
-    function off(){{ c.classList.remove('is-open'); }}
-    c.querySelectorAll('a[download], .book').forEach(function(el){{
-      el.addEventListener('mouseenter',on); el.addEventListener('mouseleave',off);
-      el.addEventListener('focus',on); el.addEventListener('blur',off);
-      el.addEventListener('click',function(){{ on(); t=setTimeout(off,3000); }});
-    }});
-    if(matchMedia('(hover: none)').matches && 'IntersectionObserver' in window){{
-      var io=new IntersectionObserver(function(es){{ if(es[0].isIntersecting){{ on(); t=setTimeout(off,3400); io.disconnect(); }} }},{{threshold:.6}});
-      io.observe(c);
+    var hold=false, vis=false, timer=null, OPEN=3200, SHUT=1900;
+    function cycle(open){{ clearTimeout(timer); if(!vis||hold) return;
+      c.classList.toggle('is-open',open); timer=setTimeout(function(){{ cycle(!open); }}, open?OPEN:SHUT); }}
+    function enter(){{ hold=true; clearTimeout(timer); c.classList.add('is-open'); }}
+    function leave(){{ hold=false; cycle(false); }}
+    c.querySelectorAll('a, .book').forEach(function(el){{
+      el.addEventListener('mouseenter',enter); el.addEventListener('mouseleave',leave);
+      el.addEventListener('focus',enter); el.addEventListener('blur',leave); }});
+    if('IntersectionObserver' in window){{
+      new IntersectionObserver(function(es){{ vis=es[0].isIntersecting; if(vis) timer=setTimeout(function(){{ cycle(true); }}, 400+idx*900); else {{ clearTimeout(timer); c.classList.remove('is-open'); }} }},{{threshold:.4}}).observe(c);
     }}
+    document.addEventListener('visibilitychange',function(){{ if(document.hidden){{ clearTimeout(timer); }} else if(vis) cycle(true); }});
   }});
 }})();
 </script>
@@ -1455,16 +1455,16 @@ def brochure_block(root):
     lime, hap = BROCHURES["lime"], BROCHURES["hap"]
     lh = brochure_href(root, "lime")
     hh = brochure_href(root, "hap")
-    hap_btn = (f'<a class="btn btn-solid btn-big" href="{hh}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="{hh}" target="_blank" rel="noopener">View online</a>' if hh else
+    hap_btn = (f'<a class="btn btn-solid btn-view" href="{hh}" target="_blank" rel="noopener">{lic("eye")}View brochure</a><a class="btn btn-line" href="{hh}" download>{lic("download")}Download PDF</a>' if hh else
                f'<a class="btn btn-line" href="{wa("Hello Akshay, please send the hydroxyapatite TDS and a sample CoA.")}">Ask on WhatsApp</a>')
-    return f'''<div class="brochures" aria-label="Brochures">
+    return f'''<div class="brochures brochures-sm" aria-label="Brochures">
 <div class="broch broch-main">
 <div class="broch-stage">{book("lime", lh, "Hydrated Lime Brochure")}</div>
 <div class="broch-body">
 <p class="broch-kicker">Free download</p>
 <h2 class="broch-title">{lime["title"]}</h2>
 <p class="broch-what">{lime["what"]}</p>
-<div class="btn-row"><a class="btn btn-red btn-big" href="{lh}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="{lh}" target="_blank" rel="noopener">View online</a></div>
+<div class="btn-row"><a class="btn btn-red btn-view" href="{lh}" target="_blank" rel="noopener">{lic("eye")}View brochure</a><a class="btn btn-line" href="{lh}" download>{lic("download")}Download PDF</a></div>
 <p class="broch-meta">{lime["meta"]}</p>
 </div></div>
 <div class="broch broch-hap{' broch-hap-live' if hh else ''}">
@@ -1809,6 +1809,10 @@ def home():
 <div class="proof-photos">{lab_photos()}</div>
 <div class="proof-coa">{coa_sample()}<p class="more-link"><a href="{href(root, 'about')}">See the plant and the lab</a> · <a href="{href(root, 'documents')}">Registrations and lab reports</a></p></div>
 </div>
+</div></section>
+
+<section class="broch-band" id="brochure"><div class="wrap">
+{brochure_block(root)}
 </div></section>
 
 <section class="section section-tint" id="quote"><div class="wrap">
