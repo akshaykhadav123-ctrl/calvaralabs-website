@@ -23,9 +23,9 @@
   <path d="M0 60 l17 -10 l17 10 v20 l-17 10 l-17 -10z M34 60 l17 -10 l17 10 v20 l-17 10 l-17 -10z M17 90 l17 -10 l17 10 v20 l-17 10 l-17 -10z" transform="translate(600 0)"/>
 </g>
 
-<text x="40" y="64" class="pc-t" font-size="40">How quicklime becomes</text>
-<text x="40" y="110" class="pc-t" font-size="40">hydrated lime</text>
-<text x="40" y="142" class="pc-s" font-size="20">Indicative process at our plant in Ransigaon, Jodhpur</text>
+<text x="40" y="78" class="pc-t" font-size="46">Inside the hydrator</text>
+
+<text x="40" y="116" class="pc-s" font-size="21">Quicklime to hydrated lime at our Ransigaon plant</text>
 
 <!-- 1 quicklime hopper -->
 <path d="M96 168 h128 l-40 58 h-48 z" fill="#FFFFFF" stroke="#13202E" stroke-width="3" stroke-linejoin="round"/>

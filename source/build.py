@@ -1531,61 +1531,68 @@ STORY_STEPS = [
 def process_section(root):
     svg = (ROOT / "src" / "assets" / "media" / "process.svg").read_text(encoding="utf-8")
     boxes = ";".join(",".join(str(v) for v in b[3]) for b in STORY_STEPS)
-    steps = "".join(
-        f'''<article class="st" data-step="{i}"><span class="st-n">{i:02d}</span><h3>{t}</h3><p>{d}</p>
-<p class="st-why"><b>What it means for you</b>{w}</p></article>'''
+    n = len(STORY_STEPS)
+    slides = "".join(
+        f'''<article class="sl" data-step="{i}" id="sl-{i}" role="tabpanel" aria-roledescription="slide" aria-label="Step {i} of {n}"{"" if i == 1 else " hidden"}>
+<p class="sl-n">Step {i} of {n}</p><h3>{t}</h3><p>{d}</p>
+<p class="sl-why"><b>What it means for you</b>{w}</p></article>'''
         for i, (t, d, w, _b) in enumerate(STORY_STEPS, 1))
-    dots = "".join(f'<button type="button" class="st-dot" data-go="{i}" aria-label="Step {i}: {t}">{i}</button>' for i, (t, *_r) in enumerate(STORY_STEPS, 1))
-    def vid(key, title, text):
-        m = f"{root}assets/media/{key}"
-        return f'''<figure class="reel reel-arch">
-<div class="reel-media"><video muted loop playsinline preload="none" data-poster="{m}-poster.jpg" aria-label="{title}"><source src="{m}.webm" type="video/webm"><source src="{m}.mp4" type="video/mp4"></video>
-<button class="reel-btn" type="button" aria-label="Pause {title.lower()}">{lic("pause", "ic i-pause")}{lic("play", "ic i-play")}</button></div>
-<figcaption><b>{title}</b>{text}</figcaption></figure>'''
-    return f'''<section class="proc-story motion" id="process"><div class="wrap">
-<div class="section-head"><h2>How we make your hydrated lime</h2><p class="lede">Five steps at our plant in Ransigaon, Jodhpur. Scroll through them to see what happens at each step and what it means for the lime you receive.</p></div>
-<div class="story" data-boxes="{boxes}">
-<div class="story-fig">
-<figure class="reel reel-svg proc-figure"><div class="reel-media">{svg}
-<div class="spot" aria-hidden="true"><i class="spot-win"></i></div>
-<button class="reel-btn" type="button" aria-label="Pause process animation">{lic("pause", "ic i-pause")}{lic("play", "ic i-play")}</button></div></figure>
-<div class="st-dots" role="group" aria-label="Go to step">{dots}</div>
+    segs = "".join(f'<button type="button" class="seg" role="tab" data-go="{i}" aria-controls="sl-{i}" aria-label="Step {i}: {t}"><span>{t}</span><i><b></b></i></button>'
+                   for i, (t, *_r) in enumerate(STORY_STEPS, 1))
+    return f'''<section class="proc-show" id="process" aria-roledescription="carousel" aria-label="How we make your hydrated lime"><div class="wrap">
+<div class="section-head"><h2>How we make your hydrated lime</h2><p class="lede">Five steps inside our plant at Ransigaon, Jodhpur. The slides play on their own; pause them or step through at your own pace.</p></div>
+<div class="show" data-boxes="{boxes}">
+<figure class="show-fig"><div class="show-media">{svg}<div class="spot" aria-hidden="true"><i class="spot-win"></i></div></div></figure>
+<div class="show-panel">
+<div class="segs" role="tablist" aria-label="Steps">{segs}</div>
+<div class="slides" aria-live="off">{slides}</div>
+<div class="show-ctl">
+<button type="button" class="sc sc-prev" aria-label="Previous step">{lic("chevron-left")}</button>
+<button type="button" class="sc sc-play" aria-label="Pause slideshow">{lic("pause", "ic i-pause")}{lic("play", "ic i-play")}<span class="sc-l">Pause</span></button>
+<button type="button" class="sc sc-next" aria-label="Next step">{lic("chevron-right")}</button>
 </div>
-<div class="story-steps">{steps}</div>
+</div>
 </div>
 </div></section>
 <script>
 (function(){{
-  var story=document.querySelector('.story'); if(!story) return;
-  var boxes=story.dataset.boxes.split(';').map(function(b){{return b.split(',').map(Number);}});
-  var win=story.querySelector('.spot-win');
-  var steps=[].slice.call(story.querySelectorAll('.st')), dots=[].slice.call(story.querySelectorAll('.st-dot'));
-  var active=-1, ticking=false, on=false, mq=matchMedia('(max-width:860px)');
-  function place(n){{ var p=6, b=n?boxes[n-1]:[-p,-p,720+2*p,900+2*p];
-    var x=b[0]-(n?p:0), y=b[1]-(n?p:0), w=b[2]+(n?2*p:0), h=b[3]+(n?2*p:0);
-    win.style.left=(x/7.2)+'%'; win.style.top=(y/9)+'%'; win.style.width=(w/7.2)+'%'; win.style.height=(h/9)+'%';
-    win.classList.toggle('is-on', !!n); }}
-  function activate(n){{ if(n===active) return; active=n;
-    steps.forEach(function(s){{ s.classList.toggle('is-on', +s.dataset.step===n); }});
-    dots.forEach(function(d){{ var o=+d.dataset.go===n; d.classList.toggle('is-on', o); d.setAttribute('aria-pressed', o); }});
-    place(n); }}
-  function pick(){{ ticking=false; var a=innerHeight*(mq.matches?.74:.5), best=1, bd=1e9;
-    for(var i=0;i<steps.length;i++){{ var r=steps[i].getBoundingClientRect();
-      if(r.top<=a && r.bottom>=a){{ best=i+1; bd=0; break; }}
-      var d=Math.min(Math.abs(r.top-a),Math.abs(r.bottom-a)); if(d<bd){{ bd=d; best=i+1; }} }}
-    activate(best); }}
-  function onScroll(){{ if(!ticking){{ ticking=true; requestAnimationFrame(pick); }} }}
-  activate(0);
-  if('IntersectionObserver' in window){{
-    new IntersectionObserver(function(es){{ var v=es[0].isIntersecting;
-      if(v && !on){{ on=true; addEventListener('scroll',onScroll,{{passive:true}}); pick(); }}
-      else if(!v && on){{ on=false; removeEventListener('scroll',onScroll); activate(0); }} }},{{threshold:0}}).observe(story);
-  }} else {{ addEventListener('scroll',onScroll,{{passive:true}}); pick(); }}
-  dots.forEach(function(d){{ d.addEventListener('click',function(){{ var s=steps[+d.dataset.go-1];
-    var r=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollTo({{top:s.getBoundingClientRect().top+scrollY-innerHeight*(mq.matches?.74:.5)+Math.min(s.offsetHeight/2,80), behavior:r?'auto':'smooth'}}); }}); }});
+  var show=document.querySelector('.show'); if(!show) return;
+  var DUR=7000, boxes=show.dataset.boxes.split(';').map(function(b){{return b.split(',').map(Number);}});
+  var win=show.querySelector('.spot-win'), svg=show.querySelector('svg');
+  var slides=[].slice.call(show.querySelectorAll('.sl')), segs=[].slice.call(show.querySelectorAll('.seg'));
+  var live=show.querySelector('.slides'), btn=show.querySelector('.sc-play'), lab=btn.querySelector('.sc-l');
+  var N=slides.length, cur=1, t0=0, elapsed=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, user=!playing, seen=false, hover=false, raf=0;
+  function place(n){{ var p=8, b=boxes[n-1];
+    win.style.left=((b[0]-p)/7.2)+'%'; win.style.top=((b[1]-p)/9)+'%'; win.style.width=((b[2]+2*p)/7.2)+'%'; win.style.height=((b[3]+2*p)/9)+'%'; win.classList.add('is-on'); }}
+  function go(n, byUser){{ cur=(n-1+N)%N+1; elapsed=0; t0=performance.now();
+    slides.forEach(function(s){{ var on=+s.dataset.step===cur; s.hidden=!on; if(on){{ s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); }} }});
+    segs.forEach(function(g){{ var k=+g.dataset.go; g.classList.toggle('done', k<cur); g.classList.toggle('is-on', k===cur); g.setAttribute('aria-selected', k===cur); g.tabIndex=k===cur?0:-1; g.querySelector('b').style.transform=k<cur?'scaleX(1)':'scaleX(0)'; }});
+    place(cur); if(byUser) live.setAttribute('aria-live','polite'); }}
+  function running(){{ return playing && seen && !hover && !document.hidden; }}
+  function tick(now){{ raf=0; if(!running()) return; var e=elapsed+(now-t0);
+    var b=segs[cur-1].querySelector('b'); b.style.transform='scaleX('+Math.min(e/DUR,1)+')';
+    if(e>=DUR){{ go(cur+1); }} raf=requestAnimationFrame(tick); }}
+  function resume(){{ t0=performance.now(); if(!raf && running()) raf=requestAnimationFrame(tick); }}
+  function hold(){{ if(raf){{ cancelAnimationFrame(raf); raf=0; elapsed+=performance.now()-t0; }} }}
+  function setPlay(p){{ playing=p; show.classList.toggle('paused', !p); btn.setAttribute('aria-label', p?'Pause slideshow':'Play slideshow'); lab.textContent=p?'Pause':'Play';
+    if(svg && svg.pauseAnimations){{ p?svg.unpauseAnimations():svg.pauseAnimations(); }}
+    live.setAttribute('aria-live', p?'off':'polite'); p?resume():hold(); }}
+  btn.addEventListener('click', function(){{ user=true; setPlay(!playing); }});
+  show.querySelector('.sc-prev').addEventListener('click', function(){{ hold(); go(cur-1,1); resume(); }});
+  show.querySelector('.sc-next').addEventListener('click', function(){{ hold(); go(cur+1,1); resume(); }});
+  segs.forEach(function(g){{ g.addEventListener('click', function(){{ hold(); go(+g.dataset.go,1); resume(); }});
+    g.addEventListener('keydown', function(e){{ var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!k) return; e.preventDefault(); hold(); go(cur+k,1); resume(); segs[cur-1].focus(); }}); }});
+  var panel=show.querySelector('.show-panel');
+  panel.addEventListener('pointerenter', function(e){{ if(e.pointerType==='mouse'){{ hover=true; hold(); show.classList.add('hold'); }} }});
+  panel.addEventListener('pointerleave', function(){{ if(hover){{ hover=false; show.classList.remove('hold'); resume(); }} }});
+  var sx=0; show.addEventListener('touchstart', function(e){{ sx=e.touches[0].clientX; }}, {{passive:true}});
+  show.addEventListener('touchend', function(e){{ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50){{ hold(); go(cur+(dx<0?1:-1),1); resume(); }} }}, {{passive:true}});
+  document.addEventListener('visibilitychange', function(){{ document.hidden?hold():resume(); }});
+  if('IntersectionObserver' in window){{ new IntersectionObserver(function(es){{ seen=es[0].isIntersecting; seen?resume():hold(); }},{{threshold:.35}}).observe(show); }} else seen=true;
+  go(1); setPlay(playing);
 }})();
 </script>'''
+
 
 
 
