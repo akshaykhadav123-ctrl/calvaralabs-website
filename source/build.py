@@ -369,7 +369,7 @@ def lic(name, cls="ic"):
 ASK_ICON = {"Prices on your terms": "indian-rupee", "Palletised or not": "layers", "Bag type and size": "package",
             "Container quantity": "container", "MOQ, capacity and lead time": "clock", "Payment terms": "landmark",
             "Spec sheet, CoA and SDS": "file-text", "Export documents": "ship", "Supplier registration": "clipboard-check",
-            "Your standard or spec": "ruler", "Free sample": "test-tube", "Plant visit or video call": "video",
+            "Your standard or spec": "ruler", "Samples available": "test-tube", "Plant visit or video call": "video",
             "Price per kg": "indian-rupee", "250 g sample": "test-tube", "TDS and test reports": "file-text",
             "Packs and capacity": "package", "Nano grade": "hexagon", "Regulatory documents": "shield-check"}
 IND_ICON = {"Water and wastewater": "droplets", "Chemicals": "flask-conical", "Sugar industry": "candy",
@@ -468,7 +468,7 @@ DOCS_ON_REQUEST = [
 # link page: a site page key ('', 'export', 'hydroxyapatite', ...) optionally with #anchor, or a full https:// URL.
 ANNOUNCEMENTS = [
     ("Free 2027 calendar", "Hindi and English, with festivals, vrats and bank holidays.", "calendar", "View or download"),
-    ("Free sample", "Get a free sample of any grade, with its Certificate of Analysis.", "export#quote", "Ask now"),
+    ("Samples available", "Samples of every grade, with their Certificate of Analysis.", "export#quote", "Ask now"),
     ("Export", "CIF and CFR quotes to your port, palletised or non-palletised.", "export#quote", "Get a price"),
     ("Ready stock", "Four grades, 80 to 92 % Ca(OH)₂, in 25, 30, 35 or 40 kg bags, palletised or non-palletised.", "hydrated-lime", "See grades"),
     ("New", "Hydroxyapatite micro grade: 250 g samples now open.", "hydroxyapatite#quote", "Request"),
@@ -1346,9 +1346,9 @@ ASKS = [
     ("Your standard or spec",
      "Testing to EN 459-1, JIS R 9001 or your own spec, an independent lab report, or a finer mesh such as 325 mesh.",
      "Hello Akshay, can you supply hydrated lime to this specification: ___"),
-    ("Free sample",
+    ("Samples available",
      "A sample of the grade you want with its CoA, sent by courier, with tracking details and sample paperwork shared.",
-     "Hello Akshay, please send a free sample of hydrated lime grade ___ to ___."),
+     "Hello Akshay, please send a sample of hydrated lime grade ___ to ___."),
     ("Plant visit or video call",
      "Visit our Ransigaon plant by appointment, or ask for a video call or recent photos of packing and loading.",
      "Hello Akshay, I would like a plant visit or video call to see your hydrated lime production."),
@@ -1402,7 +1402,7 @@ HAP_ASKS = [
      "Prices for trial lots and regular supply, ex-works Jodhpur or delivered in India. Export prices on request.",
      "Hello Akshay, please send your hydroxyapatite price per kg for ___ kg (trial / regular)."),
     ("250 g sample",
-     "A free 250 g sample of the micro grade with its Certificate of Analysis, sent by courier with tracking.",
+     "A 250 g sample of the micro grade with its Certificate of Analysis, sent by courier with tracking.",
      "Hello Akshay, please send a 250 g hydroxyapatite sample to ___. Our use: ___"),
     ("TDS and test reports",
      "Technical data sheet and sample CoA. Tell us which reports you need (XRD, Ca/P, heavy metals, particle size) and Akshay confirms what is available for your lot.",
@@ -2055,7 +2055,7 @@ def hap():
 
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>How to start</h2><p class="lede">Packs of 1, 5 and 25 kg.</p></div>
-{buy_steps([("Share your spec", "Particle size, purity and limits your formulation needs."), ("250 g sample", "Free sample with its Certificate of Analysis."), ("5 to 25 kg trial", "A trial lot to run in your process."), ("Regular supply", "Agreed specification, packing and schedule.")])}
+{buy_steps([("Share your spec", "Particle size, purity and limits your formulation needs."), ("250 g sample", "Samples available, with their Certificate of Analysis."), ("5 to 25 kg trial", "A trial lot to run in your process."), ("Regular supply", "Agreed specification, packing and schedule.")])}
 </div></section>
 
 <section class="section section-tint" id="quote"><div class="wrap">
@@ -2076,7 +2076,7 @@ def hap():
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer in India | Calvara Labs",
-         "Synthetic, animal-free hydroxyapatite (micro grade, D50 3–8 µm) for toothpaste, tablets, cosmetics and labs. HAp ≥95% by XRD, Ca/P 1.67. Free 250 g sample.",
+         "Synthetic, animal-free hydroxyapatite (micro grade, D50 3–8 µm) for toothpaste, tablets, cosmetics and labs. HAp ≥95% by XRD, Ca/P 1.67. 250 g samples available.",
          body, [faq_ld, product_ld("Hydroxyapatite (synthetic)", "Synthetic, animal-free hydroxyapatite, micro grade D50 3 to 8 µm, made from purified calcium near Jodhpur, India. 250 g samples with a Certificate of Analysis.",
                                    "hydroxyapatite/", "Calcium phosphates", {"alternateName": ["Hydroxylapatite", "HAp", "Calcium hydroxyapatite"], "additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1306-06-5"},
                                    {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca10(PO4)6(OH)2"}, {"@type": "PropertyValue", "name": "Molar mass", "value": "1004.6 g/mol"},
@@ -2219,7 +2219,7 @@ def export():
         ("What is the difference between FOB, CFR and CIF?", "FOB: we deliver the lime loaded on the ship at the Indian port; you pay sea freight and insurance. CFR: we also pay sea freight to your port. CIF: CFR plus marine insurance. Ex-works means you collect from our plant in Jodhpur."),
         ("Palletised or non-palletised: which should I choose?", "Palletised bags are faster and cleaner to unload with a forklift and suffer less handling damage. Non-palletised (loose-loaded) bags fit more tonnes in each container, so the freight cost per tonne is lower. Ask Akshay to quote both."),
         ("How quickly will I get a price?", "Usually the same day. Send your grade, packing, pallets, price basis, port and quantity, or use the quote form on this page."),
-        ("Do you supply small trial orders?", "Yes. Start with a free sample, then a trial lot, then regular supply. Ask Akshay for the trial quantity that suits your process."),
+        ("Do you supply small trial orders?", "Yes. Start with a sample, then a trial lot, then regular supply. Ask Akshay for the trial quantity that suits your process."),
         ("Can you match our specification?", "Send your specification or standard. We confirm the grade that meets it and send a sample with its CoA so you can test before ordering."),
     ]
     faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)

@@ -40,7 +40,7 @@ HAP_ASKS = [
      "Prices for trial lots and regular supply, ex-works Jodhpur or delivered in India. Export prices on request.",
      "Hello Akshay, please send your hydroxyapatite price per kg for ___ kg (trial / regular)."),
     ("250 g sample",
-     "A free 250 g sample of the micro grade with its Certificate of Analysis, sent by courier with tracking.",
+     "A 250 g sample of the micro grade with its Certificate of Analysis, sent by courier with tracking.",
      "Hello Akshay, please send a 250 g hydroxyapatite sample to ___. Our use: ___"),
     ("TDS and test reports",
      "Technical data sheet and sample CoA. Tell us which reports you need (XRD, Ca/P, heavy metals, particle size) and Akshay confirms what is available for your lot.",
