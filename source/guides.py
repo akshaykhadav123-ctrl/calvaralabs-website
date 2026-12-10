@@ -1,14 +1,15 @@
 """Buyer guides: /guides/ and one page per article. Called from build.py with the build module."""
 import datetime
 
-UPDATED = "2026-12-03"
+UPDATED = "2026-12-10"
 
 # Each guide: slug, title (h1), seo title, desc, lede, minutes, sections [(id, h2, html)], faq [(q, a)], related slugs
 GUIDES = [
     {
         "slug": "hydrated-lime-vs-quicklime",
-        "h1": "Hydrated lime vs quicklime: which one should you buy?",
-        "seo": "Hydrated Lime vs Quicklime: Differences and Which to Buy",
+        "h1": "Hydrated lime vs quicklime (slaked lime vs quick lime): the difference",
+        "seo": "Quicklime vs Slaked (Hydrated) Lime: The Difference",
+        "answer": "Quicklime is calcium oxide (CaO), made by burning limestone. Slaked lime, also called hydrated lime or chuna, is calcium hydroxide (Ca(OH)<sub>2</sub>), made by adding water to quicklime. Quicklime is stronger per kilo but gets very hot with water and must be slaked first; hydrated lime is a dry powder ready to dose. Limestone itself is calcium carbonate (CaCO<sub>3</sub>), and lime water is a clear solution of calcium hydroxide in water.",
         "desc": "Quicklime (CaO) and hydrated lime (Ca(OH)2) do the same job in most processes. How they differ in strength, handling, safety and cost, and how to choose.",
         "lede": "Both are lime and both raise pH. The difference is what happens at your site: quicklime has to be slaked with water before most uses, and hydrated lime arrives ready to dose.",
         "min": 5,
@@ -29,6 +30,13 @@ GUIDES = [
 <tr><th scope="row">Alkali per tonne</th><td>Higher</td><td>About 24 % lower than pure quicklime</td></tr>
 <tr><th scope="row">Best for</th><td>Large plants with a slaker: steel, big FGD units, sugar mills with lime kilns</td><td>Water and effluent plants, chemicals, construction, smaller and steady users</td></tr>
 </tbody></table></div>"""),
+            ("names", "Chuna, lime water, builders lime and hydraulic lime", """
+<dl class="g-dl">
+<dt>Chuna (चूना)</dt><dd>The everyday Indian name for slaked lime, Ca(OH)<sub>2</sub>. It is not CaCO<sub>3</sub>: calcium carbonate is limestone or chalk, the raw stone that lime is made from.</dd>
+<dt>Lime water</dt><dd>A clear, saturated solution of calcium hydroxide in water. It is made from hydrated lime, not the same thing as quicklime.</dd>
+<dt>Builders lime</dt><dd>Hydrated lime sold for mortar and plaster. It is the same chemical; grades for construction are usually 80 to 85 % Ca(OH)<sub>2</sub>.</dd>
+<dt>Hydraulic lime</dt><dd>Lime burnt from limestone that contains clay. Besides hardening in air like hydrated lime, it sets by reacting with water, so it can harden in damp conditions. Pure hydrated lime is a non-hydraulic or air lime: it hardens only by slowly taking up CO<sub>2</sub> from air.</dd>
+</dl>"""),
             ("choose", "How to choose", """
 <ul>
 <li><b>Buy hydrated lime</b> if you do not have a slaker, dose less than a few tonnes a day, or need a consistent fine powder (water treatment, chemicals, AAC blocks, plaster, ETPs).</li>
@@ -37,6 +45,7 @@ GUIDES = [
 </ul>"""),
         ],
         "faq": [
+            ("Is chuna calcium carbonate (CaCO3)?", "No. Chuna is slaked lime, calcium hydroxide, Ca(OH)2. Calcium carbonate, CaCO3, is limestone or chalk. Chuna slowly turns back into calcium carbonate when left open to air."),
             ("Is slaked lime the same as hydrated lime?", "Yes. Slaked lime, hydrated lime, calcium hydroxide and chuna (चूना) are names for the same material, Ca(OH)2."),
             ("Can I use hydrated lime where a process asks for quicklime?", "Usually yes, for neutralising, pH control and softening. Use about 1.32 kg of Ca(OH)2 for each kg of pure CaO, then adjust for the purity of both products. Processes that need the heat of slaking, or CaO itself, need quicklime."),
             ("Is hydrated lime safer to handle?", "It is safer because it does not heat up with water, but it is still alkaline. It irritates skin and can seriously damage eyes, so wear goggles, gloves and a dust mask."),
@@ -83,8 +92,9 @@ GUIDES = [
     },
     {
         "slug": "hydrated-lime-price-india",
-        "h1": "Hydrated lime price in India: what decides it",
-        "seo": "Hydrated Lime Price in India: What Decides the Rate per Tonne",
+        "h1": "Hydrated lime price per ton in India: what decides it",
+        "seo": "Hydrated Lime Price per Ton in India: What Decides It",
+        "answer": "There is no single rate: the price per ton of hydrated lime in India depends mainly on grade (80 to 92 % Ca(OH)<sub>2</sub>), fuel cost at the kiln, packing, order size and road freight to your site, with GST added on top. Compare quotes on the price per ton of actual Ca(OH)<sub>2</sub>, not per ton delivered. Send your grade, quantity and city for a same-day quote.",
         "desc": "Why hydrated lime prices per tonne vary in India: grade, fuel, packing, quantity, freight from Jodhpur, GST and terms. How to compare quotes fairly, with a worked example.",
         "lede": "Two quotes per tonne can look very different and cost you the same, or look the same and cost you very differently. Here is what moves the price, and how to compare quotes fairly.",
         "min": 6,
@@ -192,9 +202,10 @@ GUIDES = [
     },
     {
         "slug": "storing-hydrated-lime",
-        "h1": "Storing and handling hydrated lime safely",
-        "seo": "How to Store and Handle Hydrated Lime: Shelf Life and Safety",
-        "desc": "How long hydrated lime keeps, how to store bags and jumbo bags, why lime loses strength in air, and the protective gear workers need.",
+        "h1": "Does hydrated lime go off? Shelf life, storage and safe handling",
+        "seo": "Does Hydrated Lime Go Off? Shelf Life and Storage",
+        "desc": "Hydrated lime has no expiry date, but it slowly turns back into limestone in air and damp. How long it keeps, how to store bags and jumbo bags, and how to handle it safely.",
+        "answer": "Not quickly, but yes over time. Hydrated lime has no expiry date. Exposed to air and moisture it slowly absorbs carbon dioxide and turns back into calcium carbonate, so it loses strength and forms hard lumps. Kept dry in closed bags, off the floor and under a roof, it keeps its quality for several months. Test older or exposed stock before use.",
         "lede": "Hydrated lime keeps well when it is dry and sealed. Left open, it slowly turns back into limestone. Here is how to keep its strength and keep your team safe.",
         "min": 4,
         "sections": [
@@ -220,6 +231,7 @@ GUIDES = [
 <p>Ask us for the Safety Data Sheet for your grade.</p>"""),
         ],
         "faq": [
+            ("Does hydrated lime go off?", "It does not expire, but it slowly reacts with carbon dioxide in air and turns back into calcium carbonate, especially when damp. Lumps and fizzing in vinegar are signs it has aged. Dry, closed storage slows this to a crawl."),
             ("What is the shelf life of hydrated lime?", "There is no fixed expiry. In dry, closed storage it keeps for months. Exposure to air and damp lowers the available lime over time, so test older stock."),
             ("Can lime bags be stored outside under a tarpaulin?", "Only for a short time. Ground damp and condensation under a tarpaulin cause lumps. A covered shed and pallets are much better."),
         ],
@@ -228,7 +240,8 @@ GUIDES = [
     {
         "slug": "calcium-hydroxide-uses",
         "h1": "Calcium hydroxide uses: where hydrated lime goes and which grade",
-        "seo": "Calcium Hydroxide Uses in Industry, with the Grade for Each",
+        "seo": "Calcium Hydroxide: Uses in Industry and the Grade for Each",
+        "answer": "Calcium hydroxide, Ca(OH)<sub>2</sub>, also called hydrated lime, slaked lime or chuna, is a white alkaline powder (CAS 1305-62-0, molar mass 74.09 g/mol). It is made by adding water to quicklime. Industry uses it mainly to neutralise acids, raise pH, soften water, remove sulphur dioxide from flue gas, clarify sugar juice and make mortar and plaster.",
         "desc": "Calcium hydroxide (hydrated lime) uses across water treatment, effluent, sugar, chemicals, flue gas, construction, steel, leather, agriculture and mining, with the usual grade for each.",
         "lede": "Calcium hydroxide, Ca(OH)<sub>2</sub>, is one of the most widely used industrial chemicals. It is cheap, strongly alkaline and supplies calcium, so it neutralises acids, softens water, precipitates metals and binds materials.",
         "min": 5,
@@ -267,6 +280,43 @@ GUIDES = [
             ("Which grade should I buy?", "Grade 92 for drinking water, chemicals and glass; 90 or 85 for effluent, sugar and flue gas; 80 for construction, steel and soil. Ask for a sample to confirm in your process."),
         ],
         "related": ["hydrated-lime-grades-explained", "hydrated-lime-vs-quicklime", "lime-dosage-calculator"],
+    },
+    {
+        "slug": "lime-in-sugar-industry",
+        "h1": "Lime in the sugar industry: what it does and which grade to use",
+        "seo": "Lime in Sugar Industry: Juice Clarification and Grade",
+        "desc": "How sugar mills use lime to clarify cane juice by defecation and double sulphitation, what milk of lime needs from hydrated lime, and how lime quality affects scale, mud and sugar colour.",
+        "answer": "Sugar mills add lime, as milk of lime, to raw cane juice to raise its pH to near neutral. The lime neutralises the juice's natural acids and forms calcium salts that settle out with mud, fibre and colour, leaving clear juice. In Indian plantation white sugar mills this is usually done together with sulphur dioxide (sulphitation). Mills use high-purity, low-silica lime, usually grade 90 or 92.",
+        "lede": "Liming is the first chemical step after the mill. Good lime gives clear juice, less scale in the evaporators and whiter sugar; poor lime adds grit, mud and scale.",
+        "min": 5,
+        "sections": [
+            ("why", "Why juice needs lime", """
+<p>Fresh cane juice is acidic and cloudy. It carries fine fibre, soil, waxes, proteins, gums and colour. Left acidic and hot, sucrose slowly breaks down (inversion) and is lost.</p>
+<p>Adding lime does three things at once: it brings the pH up to near neutral, which protects the sucrose; it reacts with the phosphate already in the juice to form calcium phosphate, which traps impurities as it settles; and the calcium helps fine particles flock together into mud that the clarifier can remove.</p>"""),
+            ("methods", "Defecation and double sulphitation", """
+<dl class="g-dl">
+<dt>Defecation</dt><dd>Lime only. Juice is limed, heated and settled in a clarifier. This is the usual route for raw sugar and for jaggery-style products.</dd>
+<dt>Double sulphitation</dt><dd>Lime and sulphur dioxide. Juice is limed and sulphited, then heated and settled; syrup is sulphited again later. The calcium sulphite that forms carries more colour out, giving the plantation white sugar most Indian mills make.</dd>
+<dt>Carbonation</dt><dd>Lime and carbon dioxide, used by a few mills and refineries. It uses much more lime, as the calcium carbonate formed does the cleaning.</dd>
+</dl>
+<p>In every method the lime is fed as milk of lime: hydrated lime mixed with water to a set density and kept stirred.</p>"""),
+            ("quality", "What a sugar mill should ask of its lime", """
+<ul>
+<li><b>High available lime.</b> More Ca(OH)<sub>2</sub> per bag means a steadier dose and less inert solids in the mud. Grade 90 or 92 is the usual choice.</li>
+<li><b>Low silica and acid insolubles.</b> Silica dissolves at high temperature and forms hard scale in evaporators that is costly to remove. Grit also wears pumps and the milk of lime system.</li>
+<li><b>Low magnesium.</b> Magnesium adds to evaporator scale.</li>
+<li><b>Fine and consistent.</b> Fine lime slakes into a smooth milk of lime that stays suspended and doses evenly, so juice pH does not swing.</li>
+<li><b>Dry and fresh.</b> Old or damp lime has partly turned back into carbonate and dissolves poorly. See <a href="../storing-hydrated-lime/">storing hydrated lime</a>.</li>
+</ul>"""),
+            ("buy", "Buying for a crushing season", """
+<p>Mills crush for a few months a year, so most buy lime in a season contract. Agree the grade and a specification on a sample before the season, ask for a Certificate of Analysis with each lot, and plan deliveries so stock does not sit in the godown for months. Our <a href="../../industries/sugar/">sugar industry page</a> has the grades we supply to mills.</p>"""),
+        ],
+        "faq": [
+            ("Why is lime added to sugarcane juice?", "To neutralise the juice's acids so sucrose is not lost, and to form calcium salts that settle out with mud, fibre and colour, leaving clear juice."),
+            ("Which grade of hydrated lime is used in sugar mills?", "Usually grade 90 or 92, with low silica, because silica forms scale in the evaporators."),
+            ("What is milk of lime?", "A suspension of hydrated lime in water, made up to a set density and kept stirred, so lime can be pumped and dosed evenly into juice."),
+        ],
+        "related": ["hydrated-lime-grades-explained", "reading-a-hydrated-lime-coa", "storing-hydrated-lime"],
     },
     {
         "slug": "hydroxyapatite-for-toothpaste",
@@ -399,7 +449,7 @@ def build(B):
 <div class="section"><div class="wrap g-layout">
 <aside class="g-side"><nav class="g-toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}</ol></nav>
 <div class="g-ask"><p>Have a question about your process?</p>{cta_side}<a class="btn btn-wa" href="{B.wa("Hello Akshay, I read your guide " + chr(34) + g["h1"] + chr(34) + " and have a question: ")}">{lic("message-circle")}WhatsApp Akshay</a></div></aside>
-<article class="g-body prose">{secs}{faq}</article>
+<article class="g-body prose">{('<div class="g-answer"><b>Short answer</b><p>' + g["answer"] + '</p></div>') if g.get("answer") else ""}{secs}{faq}</article>
 </div></div>
 <section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>Keep reading</h2></div>

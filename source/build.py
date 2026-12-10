@@ -253,7 +253,7 @@ def industry(slug):
 <section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>How it is used</h2></div>
 <div class="prose" style="max-width:760px">{"".join(f"<p>{p}</p>" for p in c["use"])}</div>
-<p class="more-link"><a href="{href(root, 'guides/hydrated-lime-grades-explained')}">How the grades differ</a> · <a href="{href(root, 'guides/lime-dosage-calculator')}">Lime dosage calculator</a> · <a href="{href(root, 'guides/reading-a-hydrated-lime-coa')}">Reading a CoA</a></p>
+<p class="more-link">{('<a href="' + href(root, 'guides/lime-in-sugar-industry') + '">Lime in the sugar industry</a> · ') if slug == "sugar" else ""}<a href="{href(root, 'guides/hydrated-lime-grades-explained')}">How the grades differ</a> · <a href="{href(root, 'guides/lime-dosage-calculator')}">Lime dosage calculator</a> · <a href="{href(root, 'guides/reading-a-hydrated-lime-coa')}">Reading a CoA</a></p>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -1287,13 +1287,15 @@ def quote_builder(root, heading=True):
     return f'''{head}
 <form class="qb" id="qb" onsubmit="return false">
 <fieldset><legend>Grade</legend><div class="qchips">{chips("grade", grades, "90")}</div></fieldset>
-<fieldset><legend>Packing</legend><div class="qchips">{chips("pack", ["25 kg bags", "30 kg bags", "35 kg bags", "40 kg bags"], "25 kg bags")}</div></fieldset>
-<fieldset><legend>Pallets</legend><div class="qchips">{chips("pallet", ["Palletised", "Not palletised", "Not sure"], "Not sure")}</div></fieldset>
-<fieldset><legend>Price basis</legend><div class="qchips">{chips("terms", ["CIF", "CFR", "FOB India", "Ex-works Jodhpur", "Delivered in India"], "CIF")}</div></fieldset>
+<fieldset><legend>Packing</legend><div class="qchips">{chips("pack", ["25 kg bags", "30 kg bags", "35 kg bags", "40 kg bags", "900 kg jumbo bags"], "25 kg bags")}</div></fieldset>
 <div class="qrow">
-<div class="field"><label for="qb-port">Your port or city</label><input id="qb-port" type="text" placeholder="Durban, Port Louis, Mombasa"></div>
-<div class="field"><label for="qb-qty">Quantity</label><input id="qb-qty" type="text" placeholder="1 x 20 ft a month"></div>
+<div class="field"><label for="qb-port">Delivery city or port</label><input id="qb-port" type="text" placeholder="Surat, Kolkata or Mombasa"></div>
+<div class="field"><label for="qb-qty">Quantity</label><input id="qb-qty" type="text" placeholder="20 tonnes a month"></div>
 </div>
+<details class="qmore"><summary>More options: pallets and price basis</summary>
+<fieldset><legend>Pallets</legend><div class="qchips">{chips("pallet", ["Palletised", "Not palletised", "Not sure"], "Not sure")}</div></fieldset>
+<fieldset><legend>Price basis</legend><div class="qchips">{chips("terms", ["Not sure", "Delivered in India", "Ex-works Jodhpur", "FOB India", "CFR", "CIF"], "Not sure")}</div></fieldset>
+</details>
 <div class="qactions">
 <a class="btn btn-wa" id="qb-wa" href="{wa('Hello Akshay, please quote hydrated lime.')}">Send on WhatsApp</a>
 <a class="btn btn-line" id="qb-mail" href="mailto:sales@calvaralabs.com?subject=Hydrated%20lime%20quote%20request">Send by email</a>
@@ -1305,12 +1307,12 @@ def quote_builder(root, heading=True):
 function v(n){{var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:"";}}
 function build(){{var port=document.getElementById("qb-port").value.trim(),qty=document.getElementById("qb-qty").value.trim();
 var g=v("grade"),t=v("terms");var lines=["Hello Akshay, please quote hydrated lime.",
-"Grade: "+(g==="Not sure"?"please advise":g),"Packing: "+v("pack")+", "+v("pallet").toLowerCase(),
-"Price basis: "+t+(port?" "+port:""),"Quantity: "+(qty||"to discuss"),
+"Grade: "+(g==="Not sure"?"please advise":g),"Packing: "+v("pack")+(v("pallet")==="Not sure"?"":", "+v("pallet").toLowerCase()),
+"Delivery: "+(port||"to discuss")+(t==="Not sure"?"":" ("+t+")"),"Quantity: "+(qty||"to discuss"),
 "Please include container quantity, lead time, payment terms and the spec sheet."];
 var msg=lines.join("\\n");document.getElementById("qb-text").textContent=lines.slice(1,5).join(" · ");
 document.getElementById("qb-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qb-mail").href="mailto:sales@calvaralabs.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+", "+t+(port?" "+port:""))+"&body="+encodeURIComponent(msg);}}
+document.getElementById("qb-mail").href="mailto:sales@calvaralabs.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+(port?", "+port:""))+"&body="+encodeURIComponent(msg);}}
 f.addEventListener("change",build);f.addEventListener("input",build);build();}})();
 </script>'''
 
@@ -1683,13 +1685,23 @@ def marquee(items, size="lg", reverse=False, speed=None):
 
 
 def product_ld(name, desc, url, category, extra=None):
-    d = {"@context": "https://schema.org", "@type": "Product", "name": name, "description": desc, "category": category,
+    # ChemicalSubstance, not Product: Google's product snippets require a price or reviews,
+    # and without them Search Console reports an error. We sell on quote, so describe the substance.
+    d = {"@context": "https://schema.org", "@type": "ChemicalSubstance", "name": name, "description": desc, "category": category,
          **({"alternateName": ["Calcium hydroxide", "Slaked lime", "Lime powder", "Chuna"], "identifier": "CAS 1305-62-0"} if name.startswith("Hydrated lime") else {}),
          "brand": {"@type": "Brand", "name": "Calvara Labs & Minerals"},
          "manufacturer": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": SITE},
          "url": f"{SITE}/{url}"}
     if extra:
+        extra = dict(extra)
+        if "hasVariant" in extra:
+            extra["isRelatedTo"] = extra.pop("hasVariant")
         d.update(extra)
+        for v in d.get("isRelatedTo", []):
+            v["@type"] = "ChemicalSubstance"
+    d.pop("brand", None)
+    d.pop("category", None)
+    d["chemicalComposition"] = "Ca(OH)2" if name.startswith("Hydrated lime") else "Ca10(PO4)6(OH)2"
     return d
 
 
@@ -2230,45 +2242,63 @@ def export():
 {crumbs(root, "Prices &amp; export")}
 <div class="prose" style="gap:16px;max-width:780px">
 <h1>Prices, packing and export, answered</h1>
-<p class="lede">Everything buyers usually ask before ordering hydrated lime or hydroxyapatite. Pick what you need below and Akshay sends it, usually the same day.</p>
-<div class="btn-row"><a class="btn btn-solid" href="#quote">Hydrated lime quote</a><a class="btn btn-line" href="#hap">Hydroxyapatite sample or price</a></div>
+<p class="lede">Everything buyers usually ask before ordering. Pick your product below, choose what you need, and Akshay replies, usually the same day.</p>
 </div>
 </div></section>
-{marquee(MQ_EXPORT, "lg", speed=60)}
 
+<div class="ptabs-bar"><div class="wrap"><div class="ptabs" role="tablist" aria-label="Product">
+<button type="button" role="tab" id="pt-lime" aria-controls="pp-lime" aria-selected="true" class="ptab"><span class="ptab-n">Hydrated lime</span><span class="ptab-s">Grades 80 to 92 · bags, jumbo bags, containers</span></button>
+<button type="button" role="tab" id="pt-hap" aria-controls="pp-hap" aria-selected="false" class="ptab" tabindex="-1"><span class="ptab-n">Hydroxyapatite</span><span class="ptab-s">Micro grade · 250 g samples, 1 to 25 kg packs</span></button>
+</div></div></div>
+
+<div class="ppanel" id="pp-lime" role="tabpanel" aria-labelledby="pt-lime">
 <section class="section" id="quote"><div class="wrap">
 {quote_builder(root)}
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>Container load calculator</h2><p class="lede">How much lime fits in your box — pick the container, packing and pallets, then send Akshay the figure for a CIF quote.</p></div>
-{container_calc(root)}
+<section class="section section-tint" id="packing"><div class="wrap">
+<div class="section-head"><h2>Packing options</h2></div>
+{bags()}
+{wide_photos()}
 </div></section>
 
 <section class="section"><div class="wrap">
+<div class="section-head"><h2>Container load calculator</h2><p class="lede">How much lime fits in your box. Pick the container, packing and pallets, then send Akshay the figure for a CIF quote.</p></div>
+{container_calc(root)}
+</div></section>
+
+<section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>How we stuff your container</h2><p class="lede">The same six checks on every container, so your lime arrives dry.</p></div>
 {CONTAINER_STEPS}
 </div></section>
 
-<section class="section section-tint"><div class="wrap">
-<div class="section-head"><h2>Hydrated lime: what we can send you</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>What we can send you</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
 {asks_grid()}
 </div></section>
+</div>
 
+<div class="ppanel" id="pp-hap" role="tabpanel" aria-labelledby="pt-hap">
 <section class="section" id="hap"><div class="wrap">
 {quote_builder_hap(root)}
 </div></section>
 
 <section class="section section-tint"><div class="wrap">
-<div class="section-head"><h2>Hydroxyapatite: what we can send you</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
+<div class="section-head"><h2>What we can send you</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
 {hap_asks_grid()}
 </div></section>
-
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>Hydrated lime packing options</h2></div>
-{bags()}
-{wide_photos()}
-</div></section>
+</div>
+<script>
+(function(){{
+  var tabs=[].slice.call(document.querySelectorAll('.ptab')); if(!tabs.length) return;
+  var panels=tabs.map(function(t){{ return document.getElementById(t.getAttribute('aria-controls')); }});
+  function pick(i, focus){{ tabs.forEach(function(t,k){{ var on=k===i; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; panels[k].hidden=!on; }}); if(focus) tabs[i].focus(); }}
+  tabs.forEach(function(t,i){{ t.addEventListener('click',function(){{ pick(i); history.replaceState(null,'',i?'#hap':'#quote'); }});
+    t.addEventListener('keydown',function(e){{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){{ e.preventDefault(); pick(1-i,true); }} }}); }});
+  function fromHash(){{ var h=location.hash.slice(1); if(!h) return pick(0); var el=document.getElementById(h); var i=panels.findIndex(function(p){{ return el&&p.contains(el); }}); pick(i<0?0:i); }}
+  fromHash(); addEventListener('hashchange',fromHash);
+}})();
+</script>
 
 <section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>Questions buyers ask</h2></div>

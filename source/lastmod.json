@@ -1,15 +1,15 @@
 {
 "": [
-"f9de1649b4edd394eca8c6ef5b693ed1",
-"2026-12-05"
+"51c515fe40425189518d63373ac50ade",
+"2026-12-10"
 ],
 "about/": [
-"05b7569bb365985c3f386833b3f65291",
-"2026-12-05"
+"2e9f0780ee2e17e4176f7de98d4f2b8e",
+"2026-12-10"
 ],
 "about/akshay-khadav/": [
-"5f96f05cf020a66a10e06c63e6182423",
-"2026-12-05"
+"639b8f02aaf6de283b4df9f1a996815d",
+"2026-12-10"
 ],
 "calendar/": [
 "f3aa132935c9d2787adf3c2a9c35535d",
@@ -24,48 +24,52 @@
 "2026-12-05"
 ],
 "export/": [
-"528e84c3e2b6fdff4f0567500fde291d",
-"2026-12-05"
+"9a148ad08c81cf25a8b1b70cd6eee6b2",
+"2026-12-10"
 ],
 "guides/": [
-"a8b5f1ff47506aedce3791637c9ec0ad",
-"2026-12-05"
+"6ee746ccaa8ef3d4c39b2f53a4ea3a17",
+"2026-12-10"
 ],
 "guides/calcium-hydroxide-uses/": [
-"890460e6422ca63eb53d9d250a04a768",
-"2026-12-05"
+"7179e33a1cbbfbbb5460053dd86c94db",
+"2026-12-10"
 ],
 "guides/hydrated-lime-grades-explained/": [
-"b6a1f1cf5867a6b952ec455a255e69fd",
-"2026-12-05"
+"60384ae9f0478d87e7f8a6c7be7ad579",
+"2026-12-10"
 ],
 "guides/hydrated-lime-price-india/": [
-"21426dfe5ae7b64babab8ae87e66edc0",
-"2026-12-05"
+"82716e677611bfdacf81130b6244c5ed",
+"2026-12-10"
 ],
 "guides/hydrated-lime-vs-quicklime/": [
-"aa6f8c331e5ce7abb648142cee12acc4",
-"2026-12-05"
+"163ded96f1cb71e6a5ece6d7df20dade",
+"2026-12-10"
 ],
 "guides/hydroxyapatite-for-toothpaste/": [
-"db053b8f256c93c33eea999a6d8584ce",
-"2026-12-05"
+"eb13f2771264b5fc0f5d3e173b392c95",
+"2026-12-10"
 ],
 "guides/lime-dosage-calculator/": [
-"5e3c6c4d05e645217bc9ee120ea160d5",
-"2026-12-05"
+"22d769441ef99f93bd53d67d9db090ba",
+"2026-12-10"
+],
+"guides/lime-in-sugar-industry/": [
+"a0a233244c4e656728a8905fe38922ae",
+"2026-12-10"
 ],
 "guides/reading-a-hydrated-lime-coa/": [
-"28f5b9026ff6a424bf747f8a03cf1deb",
-"2026-12-05"
+"d51e447f24a28e40e77e70fbff505f68",
+"2026-12-10"
 ],
 "guides/storing-hydrated-lime/": [
-"9346b2a1a2cc8b1a20ccafc3f624923c",
-"2026-12-05"
+"1ea9fc71d432cfc79a8a2de01e5c38ff",
+"2026-12-10"
 ],
 "hi/": [
-"1116a9a1143b321b86b2a39095ea7513",
-"2026-12-05"
+"d272cdc1a388cefe764780c40af27fe3",
+"2026-12-10"
 ],
 "hi/about/": [
 "d6994dfedb8e212ed22bbb8f356ef2be",
@@ -80,12 +84,12 @@
 "2026-12-05"
 ],
 "hi/export/": [
-"8479009b7fb6773860f59909dc3a4ac4",
-"2026-12-05"
+"e477c5b7022c2538c9b85b4df488b87b",
+"2026-12-10"
 ],
 "hi/hydrated-lime/": [
-"315dff0308c0576a9a08f7be64935bd6",
-"2026-12-05"
+"c6c46471ca47cb758adce0cf135467a4",
+"2026-12-10"
 ],
 "hi/hydroxyapatite/": [
 "1928d7f20689efd9d85c758776fb7757",
@@ -96,52 +100,52 @@
 "2026-12-05"
 ],
 "hi/industries/agriculture/": [
-"7e05cc12a0e49a766f34334f14ea475b",
-"2026-12-05"
+"f1a3f75fa68192f2b360863ccc691011",
+"2026-12-10"
 ],
 "hi/industries/ceramics-glass/": [
-"63951a066dc5cd4b2be9b50c5dca1d8f",
-"2026-12-05"
+"2d5b7fab703ad3f0b22d45fe039db7f2",
+"2026-12-10"
 ],
 "hi/industries/chemicals/": [
-"ee301e6fbc00f33635b4e6903addce40",
-"2026-12-05"
+"f517b7e8ce615d521c6a4890af0196aa",
+"2026-12-10"
 ],
 "hi/industries/construction/": [
-"6c58507598e3be85439ec5ca413842f8",
-"2026-12-05"
+"bba8619adef0d55e816d75dd5beaa473",
+"2026-12-10"
 ],
 "hi/industries/effluent-treatment/": [
-"76506d070e5e6b789fd9ffc5ba77fcde",
-"2026-12-05"
+"0dcd4bef27d9d50754643de3fcb7aede",
+"2026-12-10"
 ],
 "hi/industries/flue-gas/": [
-"06e7b792a9ef5e5652946a8ec9423125",
-"2026-12-05"
+"524efb9f7eb9a3af266fbc42a977836d",
+"2026-12-10"
 ],
 "hi/industries/mining/": [
-"28ad8d9c61cd304bbef858bc5d7f2f6d",
-"2026-12-05"
+"f7d6a631ca6486daa4a4e982b48ab1ab",
+"2026-12-10"
 ],
 "hi/industries/paper-leather/": [
-"29c2d7707e59dc8bbb435f3487eeee8c",
-"2026-12-05"
+"8f78f93080d682ccb949ccc4ba99bb17",
+"2026-12-10"
 ],
 "hi/industries/steel/": [
-"13df0149fac18454da1a78d8407ce4c7",
-"2026-12-05"
+"4bb68d77354965238f74d71dd4d1647b",
+"2026-12-10"
 ],
 "hi/industries/sugar/": [
-"f798a542aba0e3b88c545ffd4d5e9b9e",
-"2026-12-05"
+"127adaebb9951f3959d67f36c98fbd80",
+"2026-12-10"
 ],
 "hi/industries/water-treatment/": [
-"0880f1cefff68ce848185eaaa01b39a8",
-"2026-12-05"
+"2e39c1f3982bca1ca3a5aaee143a31f9",
+"2026-12-10"
 ],
 "hydrated-lime/": [
-"64d4cbb4673fa8d880f9b7b9ee841d71",
-"2026-12-05"
+"d6753ae8761f9dfe7c045e540fd7008e",
+"2026-12-10"
 ],
 "hydroxyapatite/": [
 "45ff936f43709ccec0280575c08144c6",
@@ -152,47 +156,47 @@
 "2026-12-05"
 ],
 "industries/agriculture/": [
-"f5fd5ee4aba6505101e03aec5ee9c69c",
-"2026-12-05"
+"9a2046ab5b7cce60bce70cb92bef9fed",
+"2026-12-10"
 ],
 "industries/ceramics-glass/": [
-"4b586c2f951cb6e24168f7bf8fedda2b",
-"2026-12-05"
+"3110d67d4a4a40e8c3219e9143475f8a",
+"2026-12-10"
 ],
 "industries/chemicals/": [
-"f3c869f7e31988d286d2d6afc901e677",
-"2026-12-05"
+"02065bd6526aeb4c6b0612ec2fd6194b",
+"2026-12-10"
 ],
 "industries/construction/": [
-"65a76df8bf4e18440b7d8000e8a8b9e1",
-"2026-12-05"
+"250543bb70c6a32792e067b0f9b63358",
+"2026-12-10"
 ],
 "industries/effluent-treatment/": [
-"eee340cf5c9b08b3731310d897ddcc62",
-"2026-12-05"
+"a65aec219b05b1ada779886539cecee4",
+"2026-12-10"
 ],
 "industries/flue-gas/": [
-"34ffba957d26e7bbb8f0f22be8ce894e",
-"2026-12-05"
+"816b62fe7c81e249ae0e0b4f2bfc7ecc",
+"2026-12-10"
 ],
 "industries/mining/": [
-"dfe0d201dad33f17ace4cc6457227aa0",
-"2026-12-05"
+"3574055ae3557a9c0ddabebca8edeafa",
+"2026-12-10"
 ],
 "industries/paper-leather/": [
-"987ce68c6bc8652b022f553312b66892",
-"2026-12-05"
+"945bd5b9bc363aa5336539f0025dbdaf",
+"2026-12-10"
 ],
 "industries/steel/": [
-"1224d280aba8a9ddf3e54129362572a7",
-"2026-12-05"
+"9b7868601d2dff7ccbf6389186ab704a",
+"2026-12-10"
 ],
 "industries/sugar/": [
-"cc01c91dd6b9663afe25dacc79554891",
-"2026-12-05"
+"c527cee1e6f9892e0dcb0ad9d26d8b7c",
+"2026-12-10"
 ],
 "industries/water-treatment/": [
-"19aa3e4d3a5f31dbec3d5792d3255469",
-"2026-12-05"
+"8c51606b0bb10a49a1fdd910b73a7980",
+"2026-12-10"
 ]
 }
