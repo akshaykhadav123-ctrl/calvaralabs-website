@@ -267,3 +267,78 @@ def build(B, hpage, crumbs, cta, quote, engineer):
 {cta(root)}"""
     hpage("hi/calendar", root, "", "calendar/", "मुफ़्त 2027 हिंदू कैलेंडर PDF, हिंदी + English | Calvara Labs",
           "मुफ़्त छापने योग्य 2027 कैलेंडर हिंदी और अंग्रेज़ी में: हिंदू त्योहार, व्रत, मारवाड़ी पर्व, पूर्णिमा, अमावस्या और बैंक छुट्टियाँ। A4 और A3 PDF।", body)
+
+
+def build_guide(B, hpage, crumbs, cta):
+    """/hi/guides/chuna-powder/ : Hindi buyer guide for chuna (hydrated lime) powder."""
+    href, wa = B.href, B.wa
+    root = "../../../"
+    rows = "".join(f'<tr><th scope="row">{g}</th><td class="num">{ca}</td><td class="num">{ai}</td><td class="num">{f}</td><td>{u}</td></tr>'
+                   for (g, _k, ca, _cao, _m, ai, f), u in zip(B.GRADES, ["पीने का पानी, केमिकल, कांच, चीनी रिफ़ाइनिंग", "ETP, चीनी मिल, केमिकल", "ETP, फ़्लू गैस, खनन", "निर्माण, AAC ब्लॉक, स्टील, खेती"]))
+    faq_items = [
+        ("चूना पाउडर क्या है?", "चूना पाउडर, जिसे हाइड्रेटेड लाइम या स्लेक्ड लाइम भी कहते हैं, कैल्शियम हाइड्रॉक्साइड, Ca(OH)2, है। यह कली चूने (CaO) में पानी मिलाकर बनता है।"),
+        ("चूना और चूना पत्थर में क्या फ़र्क है?", "चूना पत्थर कैल्शियम कार्बोनेट (CaCO3) है, यानी कच्चा पत्थर। उसे भट्ठे में जलाने से कली चूना (CaO) बनता है, और कली चूने में पानी मिलाने से चूना पाउडर, Ca(OH)2।"),
+        ("चूना पाउडर का भाव क्या है?", "कोई एक भाव नहीं है। भाव ग्रेड, पैकिंग, मात्रा, भाड़ा और ईंधन के दाम से तय होता है, और GST अलग से लगता है। अपना ग्रेड, मात्रा और शहर भेजिए, उसी दिन भाव मिलेगा।"),
+        ("चूना पाउडर कितने दिन ठीक रहता है?", "इसकी कोई एक्सपायरी नहीं होती, पर खुली हवा और नमी में यह धीरे-धीरे वापस कैल्शियम कार्बोनेट बन जाता है। सूखी जगह, बंद बोरी में यह कई महीने ठीक रहता है।"),
+    ]
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "hi", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]}
+    art_ld = {"@context": "https://schema.org", "@type": "Article", "inLanguage": "hi", "headline": "चूना पाउडर (हाइड्रेटेड लाइम): ग्रेड, उपयोग और भाव",
+              "author": B.AUTHOR_LD, "datePublished": "2026-12-11", "dateModified": "2026-12-11",
+              "publisher": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": B.SITE},
+              "mainEntityOfPage": f"{B.SITE}/hi/guides/chuna-powder/"}
+    body = f'''
+<section class="page-head g-head"><div class="wrap">
+<nav class="crumbs" aria-label="आप यहाँ हैं"><a href="{href(root, 'hi')}">होम</a> / <a href="{href(root, 'hi/hydrated-lime')}">हाइड्रेटेड लाइम</a> / <span aria-current="page">चूना पाउडर गाइड</span></nav>
+<div class="prose" style="gap:14px;max-width:780px">
+<h1>चूना पाउडर (हाइड्रेटेड लाइम): ग्रेड, उपयोग और भाव</h1>
+<p class="lede">चूना पाउडर ख़रीदने से पहले ये बातें जान लीजिए: ग्रेड का नंबर क्या बताता है, किस काम के लिए कौन-सा ग्रेड, और भाव किन बातों से तय होता है।</p>
+<p class="g-by">लेखक <b><a href="{href(root, 'about/akshay-khadav')}" rel="author" hreflang="en">अक्षय खदाव</a></b>, केमिकल इंजीनियर (IIT बॉम्बे) · 11 दिसंबर 2026</p>
+</div>
+</div></section>
+<div class="section"><div class="wrap"><article class="g-body prose" style="margin-inline:auto">
+<div class="g-answer"><b>संक्षेप में</b><p>चूना पाउडर, यानी हाइड्रेटेड लाइम, कैल्शियम हाइड्रॉक्साइड (Ca(OH)<sub>2</sub>) है। यह कली चूने में नपा-तुला पानी मिलाकर बनता है। पानी और ETP में pH बढ़ाने, एसिड न्यूट्रल करने, चीनी मिलों में रस साफ़ करने और निर्माण में प्लास्टर व मसाले के लिए इसका उपयोग होता है। ग्रेड 80 से 92 % तक आते हैं।</p></div>
+
+<section class="g-sec"><h2>ग्रेड का नंबर क्या बताता है</h2>
+<p>ग्रेड 90 का मतलब है पाउडर में कम से कम 90 % कैल्शियम हाइड्रॉक्साइड है। यही सक्रिय हिस्सा है जो काम करता है। बाकी में कैल्शियम कार्बोनेट, सिलिका (रेत और मिट्टी) और थोड़ी नमी होती है, जो कीचड़ बढ़ाते हैं।</p>
+<div class="table-box"><table style="min-width:0"><thead><tr><th scope="col">ग्रेड</th><th scope="col">Ca(OH)<sub>2</sub> न्यूनतम</th><th scope="col">सिलिका अधिकतम</th><th scope="col">200 मेश पार</th><th scope="col">मुख्य उपयोग</th></tr></thead><tbody>{rows}</tbody></table></div>
+</section>
+
+<section class="g-sec"><h2>किस काम में उपयोग होता है</h2>
+<ul>
+<li><b>पीने का पानी और ETP:</b> pH ठीक करना, एसिड न्यूट्रल करना, धातुएँ अलग करना।</li>
+<li><b>चीनी मिल:</b> गन्ने का रस साफ़ करना (डिफ़ीकेशन और सल्फ़िटेशन)।</li>
+<li><b>निर्माण:</b> चूने का प्लास्टर, मसाला, पुट्टी और मिट्टी को मज़बूत करना।</li>
+<li><b>केमिकल, कांच और सिरेमिक:</b> कैल्शियम के स्रोत के रूप में।</li>
+<li><b>स्टील, खनन, चमड़ा और खेती:</b> फ़्लक्स, pH नियंत्रण, खाल से बाल हटाना, अम्लीय मिट्टी सुधारना।</li>
+</ul>
+</section>
+
+<section class="g-sec"><h2>भाव किन बातों से तय होता है</h2>
+<ul>
+<li><b>ग्रेड:</b> ज़्यादा शुद्धता महँगी पड़ती है।</li>
+<li><b>ईंधन:</b> भट्ठे के ईंधन का दाम सबसे बड़ा ख़र्च है।</li>
+<li><b>पैकिंग और मात्रा:</b> जंबो बैग और पूरा ट्रक लोड सस्ता पड़ता है।</li>
+<li><b>भाड़ा:</b> जोधपुर से आपकी साइट तक का भाड़ा।</li>
+<li><b>GST:</b> HSN 2522 के तहत अलग से लगता है।</li>
+</ul>
+<p>भाव की तुलना हमेशा असली Ca(OH)<sub>2</sub> के हिसाब से कीजिए: डिलीवर भाव ÷ ग्रेड। सस्ता भाव कम शुद्धता पर कई बार महँगा पड़ता है।</p>
+</section>
+
+<section class="g-sec"><h2>भंडारण और सुरक्षा</h2>
+<ul>
+<li>छत के नीचे, पैलेट पर, दीवार से दूर रखें और बोरी बंद रखें।</li>
+<li>पहले आया माल पहले इस्तेमाल करें।</li>
+<li>बोरी खाली करते समय चश्मा, दस्ताने और डस्ट मास्क पहनें। आँख में जाए तो कम से कम 15 मिनट साफ़ पानी से धोएँ और डॉक्टर को दिखाएँ।</li>
+</ul>
+</section>
+
+<section class="g-sec"><h2>ख़रीदारों के सवाल</h2><div class="faq">{faq}</div></section>
+<p class="more-link"><a href="{href(root, 'hi/hydrated-lime')}">पूरा स्पेसिफ़िकेशन देखें</a> · <a href="{wa("नमस्ते अक्षय जी, मुझे चूना पाउडर चाहिए। ग्रेड: ___ मात्रा: ___ शहर: ___")}">व्हाट्सऐप पर भाव पूछें</a></p>
+</article></div></div>
+{cta(root, "चूना पाउडर का भाव और सैंपल", "ग्रेड, मात्रा और शहर भेजिए। सैंपल उपलब्ध हैं, CoA के साथ।")}
+'''
+    hpage("hi/guides/chuna-powder", root, "hi/hydrated-lime", None, "चूना पाउडर (हाइड्रेटेड लाइम): ग्रेड, उपयोग और भाव | Calvara Labs",
+          "चूना पाउडर यानी हाइड्रेटेड लाइम (Ca(OH)2) के ग्रेड 80 से 92 %, किस काम में कौन-सा ग्रेड, भाव किन बातों से तय होता है, और भंडारण। जोधपुर के निर्माता से।",
+          body, extra_ld=[art_ld, faq_ld])

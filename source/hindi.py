@@ -201,7 +201,7 @@ def build(B):
 <div class="wrap foot-grid">
 <div>{B.brand(root, dark=True)}<p>हाइड्रेटेड लाइम के चार ग्रेड, जोधपुर के रणसीगांव में हमारे अपने प्लांट में बने।</p></div>
 <div><h2>उत्पाद</h2><ul><li><a href="{href(root, 'hi/hydrated-lime')}">हाइड्रेटेड लाइम ग्रेड</a></li><li><a href="{B.brochure_href(root, 'lime')}" download>हाइड्रेटेड लाइम ब्रोशर (PDF, अंग्रेज़ी)</a></li><li><a href="{href(root, 'hi/hydroxyapatite')}">हाइड्रॉक्सीएपेटाइट</a></li><li><a href="{href(root, 'hi/export')}">भाव और डिलीवरी</a></li></ul></div>
-<div><h2>कंपनी</h2><ul><li><a href="{href(root, 'documents')}" hreflang="en">दस्तावेज़ (GST, IEC)</a></li><li><a href="{href(root, 'hi/calendar')}">2027 कैलेंडर (मुफ़्त PDF)</a></li><li><a href="{href(root, 'hi/about')}">हमारे बारे में</a></li><li><a href="{href(root, 'hi/contact')}">भाव पूछें</a></li><li>ऑफ़िस: {B.OFFICE}</li></ul></div>
+<div><h2>कंपनी</h2><ul><li><a href="{href(root, 'documents')}" hreflang="en">दस्तावेज़ (GST, IEC)</a></li><li><a href="{href(root, 'hi/guides/chuna-powder')}">चूना पाउडर गाइड</a></li><li><a href="{href(root, 'hi/calendar')}">2027 कैलेंडर (मुफ़्त PDF)</a></li><li><a href="{href(root, 'hi/about')}">हमारे बारे में</a></li><li><a href="{href(root, 'hi/contact')}">भाव पूछें</a></li><li>ऑफ़िस: {B.OFFICE}</li></ul></div>
 <div><h2>संपर्क</h2><ul><li><a href="tel:{B.PHONE_TEL}">{B.PHONE_DISPLAY}</a></li><li><a href="{B.WHATSAPP}">व्हाट्सऐप करें</a></li><li><a href="mailto:{B.EMAIL}">{B.EMAIL}</a></li></ul></div>
 </div>
 <div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN {B.GSTIN} · HSN 2522 · CAS 1305-62-0</div>
@@ -570,6 +570,7 @@ def build(B):
 {faq()}
 </div></section>
 
+<section class="section"><div class="wrap"><p class="more-link"><a href="{href(root, 'hi/guides/chuna-powder')}">चूना पाउडर गाइड: ग्रेड, उपयोग और भाव</a></p></div></section>
 {cta(root, "हाइड्रेटेड लाइम का भाव पाएँ", "ग्रेड, महीने की मात्रा और डिलीवरी का शहर बताइए। जवाब सीधे हमारे इंजीनियर से आएगा।")}'''
     hpage("hi/hydrated-lime", root, "hi/hydrated-lime", "hydrated-lime/", "हाइड्रेटेड लाइम ग्रेड 80–92 % और स्पेसिफ़िकेशन | Calvara Labs",
           "हाइड्रेटेड लाइम के चार ग्रेड: Ca(OH)2 80–92 %, सिलिका 1.06–8 %, नमी 0.8–2.0 %, 90–98.5 % तक 200 मेश से पार। 25 से 40 किलो के बैग, हर लॉट के साथ CoA।", body)
@@ -653,3 +654,4 @@ def build(B):
 
     import hindi_more
     hindi_more.build(B, hpage=hpage, crumbs=crumbs, cta=cta, quote=quote, engineer=engineer)
+    hindi_more.build_guide(B, hpage=hpage, crumbs=crumbs, cta=cta)

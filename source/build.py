@@ -1804,6 +1804,41 @@ var x0=null;im.addEventListener('touchstart',function(e){x0=e.touches[0].clientX
 </script>"""
 
 
+
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def fest_section():
+    from cal_data import FEST
+    rows = ""
+    for (y, m) in sorted(FEST):
+        items = []
+        for d, n in FEST[(y, m)]:
+            wd = datetime.date(y, m, d).strftime("%a")
+            items.append(f'<li><time datetime="{y}-{m:02d}-{d:02d}"><b>{d}</b> {wd}</time><span>{n}</span></li>')
+        rows += f'<div class="fest-m"><h3>{MONTH_NAMES[m-1]} {y}</h3><ul>{"".join(items)}</ul></div>'
+    return f'''<section class="section" id="festivals"><div class="wrap">
+<div class="section-head"><h2>Festivals and holidays in 2027</h2><p class="lede">The main Hindu festivals, Rajasthani and Marwari observances, and national and gazetted holidays printed on the calendar. Dates marked * depend on the sighting of the moon.</p></div>
+<div class="fest">{rows}</div>
+</div></section>'''
+
+
+def fest_faq_ld():
+    from cal_data import FEST
+    want = ["Makar Sankranti", "Maha Shivaratri", "Holi (Dhulandi)", "Ram Navami", "Raksha Bandhan", "Janmashtami", "Ganesh Chaturthi", "Dussehra", "Karwa Chauth", "Diwali, Lakshmi Puja"]
+    qa = []
+    for w in want:
+        for (y, m), items in sorted(FEST.items()):
+            hit = [d for d, n in items if n == w and y == 2027]
+            if hit:
+                dt = datetime.date(y, m, hit[0])
+                name = w.split(" (")[0].split(",")[0]
+                qa.append({"@type": "Question", "name": f"When is {name} in 2027?",
+                           "acceptedAnswer": {"@type": "Answer", "text": f"{name} falls on {dt.strftime('%A')}, {dt.day} {MONTH_NAMES[dt.month-1]} 2027, as printed in the Calvara Labs 2027 calendar (dates as per the New Delhi panchang)."}})
+                break
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}
+
+
 def calendar_page():
     root = "../"
     tiles = ""
@@ -1814,7 +1849,7 @@ def calendar_page():
     body = f"""
 <section class="page-head"><div class="wrap">
 {crumbs(root, "2027 Calendar")}
-<h1>Calvara Labs 2027 calendar</h1>
+<h1>Hindu calendar 2027: free PDF in Hindi and English</h1>
 <p class="lede">December 2026 to December 2027, with Hindu festivals and vrats, Marwari observances, purnima and amavasya, moon phases, and national and bank holidays. Black and white, made to print. Free to download.</p>
 <div class="btn-row"><a class="btn btn-solid" href="Calvara-Calendar-2027-A4.pdf" download>{lic("download")}Download A4 (PDF)</a><a class="btn btn-line" href="Calvara-Calendar-2027-A3.pdf" download>{lic("download")}Download A3 wall size (PDF)</a></div>
 <p class="cal-note">15 pages: cover, December 2026, January to December 2027, and the year at a glance. Print A4 at the office, or A3 at a print shop for the wall.</p>
@@ -1825,9 +1860,10 @@ def calendar_page():
 </div></section>
 <dialog class="cal-view" aria-label="Calendar page"><div class="cal-view-in"><img alt=""><div class="cal-view-bar"><button type="button" class="cv-prev" aria-label="Previous page">&#8249;</button><span class="cv-name"></span><button type="button" class="cv-next" aria-label="Next page">&#8250;</button><button type="button" class="cv-x" aria-label="Close">&#215;</button></div></div></dialog>
 {CAL_JS}
+{fest_section()}
 {cta_band(root)}"""
-    page("calendar", root, "", "Free 2027 Hindu Calendar PDF, Hindi + English | Calvara Labs",
-         "Free printable 2027 calendar in Hindi and English: Hindu festivals, vrats, Marwari observances, purnima, amavasya and bank holidays. A4 and A3 PDF.", body, og_image="og-calendar.png")
+    page("calendar", root, "", "Hindu Calendar 2027 PDF: Festivals, Holidays (Free) | Calvara",
+         "Hindu calendar 2027 with every festival date: Makar Sankranti, Holi, Ram Navami, Raksha Bandhan, Janmashtami, Dussehra, Diwali and more. Free A4 and A3 PDF in Hindi and English.", body, [fest_faq_ld()], og_image="og-calendar.png")
 
 
 # ---------- pages ----------
@@ -2084,7 +2120,7 @@ def hap():
 <div class="faq">{faqs}</div>
 </div></section>
 
-{guides_strip(root, ["hydroxyapatite-for-toothpaste"], "Buyer guide")}
+{guides_strip(root, ["hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"], "Guides")}
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer in India | Calvara Labs",
@@ -2407,7 +2443,7 @@ def extras():
 """, encoding="utf-8")
     urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "about/akshay-khadav/", "contact/",
             "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + GUIDE_URLS + (
-        ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/hydroxyapatite/", "hi/export/", "hi/about/", "hi/calendar/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
+        ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/hydroxyapatite/", "hi/export/", "hi/about/", "hi/calendar/", "hi/guides/chuna-powder/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
         if HINDI_READY else [])
     pairs = {(k + "/" if k else ""): v for k, v in HI_ALT.items()}
     pairs.update({"industries/": "hi/industries/"}); pairs.update({f"industries/{s}/": f"hi/industries/{s}/" for s in IND_ORDER})

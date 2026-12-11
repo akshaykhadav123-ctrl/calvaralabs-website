@@ -319,6 +319,56 @@ GUIDES = [
         "related": ["hydrated-lime-grades-explained", "reading-a-hydrated-lime-coa", "storing-hydrated-lime"],
     },
     {
+        "slug": "hydroxyapatite-formula",
+        "h1": "Hydroxyapatite formula, structure and properties",
+        "seo": "Hydroxyapatite Formula Ca10(PO4)6(OH)2: Structure, Properties",
+        "desc": "The chemical formula of hydroxyapatite, Ca10(PO4)6(OH)2 or Ca5(PO4)3(OH), with its molar mass, Ca/P ratio, crystal structure, key properties and how it is made.",
+        "answer": "The chemical formula of hydroxyapatite is Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>, often written Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>(OH) for half the unit cell. Its molar mass is 1004.6 g/mol for the full formula (502.3 g/mol for the half formula), its calcium to phosphorus molar ratio is 1.67, and its CAS number is 1306-06-5.",
+        "lede": "Hydroxyapatite is the calcium phosphate mineral that makes up most of tooth enamel and much of bone. Here is what its formula means and the properties that matter when you buy it.",
+        "min": 4,
+        "sections": [
+            ("formula", "Reading the formula", """
+<ul>
+<li><b>Ca<sub>10</sub></b>: ten calcium ions</li>
+<li><b>(PO<sub>4</sub>)<sub>6</sub></b>: six phosphate groups</li>
+<li><b>(OH)<sub>2</sub></b>: two hydroxide groups, which give hydroxyapatite its name</li>
+</ul>
+<p>Ten calcium to six phosphorus gives the Ca/P molar ratio of 10 ÷ 6 = 1.67. A measured ratio close to 1.67 is one sign that a powder is pure hydroxyapatite rather than a mix with other calcium phosphates.</p>
+<p>The apatite family shares this pattern. Swap the hydroxide for fluoride and you get fluorapatite, Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>F<sub>2</sub>; in enamel and bone, some phosphate is replaced by carbonate.</p>"""),
+            ("props", "Key properties", """
+<div class="table-box"><table style="min-width:0"><tbody>
+<tr><th scope="row">Formula</th><td>Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></td></tr>
+<tr><th scope="row">Molar mass</th><td class="num">1004.6 g/mol</td></tr>
+<tr><th scope="row">Ca/P molar ratio</th><td class="num">1.67</td></tr>
+<tr><th scope="row">CAS number</th><td class="num">1306-06-5</td></tr>
+<tr><th scope="row">Crystal system</th><td>Hexagonal</td></tr>
+<tr><th scope="row">Appearance</th><td>White powder</td></tr>
+<tr><th scope="row">Solubility in water</th><td>Practically insoluble; dissolves in acids</td></tr>
+<tr><th scope="row">Other names</th><td>Hydroxylapatite, HAp, HA, calcium hydroxyapatite</td></tr>
+</tbody></table></div>"""),
+            ("made", "How synthetic hydroxyapatite is made", """
+<p>Most commercial hydroxyapatite is made by wet precipitation: a calcium source reacts with phosphoric acid in water under controlled pH and temperature.</p>
+<p class="reaction"><span>10 Ca(OH)<sub>2</sub> + 6 H<sub>3</sub>PO<sub>4</sub></span> <span>→ Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub> + 18 H<sub>2</sub>O</span></p>
+<p>The pH, temperature, ageing time and drying decide the crystal size and purity. Too acidic and other calcium phosphates form; too little washing leaves salts behind. Phase purity is checked by X-ray diffraction (XRD). We make ours this way from our own purified calcium hydroxide and food-grade phosphoric acid: see the <a href="../../hydroxyapatite/#spec">specification</a>.</p>"""),
+            ("uses", "Where it is used", """
+<ul>
+<li>Toothpaste and tooth powder, as a polishing and remineralising ingredient. See <a href="../hydroxyapatite-for-toothpaste/">hydroxyapatite for toothpaste</a>.</li>
+<li>Tablets and supplements, as a source of calcium and phosphorus</li>
+<li>Cosmetics and personal care</li>
+<li>Laboratory research and chromatography</li>
+<li>Medical implants and bone grafts, which need medical-grade material made under a device licence</li>
+</ul>"""),
+        ],
+        "faq": [
+            ("What is the chemical formula of hydroxyapatite?", "Ca10(PO4)6(OH)2, also written Ca5(PO4)3(OH) for half the unit cell."),
+            ("What is the molar mass of hydroxyapatite?", "1004.6 g/mol for Ca10(PO4)6(OH)2, or 502.3 g/mol for Ca5(PO4)3(OH)."),
+            ("Why is the Ca/P ratio of hydroxyapatite 1.67?", "Its formula has ten calcium ions for six phosphate groups, and 10 divided by 6 is 1.67."),
+            ("Is hydroxyapatite the same as calcium phosphate?", "It is one kind of calcium phosphate. Others include tricalcium phosphate and dicalcium phosphate, which have different formulas and Ca/P ratios."),
+        ],
+        "related": ["hydroxyapatite-for-toothpaste"],
+        "product": "hydroxyapatite",
+    },
+    {
         "slug": "hydroxyapatite-for-toothpaste",
         "h1": "Hydroxyapatite for toothpaste: what formulators check",
         "seo": "Hydroxyapatite for Toothpaste: Micro vs Nano, Specs to Check",
@@ -348,7 +398,7 @@ GUIDES = [
             ("Can hydroxyapatite replace fluoride?", "It is studied and sold as a fluoride-free remineralising ingredient. Whether a product can claim to replace fluoride depends on its own clinical evidence and the rules in your market."),
             ("What sample size can I get?", "We send 250 g of the micro grade with its Certificate of Analysis."),
         ],
-        "related": [],
+        "related": ["hydroxyapatite-formula"],
         "product": "hydroxyapatite",
     },
 ]
