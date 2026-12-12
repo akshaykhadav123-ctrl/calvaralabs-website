@@ -567,7 +567,8 @@ addEventListener('DOMContentLoaded',function(){{
 
 def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us your use, monthly volume and the grade you have in mind. You hear back directly from our engineer, with a sample and its Certificate of Analysis.", product=""):
     # product pre-selects the dropdown on the contact form via its ?product= reader
-    contact = href(root, 'contact') + (f"?product={quote(product)}" if product else "")
+    # a #hash, not ?query: Google treats ?product= as a separate page and indexed it instead of /contact/
+    contact = href(root, 'contact') + (f"#product={quote(product)}" if product else "")
     return f'''<section class="cta-band"><div class="wrap cta-grid">
 <div><h2>{title}</h2><p>{text}</p></div>
 <div class="btn-row"><a class="btn btn-red" href="{contact}">Request a quote</a><a class="btn btn-ghost-light" href="{WHATSAPP}">WhatsApp us</a></div>
@@ -2244,7 +2245,7 @@ def contact():
 </aside>
 </div></section>
 <script>
-(function(){{var q=new URLSearchParams(location.search);[["product","f-product"],["grade","f-grade"]].forEach(function(p){{var v=q.get(p[0]),s=document.getElementById(p[1]);if(!v||!s)return;for(var i=0;i<s.options.length;i++){{if(s.options[i].text.toLowerCase().indexOf(v.toLowerCase())>-1){{s.selectedIndex=i;break;}}}}}});}})();
+(function(){{var q=new URLSearchParams(location.search+'&'+location.hash.slice(1));[["product","f-product"],["grade","f-grade"]].forEach(function(p){{var v=q.get(p[0]),s=document.getElementById(p[1]);if(!v||!s)return;for(var i=0;i<s.options.length;i++){{if(s.options[i].text.toLowerCase().indexOf(v.toLowerCase())>-1){{s.selectedIndex=i;break;}}}}}});}})();
 (function(){{var f=document.querySelector('.form');if(!f)return;var b=f.querySelector('button[type=submit]'),note=f.querySelector('.actions p');f.addEventListener('submit',function(){{b.disabled=true;b.textContent='Sending…';if(note)note.textContent='Sending your enquiry — this opens FormSubmit and redirects to a thank-you page.';}});}})();
 </script>
 '''
