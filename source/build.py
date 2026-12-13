@@ -1873,7 +1873,7 @@ def home():
     root = ""
     motion_js = motion_section(root).split("</section>", 1)[1]  # reuse the play/pause script only
     hero_copy = f'''<p class="eyebrow-plain">Hydrated lime · Jodhpur, Rajasthan</p>
-<h1>Hydrated lime, made to the grade you need.</h1>
+<h1>Hydrated lime manufacturer in Jodhpur, made to the grade you need.</h1>
 <p class="lede">Four grades from 80 to 92 % Ca(OH)<sub>2</sub>, made at our own plant in Ransigaon, Jodhpur. Every lot is tested in our plant lab and ships with a Certificate of Analysis.</p>
 <div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
     short = {"92": "Water, chemicals, glass", "90": "Effluent, sugar, chemicals", "85": "ETPs, flue gas, mining", "80": "Construction, steel, farms"}
@@ -1916,8 +1916,8 @@ def home():
 
 {cta_band(root)}
 '''
-    page("", root, "", "Hydrated Lime Manufacturer, Jodhpur | Grades 80–92 | Calvara Labs",
-         "Hydrated lime in four grades, 80 to 92% Ca(OH)2, made at our plant near Jodhpur. Silica from 1.06%, up to 98.5% through 200 mesh, CoA with every lot.",
+    page("", root, "", "Hydrated Lime Manufacturer in Jodhpur, Rajasthan | Calvara",
+         "Hydrated lime (calcium hydroxide), 80 to 92% Ca(OH)2, from our own plant near Jodhpur, Rajasthan. Lab-tested lots with CoA, delivery across India and export.",
          body, head_extra=hero_preload(root))
 
 
@@ -1940,7 +1940,7 @@ def lime():
 {crumbs(root, "Hydrated lime")}
 <div class="page-head-grid">
 <div class="prose" style="gap:18px">
-<h1>Hydrated lime in four grades</h1>
+<h1>Hydrated lime powder (calcium hydroxide) in four grades</h1>
 <p class="lede">Calcium hydroxide, Ca(OH)<sub>2</sub>. Fine, dry, high-purity powder from the lime belt of Jodhpur, Rajasthan. Every lot is tested and labelled, and made to the grade you need.</p>
 <p class="aka">Also called slaked lime, lime powder or <span lang="hi">चूना</span> (chuna). We make it at our own plant and supply it across India and for export.</p>
 <div class="btn-row"><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">Compare grades</a></div>
@@ -2004,8 +2004,8 @@ def lime():
 {guides_strip(root, ["hydrated-lime-grades-explained", "hydrated-lime-price-india", "lime-dosage-calculator"])}
 {cta_band(root, "Get a hydrated lime quote", "Send the grade, monthly quantity and delivery city or port. You hear back directly from our engineer.", product="hydrated lime")}
 '''
-    page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Grades 80–92% Ca(OH)2 | Specs | Calvara Labs",
-         "Compare four hydrated lime grades: Ca(OH)2 80–92%, silica 1.06–8%, moisture 0.8–2.0%, 90–98.5% through 200 mesh. 25 to 40 kg bags, CoA with every lot.",
+    page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Powder (Calcium Hydroxide) 80–92% | Calvara",
+         "Hydrated lime powder in four grades, 80 to 92% Ca(OH)2, up to 98.5% through 200 mesh. Made in Jodhpur, Rajasthan; 25 to 40 kg or 900 kg bags; CoA with each lot.",
          body, [faq_ld, product_ld("Hydrated lime (calcium hydroxide)", "Hydrated lime in four grades, 80 to 92% Ca(OH)2, made at our plant near Jodhpur, Rajasthan. Packed in 25, 30, 35 or 40 kg bags or 900 kg jumbo bags, with a Certificate of Analysis for every lot.",
                                    "hydrated-lime/", "Industrial chemicals", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1305-62-0"}, {"@type": "PropertyValue", "name": "HSN", "value": "2522"}, {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca(OH)2"}],
                                    "hasVariant": [{"@type": "Product", "name": f"Hydrated lime grade {g} ({kind})", "url": f"{SITE}/hydrated-lime/#spec", "additionalProperty": [
@@ -2027,6 +2027,8 @@ def hap():
         ("Is your hydroxyapatite animal-free?", "Yes. It is made synthetically from calcium hydroxide and food-grade phosphoric acid. No bone or fish is used."),
         ("What is the difference between micro and nano hydroxyapatite?", "Nano hydroxyapatite has particles under 100 nm. Our micro grade (D50 3 to 8 µm) is available for samples now. Nano grade (20 to 100 nm, rod-shaped, Ca/P 1.65 to 1.68, purity 99 % min) is in development."),
         ("What does the Ca/P ratio tell me?", "Pure hydroxyapatite has a calcium to phosphorus molar ratio of 1.67. A ratio close to this shows the product is mostly hydroxyapatite."),
+        ("Is hydroxyapatite the same as tricalcium phosphate?", "Not exactly. Hydroxyapatite is Ca10(PO4)6(OH)2, with a Ca/P molar ratio of 1.67, while beta-tricalcium phosphate is Ca3(PO4)2, with a ratio of 1.5. Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP), so pharma buyers often order it under that name. Our micro grade holds beta-tricalcium phosphate to 3% max."),
+        ("Can I use your hydroxyapatite in tablets?", "Formulators use hydroxyapatite as a tablet filler and calcium source. We do not yet hold a pharmacopoeia (IP, BP or USP) certificate, so tell us which monograph you work to and we will test a sample against it and share the report before you buy."),
         ("Can I use it in a medical device or bone graft?", "No. Medical-grade hydroxyapatite needs a medical device licence, and we do not offer it."),
     ]
     faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
@@ -2037,8 +2039,8 @@ def hap():
 {crumbs(root, "Hydroxyapatite")}
 <div class="page-head-grid">
 <div class="prose" style="gap:18px">
-<h1>Hydroxyapatite powder, made in India</h1>
-<p class="lede">Synthetic, animal-free hydroxyapatite made from our own purified calcium. Micro grade samples are available now for toothpaste, tooth powder, tablets, cosmetics and research.</p>
+<h1>Hydroxyapatite powder, made in Jodhpur, India</h1>
+<p class="lede">Synthetic, animal-free hydroxyapatite made from our own purified calcium. Micro grade samples are available now for <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">toothpaste</a>, tooth powder, tablets, cosmetics and research.</p>
 <div class="btn-row"><a class="btn btn-solid" href="#quote">Ask for a 250 g sample</a><a class="btn btn-red" href="{brochure_href(root, 'hap')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">See the specification</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></span><span class="meta">Hydroxyapatite (HAp) · CAS 1306-06-5</span><span class="meta">Molar mass 1004.6 g/mol · Ca/P 1.67</span></div>
@@ -2052,6 +2054,17 @@ def hap():
 <thead><tr><th scope="col">Grade</th><th scope="col">Particle size</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><th scope="row">Micro</th><td class="num">D50 3 to 8 µm</td><td>Samples available now</td></tr>
 <tr><th scope="row">Nano</th><td class="num">20 to 100 nm, rod-shaped</td><td>In development, <a href="#nano">target specification</a></td></tr></tbody></table></div>
+</div></section>
+
+<section class="section" id="pharma"><div class="wrap split">
+<div class="prose"><h2>For pharmaceutical, nutraceutical and dental formulators</h2>
+<p>Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP). Formulators use it as a tablet filler and calcium source, and in toothpaste and tooth powder as a gentle, fluoride-free remineralising ingredient. Our micro grade is made in Jodhpur, Rajasthan, from our own purified calcium hydroxide and food-grade phosphoric acid, and every lot is tested for phase purity by XRD, Ca/P ratio, heavy metals and microbial counts.</p>
+<p>We do not yet hold a pharmacopoeia (IP, BP or USP) certificate or a food manufacturing licence. If you work to a monograph, tell us which one and we will test a sample against it and share the report before you buy.</p>
+<div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, we work to this monograph for hydroxyapatite / tribasic calcium phosphate: ___")}">Share your monograph on WhatsApp</a></div>
+</div>
+<div class="prose"><h3>Price</h3>
+<p>Price per kg depends on grade, pack size and quantity. 250 g samples ship with a Certificate of Analysis. <a href="{wa("Hello Akshay, please share today's hydroxyapatite price for ___ kg.")}">WhatsApp us for today's price</a>.</p>
+<p>Formulating toothpaste? Our guide covers <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">how much hydroxyapatite goes into toothpaste</a>, micro vs nano grades and the specs to check.</p></div>
 </div></section>
 
 <section class="section section-tint" id="spec"><div class="wrap split">
@@ -2124,8 +2137,8 @@ def hap():
 {guides_strip(root, ["hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"], "Guides")}
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
-    page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer in India | Calvara Labs",
-         "Synthetic, animal-free hydroxyapatite (micro grade, D50 3–8 µm) for toothpaste, tablets, cosmetics and labs. HAp ≥95% by XRD, Ca/P 1.67. 250 g samples available.",
+    page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer India | Pharma, Oral Care",
+         "Synthetic, animal-free hydroxyapatite (HAp 95% min, Ca/P 1.67, D50 3–8 µm) made in Jodhpur, Rajasthan, for toothpaste, tablets and cosmetics. Samples with CoA.",
          body, [faq_ld, product_ld("Hydroxyapatite (synthetic)", "Synthetic, animal-free hydroxyapatite, micro grade D50 3 to 8 µm, made from purified calcium near Jodhpur, India. 250 g samples with a Certificate of Analysis.",
                                    "hydroxyapatite/", "Calcium phosphates", {"alternateName": ["Hydroxylapatite", "HAp", "Calcium hydroxyapatite"], "additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1306-06-5"},
                                    {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca10(PO4)6(OH)2"}, {"@type": "PropertyValue", "name": "Molar mass", "value": "1004.6 g/mol"},
@@ -2249,8 +2262,8 @@ def contact():
 (function(){{var f=document.querySelector('.form');if(!f)return;var b=f.querySelector('button[type=submit]'),note=f.querySelector('.actions p');f.addEventListener('submit',function(){{b.disabled=true;b.textContent='Sending…';if(note)note.textContent='Sending your enquiry — this opens FormSubmit and redirects to a thank-you page.';}});}})();
 </script>
 '''
-    page("contact", root, "contact", "Contact Calvara Labs & Minerals | Hydrated Lime Quote, Jodhpur",
-         "Ask for a hydrated lime sample, specification sheet or grade advice. Call or WhatsApp +91 98927 27068. Office: Patrakar Colony, Jodhpur. Works: Ransigaon.",
+    page("contact", root, "contact", "Hydrated Lime & Hydroxyapatite Supplier, Jodhpur | Contact",
+         "Call or WhatsApp +91 98927 27068 for a same-day quote on hydrated lime or hydroxyapatite. Office in Jodhpur, plant at Ransigaon, Rajasthan. Samples available.",
          body, og_image="og-contact.png")
 
 
