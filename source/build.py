@@ -691,9 +691,18 @@ function step(now){
     else if(t<8.8){ var k2=E((t-6.4)/2.4); place(v,v.bx+(v.ax-v.bx)*k2,v.by+(v.ay-v.by)*k2,true,now); tilt(v,0); items(v,function(){return [0,0,0]}); flag(v,'back'); }
     else { place(v,v.ax,v.ay,false,now); items(v,function(){return [0,0,0]}); flag(v,'idle'); }
   });
+  if(!heroVis){ heroRun=false; return; }
   if(!document.hidden) requestAnimationFrame(step); else setTimeout(function(){ requestAnimationFrame(step); },500);
 }
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ requestAnimationFrame(step); }
+/* start the film after the page has painted and settled, and run it only while the scene is on screen */
+var heroVis=true, heroRun=false, heroReady=false;
+function heroGo(){ if(heroReady && heroVis && !heroRun){ heroRun=true; requestAnimationFrame(step); } }
+if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ heroVis=es[0].isIntersecting; heroGo(); }).observe(h); }
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var heroStart=function(){ heroReady=true; heroGo(); };
+  var heroIdle=function(){ ('requestIdleCallback' in window)?requestIdleCallback(heroStart,{timeout:1500}):setTimeout(heroStart,600); };
+  if(document.readyState==='complete') heroIdle(); else addEventListener('load',heroIdle,{once:true});
+}
 else { V.forEach(function(v){ v.it.forEach(function(e){ e.style.opacity=1; }); }); }
 var pan=h.querySelector('.scene-pan');
 h._held=0;
@@ -904,7 +913,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
-{head_extra}<link rel="preload" href="{root}assets/fonts/jost.woff2" as="font" type="font/woff2" media="(min-width:769px)" crossorigin>
+{head_extra}<link rel="preload" href="{root}assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{root}assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/site.css">
 <script type="application/ld+json">{json.dumps(ld if len(ld) > 1 else ld[0], ensure_ascii=False)}</script>
 {f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_BEACON_TOKEN}"}}'></script>""" if CF_BEACON_TOKEN else ""}
@@ -1809,15 +1818,30 @@ var x0=null;im.addEventListener('touchstart',function(e){x0=e.touches[0].clientX
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
-def fest_section():
-    from cal_data import FEST
+HI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+HI_WD = ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"]
+
+
+def fest_section(lang="en"):
+    from cal_data import FEST, HI_NAMES
+    hi = lang == "hi"
     rows = ""
     for (y, m) in sorted(FEST):
         items = []
+        seen = set()
         for d, n in FEST[(y, m)]:
-            wd = datetime.date(y, m, d).strftime("%a")
-            items.append(f'<li><time datetime="{y}-{m:02d}-{d:02d}"><b>{d}</b> {wd}</time><span>{n}</span></li>')
-        rows += f'<div class="fest-m"><h3>{MONTH_NAMES[m-1]} {y}</h3><ul>{"".join(items)}</ul></div>'
+            if (d, n) in seen:
+                continue
+            seen.add((d, n))
+            dt = datetime.date(y, m, d)
+            wd = HI_WD[dt.weekday()] if hi else dt.strftime("%a")
+            items.append(f'<li><time datetime="{y}-{m:02d}-{d:02d}"><b>{d}</b> {wd}</time><span>{HI_NAMES.get(n, n) if hi else n}</span></li>')
+        rows += f'<div class="fest-m"><h3>{(HI_MONTHS if hi else MONTH_NAMES)[m-1]} {y}</h3><ul>{"".join(items)}</ul></div>'
+    if hi:
+        return f'''<section class="section" id="festivals"><div class="wrap">
+<div class="section-head"><h2>2027 के त्योहार और छुट्टियाँ</h2><p class="lede">कैलेंडर में छपे मुख्य हिंदू त्योहार, राजस्थानी और मारवाड़ी पर्व, और राष्ट्रीय व राजपत्रित छुट्टियाँ। * वाली तारीख़ें चाँद दिखने पर निर्भर हैं।</p></div>
+<div class="fest">{rows}</div>
+</div></section>'''
     return f'''<section class="section" id="festivals"><div class="wrap">
 <div class="section-head"><h2>Festivals and holidays in 2027</h2><p class="lede">The main Hindu festivals, Rajasthani and Marwari observances, and national and gazetted holidays printed on the calendar. Dates marked * depend on the sighting of the moon.</p></div>
 <div class="fest">{rows}</div>
@@ -1916,7 +1940,7 @@ def home():
 
 {cta_band(root)}
 '''
-    page("", root, "", "Hydrated Lime Manufacturer in Jodhpur, Rajasthan | Calvara",
+    page("", root, "", "Calvara Labs: Hydrated Lime Manufacturer in Jodhpur, Rajasthan",
          "Hydrated lime (calcium hydroxide), 80 to 92% Ca(OH)2, from our own plant near Jodhpur, Rajasthan. Lab-tested lots with CoA, delivery across India and export.",
          body, head_extra=hero_preload(root))
 
@@ -2387,18 +2411,16 @@ def inline_home_css(css):
     """Home pages are where most visits land: put the stylesheet in the page so the
     first paint does not wait for a second download, then fetch site.css quietly
     after load so the next page finds it in the cache."""
-    for rel, root in (("index.html", ""), ("hi/index.html", "../")):
-        f = OUT / rel
-        if not f.exists():
-            continue
+    # every page: a separate stylesheet blocked first paint by about a second on phones
+    for f in OUT.rglob("*.html"):
+        rel = f.relative_to(OUT)
+        root = "../" * (len(rel.parts) - 1)
         html = f.read_text(encoding="utf-8")
         link = f'<link rel="stylesheet" href="{root}assets/site.css">'
         if link not in html:
             continue
         local = re.sub(r'url\((["\']?)(?!data:|https?:|/|#)', lambda m: f"url({m.group(1)}{root}assets/", css)
         html = html.replace(link, f"<style>{local}</style>", 1)
-        pre = f'<script>addEventListener("load",function(){{setTimeout(function(){{var l=document.createElement("link");l.rel="prefetch";l.href="{root}assets/site.css";document.head.appendChild(l)}},2500)}})</script>'
-        html = html.replace("</body>", pre + "</body>", 1)
         f.write_text(html, encoding="utf-8")
 
 

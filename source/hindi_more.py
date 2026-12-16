@@ -253,7 +253,7 @@ def build(B, hpage, crumbs, cta, quote, engineer):
     body = f"""
 <section class="page-head"><div class="wrap">
 {crumbs(root, "2027 कैलेंडर")}
-<h1>Calvara Labs 2027 कैलेंडर</h1>
+<h1>हिंदी कैलेंडर 2027: त्योहार और छुट्टियाँ (मुफ़्त PDF)</h1>
 <p class="lede">दिसंबर 2026 से दिसंबर 2027 तक: हिंदू त्योहार और व्रत, मारवाड़ी पर्व, पूर्णिमा और अमावस्या, चंद्रमा की कलाएँ, और राष्ट्रीय व बैंक छुट्टियाँ। हिंदी और अंग्रेज़ी दोनों में, छापने के लिए तैयार। मुफ़्त डाउनलोड।</p>
 <div class="btn-row"><a class="btn btn-solid" href="../../calendar/Calvara-Calendar-2027-A4.pdf" download>{lic("download")}A4 डाउनलोड करें (PDF)</a><a class="btn btn-line" href="../../calendar/Calvara-Calendar-2027-A3.pdf" download>{lic("download")}A3 दीवार साइज़ (PDF)</a></div>
 <p class="cal-note">15 पेज: कवर, दिसंबर 2026, जनवरी से दिसंबर 2027, और साल एक नज़र में। ऑफ़िस में A4 छापें, या दीवार के लिए प्रिंट की दुकान से A3।</p>
@@ -264,8 +264,9 @@ def build(B, hpage, crumbs, cta, quote, engineer):
 </div></section>
 <dialog class="cal-view" aria-label="कैलेंडर पेज"><div class="cal-view-in"><img alt=""><div class="cal-view-bar"><button type="button" class="cv-prev" aria-label="पिछला पेज">&#8249;</button><span class="cv-name"></span><button type="button" class="cv-next" aria-label="अगला पेज">&#8250;</button><button type="button" class="cv-x" aria-label="बंद करें">&#215;</button></div></div></dialog>
 {B.CAL_JS}
+{B.fest_section("hi")}
 {cta(root)}"""
-    hpage("hi/calendar", root, "", "calendar/", "मुफ़्त 2027 हिंदू कैलेंडर PDF, हिंदी + English | Calvara Labs",
+    hpage("hi/calendar", root, "", "calendar/", "हिंदी कैलेंडर 2027 PDF: त्योहार, व्रत, छुट्टियाँ (मुफ़्त) | Calvara",
           "मुफ़्त छापने योग्य 2027 कैलेंडर हिंदी और अंग्रेज़ी में: हिंदू त्योहार, व्रत, मारवाड़ी पर्व, पूर्णिमा, अमावस्या और बैंक छुट्टियाँ। A4 और A3 PDF।", body)
 
 
