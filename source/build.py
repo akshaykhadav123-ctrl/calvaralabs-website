@@ -779,7 +779,7 @@ ISO_TIPS_EN = {
     "mine": "<b>1 Mine</b>: limestone is quarried and trucked to the plant.",
     "kiln": "<b>2 Kilns</b>: our kilns at Ransigaon burn the limestone into quicklime.",
     "hyd": "<b>3 Hydrator</b>: quicklime meets a measured dose of water and becomes hydrated lime, then it is milled and tested.",
-    "cr": "<b>Hydroxyapatite reactor</b>: hydroxyapatite made from our own lime, a step further down the chain.", "crl": "hydroxyapatite/", "crt": "Read more",
+    "cr": "<b>Hydroxyapatite reactor</b>: our second product, made in our own plant.", "crl": "hydroxyapatite/", "crt": "Read more",
 }
 
 
@@ -1440,7 +1440,7 @@ BROCHURES = {
     "lime": {"title": "Hydrated Lime Brochure", "file": "Calvara-Hydrated-Lime-Brochure-2026.pdf",
              "meta": "10 pages · PDF · 1.3 MB", "what": "All 4 grades and specs, plant photos, packing, export loading and CoA format."},
     "hap": {"title": "Hydroxyapatite Brochure", "file": "Calvara-Hydroxyapatite-Brochure-2026.pdf",
-            "meta": "6 pages · PDF · 0.8 MB", "what": "Micro and nano grades, full specification, how we make it, and how to start with a 250 g sample."},
+            "meta": "5 pages · PDF · 0.5 MB", "what": "Micro and nano grades, full specification, testing, and how to start with a 250 g sample."},
 }
 
 
@@ -1732,7 +1732,7 @@ def author_page():
 <li>Lime burning, hydration and air classification for four hydrated lime grades, 80 to 92 % Ca(OH)<sub>2</sub></li>
 <li>Quality control: available lime by titration, moisture, acid insolubles and fineness on every lot</li>
 <li>Matching lime grades to water treatment, sugar, chemical, steel and construction processes</li>
-<li>Synthesis of hydroxyapatite from purified calcium hydroxide and food-grade phosphoric acid</li>
+<li>Synthesis of hydroxyapatite</li>
 </ul>
 <h2>Guides he has written</h2>
 <ul>{gl}</ul>
@@ -2045,7 +2045,7 @@ def hap():
     rows = "".join(f'<tr><th scope="row">{a}</th><td class="num">{b}</td></tr>' for a, b in spec)
     faq = [
         ("What is the chemical formula of hydroxyapatite?", "Hydroxyapatite is Ca10(PO4)6(OH)2, often written Ca5(PO4)3(OH) for half the unit cell. Its molar mass is 1004.6 g/mol for the full formula, its calcium to phosphorus molar ratio is 1.67, and its CAS number is 1306-06-5."),
-        ("Is your hydroxyapatite animal-free?", "Yes. It is made synthetically from calcium hydroxide and food-grade phosphoric acid. No bone or fish is used."),
+        ("Is your hydroxyapatite animal-free?", "Yes. It is made synthetically from mineral raw materials. No bone or fish is used."),
         ("What is the difference between micro and nano hydroxyapatite?", "Nano hydroxyapatite has particles under 100 nm. Our micro grade (D50 3 to 8 µm) is available for samples now. Nano grade (20 to 100 nm, rod-shaped, Ca/P 1.65 to 1.68, purity 99 % min) is in development."),
         ("What does the Ca/P ratio tell me?", "Pure hydroxyapatite has a calcium to phosphorus molar ratio of 1.67. A ratio close to this shows the product is mostly hydroxyapatite."),
         ("Is hydroxyapatite the same as tricalcium phosphate?", "Not exactly. Hydroxyapatite is Ca10(PO4)6(OH)2, with a Ca/P molar ratio of 1.67, while beta-tricalcium phosphate is Ca3(PO4)2, with a ratio of 1.5. Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP), so pharma buyers often order it under that name. Our micro grade holds beta-tricalcium phosphate to 3% max."),
@@ -2061,7 +2061,7 @@ def hap():
 <div class="page-head-grid">
 <div class="prose" style="gap:18px">
 <h1>Hydroxyapatite powder, made in Jodhpur, India</h1>
-<p class="lede">Synthetic, animal-free hydroxyapatite made from our own purified calcium. Micro grade samples are available now for <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">toothpaste</a>, tooth powder, tablets, cosmetics and research.</p>
+<p class="lede">Synthetic, animal-free hydroxyapatite made in our own plant in Jodhpur. Micro grade samples are available now for <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">toothpaste</a>, tooth powder, tablets, cosmetics and research.</p>
 <div class="btn-row"><a class="btn btn-solid" href="#quote">Ask for a 250 g sample</a><a class="btn btn-red" href="{brochure_href(root, 'hap')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">See the specification</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></span><span class="meta">Hydroxyapatite (HAp) · CAS 1306-06-5</span><span class="meta">Molar mass 1004.6 g/mol · Ca/P 1.67</span></div>
@@ -2079,7 +2079,7 @@ def hap():
 
 <section class="section" id="pharma"><div class="wrap split">
 <div class="prose"><h2>For pharmaceutical, nutraceutical and dental formulators</h2>
-<p>Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP). Formulators use it as a tablet filler and calcium source, and in toothpaste and tooth powder as a gentle, fluoride-free remineralising ingredient. Our micro grade is made in Jodhpur, Rajasthan, from our own purified calcium hydroxide and food-grade phosphoric acid, and every lot is tested for phase purity by XRD, Ca/P ratio, heavy metals and microbial counts.</p>
+<p>Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP). Formulators use it as a tablet filler and calcium source, and in toothpaste and tooth powder as a gentle, fluoride-free remineralising ingredient. Our micro grade is made in Jodhpur, Rajasthan, and every lot is tested for phase purity by XRD, Ca/P ratio, heavy metals and microbial counts.</p>
 <p>We do not yet hold a pharmacopoeia (IP, BP or USP) certificate or a food manufacturing licence. If you work to a monograph, tell us which one and we will test a sample against it and share the report before you buy.</p>
 <div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, we work to this monograph for hydroxyapatite / tribasic calcium phosphate: ___")}">Share your monograph on WhatsApp</a></div>
 </div>
@@ -2091,7 +2091,7 @@ def hap():
 <section class="section section-tint" id="spec"><div class="wrap split">
 <div class="prose"><h2>Micro grade specification</h2>
 <p>These are the limits we make the micro grade to. Each lot ships with its own Certificate of Analysis showing the measured values.</p>
-<p>Heavy metals and fluoride are controlled from the start: we test the incoming lime and use only food-grade phosphoric acid.</p><p>Need a TDS, sample CoA or a specific test report (XRD, Ca/P, heavy metals, particle size)? <a href="https://wa.me/919892727068?text=Hello%20Akshay%2C%20please%20send%20the%20TDS%20and%20sample%20CoA%20for%20your%20hydroxyapatite.%20We%20also%20need%3A%20___">Ask Akshay</a> and he will confirm what is available for your sample lot.</p></div>
+<p>Heavy metals and fluoride are controlled from the start: every raw material is tested before a batch begins.</p><p>Need a TDS, sample CoA or a specific test report (XRD, Ca/P, heavy metals, particle size)? <a href="https://wa.me/919892727068?text=Hello%20Akshay%2C%20please%20send%20the%20TDS%20and%20sample%20CoA%20for%20your%20hydroxyapatite.%20We%20also%20need%3A%20___">Ask Akshay</a> and he will confirm what is available for your sample lot.</p></div>
 <div class="table-box"><table style="min-width:0"><caption>Micro grade, target limits</caption><tbody>{rows}</tbody></table></div>
 </div></section>
 
@@ -2111,12 +2111,6 @@ def hap():
 <tr><th scope="row">Cadmium (Cd)</th><td class="num">below 0.1 ppm</td></tr>
 <tr><th scope="row">Mercury (Hg)</th><td class="num">below 0.1 ppm</td></tr>
 </tbody></table></div>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="prose"><h2>The reaction</h2>
-<p class="reaction"><span>10 Ca(OH)<sub>2</sub> + 6 H<sub>3</sub>PO<sub>4</sub></span> <span>→ Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub> + 18 H<sub>2</sub>O</span></p>
-<p>Phase purity is confirmed by X-ray diffraction.</p></div>
 </div></section>
 
 <section class="section section-tint"><div class="wrap">
@@ -2155,7 +2149,7 @@ def hap():
 '''
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer India | Pharma, Oral Care",
          "Synthetic, animal-free hydroxyapatite (HAp 95% min, Ca/P 1.67, D50 3–8 µm) made in Jodhpur, Rajasthan, for toothpaste, tablets and cosmetics. Samples with CoA.",
-         body, [faq_ld, product_ld("Hydroxyapatite (synthetic)", "Synthetic, animal-free hydroxyapatite, micro grade D50 3 to 8 µm, made from purified calcium near Jodhpur, India. 250 g samples with a Certificate of Analysis.",
+         body, [faq_ld, product_ld("Hydroxyapatite (synthetic)", "Synthetic, animal-free hydroxyapatite, micro grade D50 3 to 8 µm, made near Jodhpur, India. 250 g samples with a Certificate of Analysis.",
                                    "hydroxyapatite/", "Calcium phosphates", {"alternateName": ["Hydroxylapatite", "HAp", "Calcium hydroxyapatite"], "additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1306-06-5"},
                                    {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca10(PO4)6(OH)2"}, {"@type": "PropertyValue", "name": "Molar mass", "value": "1004.6 g/mol"},
                                    {"@type": "PropertyValue", "name": "Ca/P molar ratio", "value": "1.67"}, {"@type": "PropertyValue", "name": "Particle size D50 (micro grade)", "value": "3 to 8 µm"}]})], og_image="og-hap.png")
@@ -2452,7 +2446,7 @@ def extras():
 - Also called: calcium hydroxide, slaked lime, lime powder, chuna (चूना).
 - Packing: 25, 30, 35 or 40 kg bags, or 900 kg jumbo bags. Every lot is tested in the plant lab and ships with a Certificate of Analysis.
 - Process: limestone is burnt in vertical shaft kilns to quicklime, hydrated with a measured dose of water, milled and air-classified.
-- Hydroxyapatite: synthetic, animal-free, micro grade (D50 3 to 8 µm), made from the company's own calcium hydroxide.
+- Hydroxyapatite: synthetic, animal-free, micro grade (D50 3 to 8 µm), made in the company's own plant in Jodhpur.
 - Supplies across India and for export (CIF, CFR, FOB quotes).
 - Office: {OFFICE}
 - Phone / WhatsApp: {PHONE_DISPLAY} · Email: {EMAIL} · GSTIN {GSTIN} · IEC available on request

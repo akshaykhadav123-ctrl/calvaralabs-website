@@ -440,11 +440,11 @@ def build(B):
             (">Hydroxyapatite Brochure<", ">हाइड्रॉक्सीएपेटाइट ब्रोशर<"),
             ("All 4 grades and specs, plant photos, packing, export loading and CoA format.",
              "चारों ग्रेड और उनकी स्पेसिफ़िकेशन, प्लांट की तस्वीरें, पैकिंग, लोडिंग और CoA का फ़ॉर्मेट। ब्रोशर अंग्रेज़ी में है।"),
-            ("Micro and nano grades, full specification, how we make it, and how to start with a 250 g sample.",
-             "माइक्रो और नैनो ग्रेड, पूरी स्पेसिफ़िकेशन, बनाने का तरीका और 250 ग्राम के सैंपल से शुरुआत। ब्रोशर अंग्रेज़ी में है।"),
+            ("Micro and nano grades, full specification, testing, and how to start with a 250 g sample.",
+             "माइक्रो और नैनो ग्रेड, पूरी स्पेसिफ़िकेशन, जाँच और 250 ग्राम के सैंपल से शुरुआत। ब्रोशर अंग्रेज़ी में है।"),
             ("Download brochure (PDF)", "ब्रोशर डाउनलोड करें (PDF)"), (">View online<", ">ऑनलाइन देखें<"),
             ("View brochure", "ब्रोशर देखें"), ("Download PDF", "PDF डाउनलोड करें"),
-            ("10 pages · PDF", "10 पेज · PDF"), ("6 pages · PDF", "6 पेज · PDF"),
+            ("10 pages · PDF", "10 पेज · PDF"), ("5 pages · PDF", "5 पेज · PDF"),
             ('aria-label="View the Hydrated Lime Brochure online"', 'aria-label="हाइड्रेटेड लाइम ब्रोशर ऑनलाइन देखें"'),
             ('aria-label="View the Hydroxyapatite Brochure online"', 'aria-label="हाइड्रॉक्सीएपेटाइट ब्रोशर ऑनलाइन देखें"'),
             ('aria-label="Brochures"', 'aria-label="ब्रोशर"'),
@@ -479,7 +479,7 @@ def build(B):
         "mine": "<b>1 खदान</b>: चूना पत्थर खदान से निकलकर ट्रक से प्लांट तक आता है।",
         "kiln": "<b>2 भट्ठे</b>: रणसीगांव में हमारे भट्ठे चूना पत्थर को पकाकर क्विकलाइम बनाते हैं।",
         "hyd": "<b>3 हाइड्रेटर</b>: क्विकलाइम में नपा-तुला पानी मिलकर हाइड्रेटेड लाइम बनता है, फिर उसकी पिसाई और जाँच होती है।",
-        "cr": "<b>हाइड्रॉक्सीएपेटाइट रिएक्टर</b>: हमारे अपने चूने से बनता है।", "crl": "../hydroxyapatite/", "crt": "और पढ़ें",
+        "cr": "<b>हाइड्रॉक्सीएपेटाइट रिएक्टर</b>: हमारा दूसरा उत्पाद, हमारे अपने प्लांट में बनता है।", "crl": "../hydroxyapatite/", "crt": "और पढ़ें",
     }
     hero_copy = f'''<p class="eyebrow-plain">हाइड्रेटेड लाइम · जोधपुर, राजस्थान</p>
 <h1>आपकी ज़रूरत के ग्रेड का हाइड्रेटेड लाइम</h1>

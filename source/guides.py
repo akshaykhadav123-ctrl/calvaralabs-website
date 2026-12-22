@@ -347,9 +347,7 @@ GUIDES = [
 <tr><th scope="row">Other names</th><td>Hydroxylapatite, HAp, HA, calcium hydroxyapatite</td></tr>
 </tbody></table></div>"""),
             ("made", "How synthetic hydroxyapatite is made", """
-<p>Most commercial hydroxyapatite is made by wet precipitation: a calcium source reacts with phosphoric acid in water under controlled pH and temperature.</p>
-<p class="reaction"><span>10 Ca(OH)<sub>2</sub> + 6 H<sub>3</sub>PO<sub>4</sub></span> <span>→ Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub> + 18 H<sub>2</sub>O</span></p>
-<p>The pH, temperature, ageing time and drying decide the crystal size and purity. Too acidic and other calcium phosphates form; too little washing leaves salts behind. Phase purity is checked by X-ray diffraction (XRD). We make ours this way from our own purified calcium hydroxide and food-grade phosphoric acid: see the <a href="../../hydroxyapatite/#spec">specification</a>.</p>"""),
+<p>Commercial hydroxyapatite is made synthetically, by wet chemistry under tightly controlled conditions. The conditions decide the crystal size and purity, and phase purity is checked by X-ray diffraction (XRD). See our <a href="../../hydroxyapatite/#spec">specification</a> for what we test on every lot.</p>"""),
             ("uses", "Where it is used", """
 <ul>
 <li>Toothpaste and tooth powder, as a polishing and remineralising ingredient. See <a href="../hydroxyapatite-for-toothpaste/">hydroxyapatite for toothpaste</a>.</li>
@@ -377,7 +375,7 @@ GUIDES = [
         "min": 6,
         "sections": [
             ("what", "What hydroxyapatite is", """
-<p>Hydroxyapatite (HAP), Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>, is a calcium phosphate. Synthetic HAP for oral care is made by reacting a calcium source with phosphoric acid and controlling pH, temperature and ageing so the right crystal forms. In toothpaste it is used as a mild polishing agent and is studied as a remineralising ingredient, including as a fluoride-free option.</p>"""),
+<p>Hydroxyapatite (HAP), Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>, is a calcium phosphate. Synthetic HAP for oral care is made under tightly controlled conditions so the right crystal forms. In toothpaste it is used as a mild polishing agent and is studied as a remineralising ingredient, including as a fluoride-free option.</p>"""),
             ("specs", "Specifications to check", """
 <dl class="g-dl">
 <dt>Phase purity (XRD)</dt><dd>How much of the powder is actually hydroxyapatite and not other calcium phosphates such as β-TCP. Ask for an X-ray diffraction result.</dd>
@@ -391,10 +389,10 @@ GUIDES = [
 <p>Nano HAP is used for its small, enamel-like crystals. In the EU, nanomaterials in cosmetics face extra rules and must be labelled as nano. In June 2025 the EU Scientific Committee on Consumer Safety concluded that one specific type of nano HAP is safe in toothpaste up to 29.5 % and in mouthwash up to 10 %: rod-shaped particles within set length-to-width limits, without coating. Other nano types need their own assessment.</p>
 <p>Micro HAP avoids most nano questions and suits tooth powders, polishing and many toothpaste formulas. Which you need depends on your product claims and the markets you sell in, so check with your regulatory adviser.</p>"""),
             ("ours", "Our hydroxyapatite", """
-<p>We make synthetic, animal-free hydroxyapatite from our own purified calcium hydroxide and food-grade phosphoric acid. The micro grade (D50 3 to 8 µm) is available for samples now, and a rod-shaped nano grade is in development. See the <a href="../../hydroxyapatite/#spec">full specification</a>.</p>"""),
+<p>We make synthetic, animal-free hydroxyapatite in our own plant in Jodhpur. The micro grade (D50 3 to 8 µm) is available for samples now, and a rod-shaped nano grade is in development. See the <a href="../../hydroxyapatite/#spec">full specification</a>.</p>"""),
         ],
         "faq": [
-            ("Is synthetic hydroxyapatite vegan?", "Synthetic HAP made from mineral calcium and phosphoric acid uses no animal material. Ours is made this way."),
+            ("Is synthetic hydroxyapatite vegan?", "Synthetic HAP is made from mineral raw materials and uses no animal material. Ours is made this way."),
             ("Can hydroxyapatite replace fluoride?", "It is studied and sold as a fluoride-free remineralising ingredient. Whether a product can claim to replace fluoride depends on its own clinical evidence and the rules in your market."),
             ("What sample size can I get?", "We send 250 g of the micro grade with its Certificate of Analysis."),
         ],
