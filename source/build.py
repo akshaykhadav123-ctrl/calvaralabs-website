@@ -437,10 +437,6 @@ DOCUMENTS = [
      "what": f"Form GST REG-06, Government of India. GSTIN {GSTIN}, trade name Calvara Labs and Minerals, Jodhpur, Rajasthan. Issued 28 October 2026.",
      "meta": "1 page · PDF · 0.3 MB",
      "verify": ("Verify on the GST portal: Search Taxpayer › Search by GSTIN/UIN", "https://www.gst.gov.in/")},
-    {"title": "Importer-Exporter Code (IEC)", "file": "Calvara-IEC-Certificate.pdf", "thumb": "doc-iec",
-     "what": "Issued by the Directorate General of Foreign Trade, Government of India. IEC ETMPK7731R, firm name Calvara Labs and Minerals, Jodhpur. Issued 17 November 2026.",
-     "meta": "1 page · PDF · 0.1 MB",
-     "verify": ("Verify on the DGFT website: Services › View Any IEC Details", "https://dgft.gov.in")},
     {"title": "Udyam registration certificate (MSME)", "file": "Calvara-Udyam-Registration-Certificate.pdf", "thumb": "doc-udyam",
      "what": "Ministry of Micro, Small and Medium Enterprises, Government of India. UDYAM-RJ-22-0227773, Calvara Labs and Minerals, micro enterprise, manufacturing. "
              "Activities: manufacture of quicklime and slaked (hydrated) lime, and of cosmetics and toiletries. Registered 30 October 2026.",
@@ -461,6 +457,7 @@ DOCS_ON_REQUEST = [
     ("Technical data sheet (TDS)", "Specification for each hydrated lime grade and for hydroxyapatite.", "Hello Akshay, please send the TDS for ___."),
     ("Safety data sheet (SDS)", "Handling, storage and transport safety information.", "Hello Akshay, please send the SDS for hydrated lime."),
     ("Sample Certificate of Analysis", "The CoA format that ships with every lot, with measured values.", "Hello Akshay, please send a sample CoA for grade ___."),
+    ("Importer-Exporter Code (IEC)", "Our DGFT Importer-Exporter Code certificate, for export and customs paperwork.", "Hello Akshay, please send your IEC certificate."),
 ]
 
 
@@ -1525,7 +1522,7 @@ def path_tiles(root):
         ("indian-rupee", "Get a price", "Pick grade, packing and port. One message to Akshay.", "#quote"),
         ("factory", "How we make it", "From quicklime to a sealed bag, step by step.", "#process"),
         ("download", "Brochures (PDF)", "Hydrated lime and hydroxyapatite, free download.", "#brochure"),
-        ("microscope", "Lab reports and certificates", "Independent test reports, GST, IEC and Udyam.", href(root, "documents")),
+        ("microscope", "Lab reports and certificates", "Independent test reports, GST and Udyam certificates.", href(root, "documents")),
         ("ship", "Export and containers", "CIF, CFR, FOB, palletised loading, documents.", href(root, "export")),
         ("hexagon", "Hydroxyapatite", "Animal-free HAP for toothpaste and cosmetics.", href(root, "hydroxyapatite")),
         ("message-circle", "Talk to the engineer", "WhatsApp Akshay, usually a same-day reply.", WHATSAPP),
@@ -1778,7 +1775,7 @@ def documents():
 <p class="lede">Company and product documents your purchase or quality team may ask for. Download them here, or ask Akshay for anything not listed.</p>
 </div></section>
 <section class="section"><div class="wrap">
-<div class="section-head"><h2>Company registration</h2><p class="lede">Calvara Labs and Minerals is registered for GST, holds an Importer-Exporter Code for export, and is a registered MSME (Udyam).</p></div>
+<div class="section-head"><h2>Company registration</h2><p class="lede">Calvara Labs and Minerals is registered for GST and is a registered MSME (Udyam). We also hold an Importer-Exporter Code for export; the certificate is sent on request.</p></div>
 <div class="docs">{cards}</div>
 </div></section>
 <section class="section section-tint" id="lab-reports"><div class="wrap">
@@ -1793,7 +1790,7 @@ def documents():
 </div></section>
 {cta_band(root)}'''
     page("documents", root, "documents", "Company Documents: GST, IEC, Udyam, Lab Reports | Calvara",
-         f"Calvara Labs and Minerals company documents: GST registration (GSTIN {GSTIN}), Importer-Exporter Code (IEC ETMPK7731R), Udyam MSME registration and lab test reports.", body, og_image="og-documents.png")
+         f"Calvara Labs and Minerals company documents: GST registration (GSTIN {GSTIN}), Importer-Exporter Code (IEC), Udyam MSME registration and lab test reports.", body, og_image="og-documents.png")
 
 
 
@@ -2458,7 +2455,7 @@ def extras():
 - Hydroxyapatite: synthetic, animal-free, micro grade (D50 3 to 8 µm), made from the company's own calcium hydroxide.
 - Supplies across India and for export (CIF, CFR, FOB quotes).
 - Office: {OFFICE}
-- Phone / WhatsApp: {PHONE_DISPLAY} · Email: {EMAIL} · GSTIN {GSTIN} · IEC ETMPK7731R
+- Phone / WhatsApp: {PHONE_DISPLAY} · Email: {EMAIL} · GSTIN {GSTIN} · IEC available on request
 
 ## Pages
 - [Hydrated lime grades and specifications]({SITE}/hydrated-lime/)
