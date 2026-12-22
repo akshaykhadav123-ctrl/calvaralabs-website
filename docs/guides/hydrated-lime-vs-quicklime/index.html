@@ -124,7 +124,7 @@ var q=document.getElementById("wq-q").value.trim(),c=document.getElementById("wq
 var P=v("wq-p");var L=[T.hello+" "+P.charAt(0).toLowerCase()+P.slice(1)+"."];if(!hap)L.push(T.l_grade+": "+(g===T.unsure?T.advise:g));L.push(T.l_pack+": "+(hap?v("wq-h"):v("wq-k")));
 if(q)L.push(T.l_qty+": "+q);if(c)L.push(T.l_city+": "+c);L.push(T.tail);
 document.getElementById("wq-go").href="https://wa.me/919892727068?text="+encodeURIComponent(L.join("\n"))}
-d.addEventListener("input",build);d.addEventListener("change",build);build();
+var _rq=0;function later(){if(_rq)return;_rq=requestAnimationFrame(function(){_rq=0;build();});}d.addEventListener("input",later);d.addEventListener("change",later);build();
 b.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();d.showModal();d.classList.add("in")});
 function shut(){d.classList.remove("in");setTimeout(function(){d.close()},180)}
 d.querySelector(".waq-x").addEventListener("click",shut);
