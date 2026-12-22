@@ -1564,9 +1564,9 @@ def process_section(root):
     boxes = ";".join(",".join(str(v) for v in b[3]) for b in STORY_STEPS)
     n = len(STORY_STEPS)
     slides = "".join(
-        f'''<article class="sl" data-step="{i}" id="sl-{i}" role="tabpanel" aria-roledescription="slide" aria-label="Step {i} of {n}"{"" if i == 1 else " hidden"}>
+        f'''<div class="sl" data-step="{i}" id="sl-{i}" role="group" aria-roledescription="slide" aria-label="Step {i} of {n}"{"" if i == 1 else " hidden"}>
 <p class="sl-n">Step {i} of {n}</p><h3>{t}</h3><p>{d}</p>
-<p class="sl-why"><b>What it means for you</b>{w}</p></article>'''
+<p class="sl-why"><b>What it means for you</b>{w}</p></div>'''
         for i, (t, d, w, _b) in enumerate(STORY_STEPS, 1))
     segs = "".join(f'<button type="button" class="seg" role="tab" data-go="{i}" aria-controls="sl-{i}" aria-label="Step {i}: {t}"><span>{t}</span><i><b></b></i></button>'
                    for i, (t, *_r) in enumerate(STORY_STEPS, 1))
@@ -2116,12 +2116,7 @@ def hap():
 </tbody></table></div>
 </div></section>
 
-<section class="section"><div class="wrap split">
-<div class="prose"><h2>How we make it</h2>
-<ul><li>Our hydrated lime is purified to a clean calcium solution and filtered to 1 µm.</li>
-<li>Food-grade phosphoric acid is added at pH 9 to 10, and hydroxyapatite precipitates.</li>
-<li>The precipitate is aged and washed until the wash water is below 100 µS/cm.</li>
-<li>It is dried at 105 °C, milled and sieved to size.</li></ul></div>
+<section class="section"><div class="wrap">
 <div class="prose"><h2>The reaction</h2>
 <p class="reaction"><span>10 Ca(OH)<sub>2</sub> + 6 H<sub>3</sub>PO<sub>4</sub></span> <span>→ Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub> + 18 H<sub>2</sub>O</span></p>
 <p>Phase purity is confirmed by X-ray diffraction.</p></div>

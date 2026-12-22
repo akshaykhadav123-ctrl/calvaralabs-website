@@ -80,12 +80,7 @@ def build(B, hpage, crumbs, cta, quote, engineer):
 <div class="table-box"><table style="min-width:0"><caption>माइक्रो ग्रेड, लक्ष्य सीमाएँ</caption><tbody>{rows}</tbody></table></div>
 </div></section>
 
-<section class="section"><div class="wrap split">
-<div class="prose"><h2>हम इसे कैसे बनाते हैं</h2>
-<ul><li>हमारे हाइड्रेटेड लाइम को साफ़ कैल्शियम घोल में शुद्ध करके 1 µm तक छाना जाता है।</li>
-<li>pH 9 से 10 पर फ़ूड-ग्रेड फ़ॉस्फ़ोरिक एसिड मिलाया जाता है, और हाइड्रॉक्सीएपेटाइट बनकर नीचे बैठता है।</li>
-<li>इसे पकने दिया जाता है और तब तक धोया जाता है जब तक धोवन का पानी 100 µS/cm से कम न हो।</li>
-<li>फिर 105 °C पर सुखाकर पीसा और छाना जाता है।</li></ul></div>
+<section class="section"><div class="wrap">
 <div class="prose"><h2>रासायनिक अभिक्रिया</h2>
 <p class="reaction"><span>10 Ca(OH)<sub>2</sub> + 6 H<sub>3</sub>PO<sub>4</sub></span> <span>→ Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub> + 18 H<sub>2</sub>O</span></p>
 <p>फ़ेज़ की शुद्धता X-रे डिफ़्रैक्शन (XRD) से जाँची जाती है।</p></div>

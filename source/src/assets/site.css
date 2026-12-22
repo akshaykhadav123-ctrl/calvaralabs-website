@@ -1118,7 +1118,7 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .gtile{border:0;border-radius:8px;min-width:40px;height:30px;padding:0 8px;font-family:var(--display);font-weight:700;font-size:16px;color:#fff;cursor:pointer;transition:transform .15s}
 .gtile:hover{transform:translateY(-2px)}
 .gtile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.g92{background:#D9342D}.g90{background:#C46A12}.g85{background:#2F8A7E}.g80{background:#3F6FC2}
+.g92{background:#D9342D}.g90{background:#A65A0F}.g85{background:#25736A}.g80{background:#3F6FC2}
 .gtile.hop{animation:tileHop .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes tileHop{40%{transform:translateY(-7px) scale(1.08)}}
 .iso-tip{position:absolute;z-index:4;width:max-content;max-width:min(280px,82vw);background:var(--ink);color:#fff;border-radius:14px;padding:11px 14px;font-size:15px;line-height:1.45;transform:translate(-50%,calc(-100% - 14px));box-shadow:0 10px 24px -10px rgba(43,30,24,.5);animation:tipIn .25s ease-out}
