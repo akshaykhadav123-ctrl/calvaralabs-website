@@ -1964,9 +1964,9 @@ def lime():
 {crumbs(root, "Hydrated lime")}
 <div class="page-head-grid">
 <div class="prose" style="gap:18px">
-<h1>Hydrated lime powder (calcium hydroxide) in four grades</h1>
-<p class="lede">Calcium hydroxide, Ca(OH)<sub>2</sub>. Fine, dry, high-purity powder from the lime belt of Jodhpur, Rajasthan. Every lot is tested and labelled, and made to the grade you need.</p>
-<p class="aka">Also called slaked lime, lime powder or <span lang="hi">चूना</span> (chuna). We make it at our own plant and supply it across India and for export.</p>
+<h1>Hydrated lime, Ca(OH)<sub>2</sub>: calcium hydroxide manufacturer in Jodhpur</h1>
+<p class="lede">We manufacture calcium hydroxide, Ca(OH)<sub>2</sub>, at our own plant in Jodhpur, Rajasthan: fine, dry, high-purity hydrated lime powder in four grades, 80 to 92%. Every lot is tested and labelled, and made to the grade you need.</p>
+<p class="aka">Also called slaked lime, lime powder or <span lang="hi">चूना</span> (chuna). We supply it across India and for export.</p>
 <div class="btn-row"><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">Compare grades</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca(OH)<sub>2</sub></span><span class="meta">Calcium hydroxide · CAS 1305-62-0 · HSN 2522</span><span class="meta">Grades 92 · 90 · 85 · 80</span></div>
@@ -2028,8 +2028,8 @@ def lime():
 {guides_strip(root, ["hydrated-lime-grades-explained", "hydrated-lime-price-india", "lime-dosage-calculator"])}
 {cta_band(root, "Get a hydrated lime quote", "Send the grade, monthly quantity and delivery city or port. You hear back directly from our engineer.", product="hydrated lime")}
 '''
-    page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Powder (Calcium Hydroxide) 80–92% | Calvara",
-         "Hydrated lime powder in four grades, 80 to 92% Ca(OH)2, up to 98.5% through 200 mesh. Made in Jodhpur, Rajasthan; 25 to 40 kg or 900 kg bags; CoA with each lot.",
+    page("hydrated-lime", root, "hydrated-lime", "Hydrated Lime Ca(OH)2 Manufacturer in Jodhpur | Calvara",
+         "Calcium hydroxide, Ca(OH)2, made at our plant in Jodhpur, Rajasthan. Hydrated lime in 4 grades, 80 to 92%; 25 to 40 kg or 900 kg bags; CoA with each lot.",
          body, [faq_ld, product_ld("Hydrated lime (calcium hydroxide)", "Hydrated lime in four grades, 80 to 92% Ca(OH)2, made at our plant near Jodhpur, Rajasthan. Packed in 25, 30, 35 or 40 kg bags or 900 kg jumbo bags, with a Certificate of Analysis for every lot.",
                                    "hydrated-lime/", "Industrial chemicals", {"additionalProperty": [{"@type": "PropertyValue", "name": "CAS", "value": "1305-62-0"}, {"@type": "PropertyValue", "name": "HSN", "value": "2522"}, {"@type": "PropertyValue", "name": "Chemical formula", "value": "Ca(OH)2"}],
                                    "hasVariant": [{"@type": "Product", "name": f"Hydrated lime grade {g} ({kind})", "url": f"{SITE}/hydrated-lime/#spec", "additionalProperty": [
