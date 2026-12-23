@@ -1520,7 +1520,7 @@ def path_tiles(root):
     tiles = [
         ("ruler", "Grades and specs", "Compare 92, 90, 85 and 80: silica, moisture, fineness.", f"{href(root, 'hydrated-lime')}#spec"),
         ("indian-rupee", "Get a price", "Pick grade, packing and port. One message to Akshay.", "#quote"),
-        ("factory", "How we make it", "From quicklime to a sealed bag, step by step.", "#process"),
+        ("factory", "How we make it", "From quicklime to a sealed bag, step by step.", "hydrated-lime/#process"),
         ("download", "Brochures (PDF)", "Hydrated lime and hydroxyapatite, free download.", "#brochure"),
         ("microscope", "Lab reports and certificates", "Independent test reports, GST and Udyam certificates.", href(root, "documents")),
         ("ship", "Export and containers", "CIF, CFR, FOB, palletised loading, documents.", href(root, "export")),
@@ -1906,13 +1906,12 @@ def home():
 <section class="section" id="grades"><div class="wrap">
 <div class="section-head"><h2>Four grades, one plant</h2><p class="lede">Every grade ships with a Certificate of Analysis.</p></div>
 <div class="gcards">{cards}</div>
-<p class="more-link"><a href="{href(root, 'hydrated-lime')}">Full specification and data table</a> · <a href="{href(root, 'industries')}#picker">Which grade for my industry?</a></p>
+<p class="more-link"><a href="{href(root, 'hydrated-lime')}">Full specification and data table</a> · <a href="{href(root, 'industries')}#picker">Which grade for my industry?</a> · <a href="{href(root, 'hydrated-lime')}#process">See how it is made</a></p>
 </div></section>
 
-{process_section(root)}
 {motion_js}
 
-<section class="section" id="proof"><div class="wrap">
+<section class="section section-tint" id="proof"><div class="wrap">
 <div class="section-head"><h2>Tested before it leaves</h2><p class="lede">Every lot is tested in our plant lab. You get the results on a Certificate of Analysis, and we supply to the sample you approve.</p></div>
 <div class="proof">
 <div class="proof-photos">{lab_photos()}</div>
@@ -1961,7 +1960,7 @@ def lime():
 {crumbs(root, "Hydrated lime")}
 <div class="page-head-grid">
 <div class="prose" style="gap:18px">
-<h1>Hydrated lime, Ca(OH)<sub>2</sub>: calcium hydroxide manufacturer in Jodhpur</h1>
+<h1>Hydrated lime (calcium hydroxide) manufacturer in Jodhpur</h1>
 <p class="lede">We manufacture calcium hydroxide, Ca(OH)<sub>2</sub>, at our own plant in Jodhpur, Rajasthan: fine, dry, high-purity hydrated lime powder in four grades, 80 to 92%. Every lot is tested and labelled, and made to the grade you need.</p>
 <p class="aka">Also called slaked lime, lime powder or <span lang="hi">चूना</span> (chuna). We supply it across India and for export.</p>
 <div class="btn-row"><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">Compare grades</a></div>
@@ -1969,7 +1968,7 @@ def lime():
 <div class="mini-tile"><span class="formula">Ca(OH)<sub>2</sub></span><span class="meta">Calcium hydroxide · CAS 1305-62-0 · HSN 2522</span><span class="meta">Grades 92 · 90 · 85 · 80</span></div>
 </div>
 </div></section>
-{subnav([("spec", "Specs"), ("quote", "Price"), ("packing", "Packing"), ("industries", "Industries"), ("storage", "Storage"), ("faq", "Questions")])}
+{subnav([("spec", "Specs"), ("quote", "Price"), ("industries", "Industries"), ("process", "How it’s made"), ("packing", "Packing"), ("storage", "Storage"), ("faq", "Questions")])}
 
 <section class="section" id="spec"><div class="wrap">
 <div class="section-head"><h2>Typical specification by grade</h2><p class="lede">The grade number is the minimum Ca(OH)<sub>2</sub> content. Higher grades carry less silica and are finer.</p></div>
@@ -1990,7 +1989,8 @@ def lime():
 {grade_picker("../")}
 </div></section>
 
-<section class="section section-tint" id="packing"><div class="wrap">
+{process_section("../")}
+<section class="section" id="packing"><div class="wrap">
 <div class="section-head"><h2>Packed your way, delivered as agreed</h2><p class="lede">Fully sealed, laminated bags and a fixed, checked container-loading method keep your lime dry all the way to your plant, including on board ship.</p></div>
 {bags()}
 <div class="facts" style="margin-top:24px">
