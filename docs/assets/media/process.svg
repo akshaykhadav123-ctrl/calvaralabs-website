@@ -46,14 +46,14 @@
 
 <!-- 2 water tank -->
 <rect x="506" y="160" width="108" height="66" rx="10" fill="#FFFFFF" stroke="#13202E" stroke-width="3"/>
-<rect x="512" y="186" width="96" height="34" rx="6" fill="#4A90C2" opacity=".85">
+<rect x="512" y="186" width="96" height="34" rx="6" fill="#3E9A8E" opacity=".85">
   <animate attributeName="y" values="186;192;186" dur="6s" repeatCount="indefinite"/>
   <animate attributeName="height" values="34;28;34" dur="6s" repeatCount="indefinite"/>
 </rect>
 <path d="M560 226 L560 300 L430 300 L430 384" fill="none" stroke="#13202E" stroke-width="6" stroke-linejoin="round"/>
 <rect x="548" y="250" width="24" height="16" rx="3" fill="#13202E"/>
-<g><path d="M0 -6 C3 -1 5 2 5 4 a5 5 0 0 1 -10 0 c0 -2 2 -5 5 -10z" fill="#4A90C2"/><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#pc-p-water"/></animateMotion></g>
-<g><path d="M0 -6 C3 -1 5 2 5 4 a5 5 0 0 1 -10 0 c0 -2 2 -5 5 -10z" fill="#4A90C2"/><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath href="#pc-p-water"/></animateMotion></g>
+<g><path d="M0 -6 C3 -1 5 2 5 4 a5 5 0 0 1 -10 0 c0 -2 2 -5 5 -10z" fill="#3E9A8E"/><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#pc-p-water"/></animateMotion></g>
+<g><path d="M0 -6 C3 -1 5 2 5 4 a5 5 0 0 1 -10 0 c0 -2 2 -5 5 -10z" fill="#3E9A8E"/><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath href="#pc-p-water"/></animateMotion></g>
 <rect x="468" y="310" width="30" height="30" rx="7" fill="#D9342D"/><text x="483" y="334" class="pc-n" text-anchor="middle">2</text>
 <text x="506" y="332" class="pc-t" font-size="26">Measured water</text>
 

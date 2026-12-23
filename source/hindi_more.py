@@ -58,7 +58,7 @@ def build(B, hpage, crumbs, cta, quote, engineer):
 <div class="prose" style="gap:18px">
 <h1>हाइड्रॉक्सीएपेटाइट पाउडर, भारत में बना</h1>
 <p class="lede">हमारे अपने शुद्ध कैल्शियम से बना कृत्रिम, पशु-मुक्त हाइड्रॉक्सीएपेटाइट। टूथपेस्ट, टूथ पाउडर, टैबलेट, कॉस्मेटिक्स और रिसर्च के लिए माइक्रो ग्रेड के सैंपल अभी उपलब्ध हैं।</p>
-<div class="btn-row"><a class="btn btn-solid" href="{wa("नमस्ते अक्षय जी, कृपया हाइड्रॉक्सीएपेटाइट माइक्रो ग्रेड का 250 ग्राम सैंपल और CoA भेजें। उपयोग: ___")}">250 ग्राम सैंपल माँगें</a><a class="btn btn-line" href="#spec">स्पेसिफ़िकेशन देखें</a></div>
+<div class="btn-row"><a class="btn btn-wa" href="{wa("नमस्ते अक्षय जी, कृपया हाइड्रॉक्सीएपेटाइट माइक्रो ग्रेड का 250 ग्राम सैंपल और CoA भेजें। उपयोग: ___")}">250 ग्राम सैंपल माँगें</a><a class="btn btn-line" href="#spec">स्पेसिफ़िकेशन देखें</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></span><span class="meta">हाइड्रॉक्सीएपेटाइट (HAp) · CAS 1306-06-5</span><span class="meta">मोलर द्रव्यमान 1004.6 g/mol · Ca/P 1.67</span></div>
 </div>

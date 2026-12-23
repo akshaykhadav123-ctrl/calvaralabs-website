@@ -43,7 +43,7 @@ def ill_bag(kg):
         if i < 4:
             return f'<g transform="translate({170 + (i % 2) * 62} {30 + (i // 2) * 32})"><rect x="-28" y="-13" width="56" height="24" rx="12" fill="{c}" stroke="{INK}" stroke-width="1.5"/>{_t(0, 4, k, 12.5, 700, "#fff")}</g>'
         return f'<g transform="translate(201 98)"><rect x="-59" y="-13" width="118" height="24" rx="12" fill="{c}" stroke="{INK}" stroke-width="1.5"/>{_t(0, 4, k, 12.5, 700, "#fff")}</g>'
-    chips = "".join(chip(i, k, c) for i, (k, c) in enumerate(zip(kg, ("#D9342D", "#C46A12", "#2F8A7E", "#3F6FC2", "#13202E"))))
+    chips = "".join(chip(i, k, c) for i, (k, c) in enumerate(zip(kg, ("#D9342D", "#C46A12", "#2F8A7E", "#7B4B73", "#13202E"))))
     return (f'<svg viewBox="0 0 300 130" class="ill ill-bag"><defs><clipPath id="sk"><path d="M40 30Q40 22 50 22H100Q110 22 110 30V112H40Z"/></clipPath></defs>'
             f'<rect class="fill" x="40" y="22" width="70" height="90" fill="#F2EEE6" clip-path="url(#sk)"/>'
             f'<path d="M40 30Q40 22 50 22H100Q110 22 110 30V112H40Z" fill="none" stroke="{INK}" stroke-width="2"/>'

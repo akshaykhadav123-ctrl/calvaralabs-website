@@ -7,11 +7,11 @@ Written for Indian buyers: plain Hindi, keeping trade words people use every day
 UI = {"wa": "व्हाट्सऐप पर अक्षय से बात करें", "top": "ऊपर", "top_label": "पेज के ऊपर जाएँ", "quote": "भाव", "quote_label": "भाव के फ़ॉर्म पर जाएँ"}
 
 TICKER_HI = [
-    ("मुफ़्त 2027 कैलेंडर", "हिंदी और अंग्रेज़ी में, त्योहार, व्रत और बैंक छुट्टियों के साथ।", "hi/calendar", "देखें या डाउनलोड करें"),
     ("सैंपल उपलब्ध", "किसी भी ग्रेड का सैंपल, उसके सर्टिफ़िकेट ऑफ़ एनालिसिस (CoA) के साथ।", "hi/contact", "अभी माँगें"),
     ("तैयार स्टॉक", "चार ग्रेड, 80 से 92 % Ca(OH)₂, 25, 30, 35 या 40 किलो के बैग में।", "hi/hydrated-lime", "ग्रेड देखें"),
     ("डिलीवरी", "जोधपुर प्लांट से या आपकी साइट तक, पैलेट पर या बिना पैलेट।", "hi/contact", "भाव पूछें"),
     ("नया", "हाइड्रॉक्सीएपेटाइट माइक्रो ग्रेड: 250 ग्राम के सैंपल उपलब्ध।", "hi/hydroxyapatite", "जानें"),
+    ("मुफ़्त 2027 कैलेंडर", "हिंदी और अंग्रेज़ी में, त्योहार, व्रत और बैंक छुट्टियों के साथ।", "hi/calendar", "देखें या डाउनलोड करें"),
 ]
 TICKER_HI_EXTRA = ["900 किलो के जंबो बैग", "सीधे इंजीनियर से बात करें"]
 
@@ -211,7 +211,7 @@ def build(B):
             text="अपना उपयोग, महीने की मात्रा और जो ग्रेड आप सोच रहे हैं, बताइए। जवाब सीधे हमारे इंजीनियर से आएगा, सैंपल और उसके CoA के साथ।"):
         return f'''<section class="cta-band"><div class="wrap cta-grid">
 <div><h2>{title}</h2><p>{text}</p></div>
-<div class="btn-row"><a class="btn btn-red" href="{href(root, 'hi/contact')}">भाव पूछें</a><a class="btn btn-ghost-light" href="{B.WHATSAPP}">व्हाट्सऐप करें</a></div>
+<div class="btn-row"><a class="btn btn-red" href="{href(root, 'hi/contact')}">भाव पूछें</a><a class="btn btn-wa" href="{B.WHATSAPP}">व्हाट्सऐप करें</a></div>
 </div></section>'''
 
     def hpage(path, root, current, en_path, title, desc, body, noindex=False, head_extra="", extra_ld=None):
@@ -459,7 +459,7 @@ def build(B):
 <blockquote>“अपनी प्रक्रिया के बारे में बताइए। मैं सही ग्रेड सुझाऊँगा, और सैंपल भेजकर दिखाऊँगा कि वह काम करता है।”</blockquote>
 <p class="eng-name"><b>अक्षय खदाव</b><span>बी.टेक केमिकल इंजीनियरिंग, IIT&nbsp;बॉम्बे</span></p>
 <p>आप हमें लिखते हैं तो सीधे मुझसे बात होती है: केमिस्ट्री, ग्रेड और डिस्पैच, किसी कॉल सेंटर से नहीं।</p>
-<div class="btn-row"><a class="btn btn-red" href="{B.WHATSAPP}">अक्षय को व्हाट्सऐप करें</a><a class="btn btn-ghost-light" href="tel:{B.PHONE_TEL}">कॉल करें {B.PHONE_DISPLAY}</a></div>
+<div class="btn-row"><a class="btn btn-wa" href="{B.WHATSAPP}">अक्षय को व्हाट्सऐप करें</a><a class="btn btn-ghost-light" href="tel:{B.PHONE_TEL}">कॉल करें {B.PHONE_DISPLAY}</a></div>
 </div></div>'''
 
     def crumbs(root, name):
@@ -484,7 +484,7 @@ def build(B):
     hero_copy = f'''<p class="eyebrow-plain">हाइड्रेटेड लाइम · जोधपुर, राजस्थान</p>
 <h1>आपकी ज़रूरत के ग्रेड का हाइड्रेटेड लाइम</h1>
 <p class="lede">80 से 92 % Ca(OH)<sub>2</sub> तक चार ग्रेड, जोधपुर के रणसीगांव में हमारे अपने प्लांट में बने। हर लॉट की जाँच हमारी प्लांट लैब में होती है और उसके साथ सर्टिफ़िकेट ऑफ़ एनालिसिस (CoA) आता है।</p>
-<div class="btn-row"><a class="btn btn-solid" href="#quote">भाव पूछें</a><a class="btn btn-red" href="{B.brochure_href(root, 'lime')}" download>{lic("download")}ब्रोशर डाउनलोड करें</a></div>'''
+<div class="btn-row"><a class="btn btn-solid" href="#quote">भाव पूछें</a><a class="btn btn-line" href="{B.brochure_href(root, 'lime')}" download>{lic("download")}ब्रोशर डाउनलोड करें</a></div>'''
     body = f'''
 {B.iso_hero(hero_copy, ISO_TIPS_HI)}
 {B.marquee(["चार ग्रेड", "80 से 92 % Ca(OH)<sub>2</sub>", "हर लॉट की जाँच", "हर डिस्पैच के साथ CoA", "जोधपुर, राजस्थान में निर्मित", "पहले सैंपल, फिर ऑर्डर"], "lg", speed=55)}
@@ -534,7 +534,7 @@ def build(B):
 {crumbs(root, "हाइड्रेटेड लाइम")}
 <h1>हाइड्रेटेड लाइम के चार ग्रेड</h1>
 <p class="lede">कैल्शियम हाइड्रॉक्साइड, Ca(OH)<sub>2</sub>। जोधपुर, राजस्थान की चूना पट्टी से बना महीन, सूखा और उच्च शुद्धता वाला पाउडर। हर लॉट की जाँच होती है, उस पर लेबल लगता है और ग्रेड आपकी ज़रूरत के अनुसार बनता है।</p>
-<div class="btn-row"><a class="btn btn-red" href="{B.brochure_href(root, 'lime')}" download>{lic("download")}ब्रोशर डाउनलोड करें (PDF)</a><a class="btn btn-line" href="#spec">ग्रेड की तुलना करें</a></div>
+<div class="btn-row"><a class="btn btn-solid" href="{href(root, 'hi/contact')}">आज का भाव पूछें</a><a class="btn btn-line" href="{B.brochure_href(root, 'lime')}" download>{lic("download")}ब्रोशर डाउनलोड करें (PDF)</a><a class="btn btn-line" href="#spec">ग्रेड की तुलना करें</a></div>
 </div></section>
 {B.marquee([f"ग्रेड {g[0]}" for g in B.GRADES], "lg", speed=40)}
 
@@ -593,6 +593,7 @@ def build(B):
 <div class="prose" style="gap:14px;max-width:760px">
 <h1>चूने की बात करें</h1>
 <p class="lede">सैंपल, स्पेसिफ़िकेशन शीट या ग्रेड की सलाह माँगिए। जवाब सीधे एक इंजीनियर से मिलेगा।</p>
+{B.person_strip(True)}
 <div class="btn-row"><a class="btn btn-wa" href="{B.WHATSAPP}">व्हाट्सऐप {B.PHONE_DISPLAY}</a><a class="btn btn-line" href="{href(root, 'hi')}#quote">झटपट भाव</a></div>
 </div>
 </div></section>

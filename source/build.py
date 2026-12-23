@@ -10,6 +10,7 @@ drop them into src/photos/ with the names in PHOTOS and rebuild.
 import datetime, json, re, shutil, sys
 from pathlib import Path
 from urllib.parse import quote
+from html import escape as html_escape
 sys.path.insert(0, str(Path(__file__).parent / "tools"))
 from logo_parts import lockup, mark_svg
 
@@ -464,11 +465,11 @@ DOCS_ON_REQUEST = [
 # Announcement bar: edit this list to change the rotating messages (tag, text, link page, link label).
 # link page: a site page key ('', 'export', 'hydroxyapatite', ...) optionally with #anchor, or a full https:// URL.
 ANNOUNCEMENTS = [
-    ("Free 2027 calendar", "Hindi and English, with festivals, vrats and bank holidays.", "calendar", "View or download"),
     ("Samples available", "Samples of every grade, with their Certificate of Analysis.", "export#quote", "Ask now"),
     ("Export", "CIF and CFR quotes to your port, palletised or non-palletised.", "export#quote", "Get a price"),
     ("Ready stock", "Four grades, 80 to 92 % Ca(OH)₂, in 25, 30, 35 or 40 kg bags, palletised or non-palletised.", "hydrated-lime", "See grades"),
     ("New", "Hydroxyapatite micro grade: 250 g samples now open.", "hydroxyapatite#quote", "Request"),
+    ("Free 2027 calendar", "Hindi and English, with festivals, vrats and bank holidays.", "calendar", "View or download"),
 ]
 
 
@@ -568,7 +569,7 @@ def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us
     contact = href(root, 'contact') + (f"#product={quote(product)}" if product else "")
     return f'''<section class="cta-band"><div class="wrap cta-grid">
 <div><h2>{title}</h2><p>{text}</p></div>
-<div class="btn-row"><a class="btn btn-red" href="{contact}">Request a quote</a><a class="btn btn-ghost-light" href="{WHATSAPP}">WhatsApp us</a></div>
+<div class="btn-row"><a class="btn btn-red" href="{contact}">Request a quote</a><a class="btn btn-wa" href="{WHATSAPP}">WhatsApp us</a></div>
 </div></section>'''
 
 
@@ -922,6 +923,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 </main>
 {foot_html or footer(root)}
 <a class="wa-float" href="{WHATSAPP}" aria-label="{ui['wa']}">{lic("message-circle")}</a>
+{action_bar(root, lang, body)}
 {wa_helper(lang)}
 <script>
 (function(){{
@@ -1033,6 +1035,22 @@ def stats():
 </div>'''
 
 
+def action_bar(root, lang, body):
+    """phones only: Price, WhatsApp and Call in one slim bar (replaces the floating circle there)"""
+    hi = lang == "hi"
+    price = "#quote" if 'id="quote"' in body else (href(root, "hi/contact") if hi else href(root, "export") + "#quote")
+    t = ("भाव पूछें", "व्हाट्सऐप", "कॉल करें", "जल्दी संपर्क") if hi else ("Get price", "WhatsApp", "Call", "Quick contact")
+    return (f'<nav class="mbar" aria-label="{t[3]}"><a class="mb-p" href="{price}">{lic("indian-rupee")}{t[0]}</a>'
+            f'<a class="mb-w" href="{WHATSAPP}">{lic("message-circle")}{t[1]}</a><a class="mb-c" href="tel:{PHONE_TEL}">{lic("phone")}{t[2]}</a></nav>')
+
+
+def person_strip(hi=False):
+    img = photo("akshay")
+    t = (("अक्षय खदाव", "केमिकल इंजीनियर, IIT Bombay", "आमतौर पर उसी दिन जवाब। सोमवार से शनिवार, सुबह 10 से रात 8 बजे।") if hi else
+         ("You’ll be talking to Akshay Khadav", "Chemical engineer, IIT Bombay", "Usually replies the same day. Monday to Saturday, 10 am to 8 pm."))
+    return f'<div class="person"><img src="{img}" alt="Akshay Khadav" width="64" height="64"><p><b>{t[0]}</b><span>{t[1]}</span><span>{t[2]}</span></p></div>' if img else ""
+
+
 def engineer(root, short=False):
     img = photo("akshay")
     av = f'<img class="avatar" src="{img}" alt="Akshay Khadav" loading="lazy" width="84" height="84" style="padding:0">' if img else '<span class="avatar" aria-hidden="true">AK</span>'
@@ -1043,7 +1061,7 @@ def engineer(root, short=False):
 <p class="eng-cred">B.Tech Chemical Engineering, IIT Bombay</p>
 
 {more}
-<div class="btn-row"><a class="btn btn-red" href="{WHATSAPP}">WhatsApp Akshay</a><a class="btn btn-ghost-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
+<div class="btn-row"><a class="btn btn-wa" href="{WHATSAPP}">WhatsApp Akshay</a><a class="btn btn-ghost-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
 </div></div>'''
 
 
@@ -1115,14 +1133,54 @@ def common_props():
 </tbody></table></div>'''
 
 
+# Example results only: they show the format. Every view of the card says so. Never present them as a real lot.
+COA_EXAMPLE = {   # grade: Ca(OH)2, equivalent CaO (= Ca(OH)2 x 0.757), moisture, acid insoluble, passing 200 mesh
+    "92": ("92.8", "70.2", "0.5", "0.86", "99.1"),
+    "90": ("91.2", "69.0", "0.7", "2.10", "98.6"),
+    "85": ("86.4", "65.4", "1.1", "3.90", "96.3"),
+    "80": ("81.5", "61.7", "1.4", "6.60", "92.4"),
+}
+
+
 def coa_sample():
-    return '''<div class="coa"><div class="coa-head"><b>Certificate of Analysis, sample format</b><span>Calvara Labs &amp; Minerals · Hydrated lime · Grade 90 · Lot no. CLM/HL/____ · Packing date ____</span></div>
-<div style="overflow-x:auto"><table><thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th><th scope="col">Result</th></tr></thead><tbody>
-<tr><th scope="row">Ca(OH)<sub>2</sub> content</th><td class="num">≥ 90 %</td><td>______</td></tr>
-<tr><th scope="row">Moisture</th><td class="num">≤ 1.0 %</td><td>______</td></tr>
-<tr><th scope="row">Acid insoluble</th><td class="num">≤ 3 %</td><td>______</td></tr>
-<tr><th scope="row">Passing 200 mesh</th><td class="num">≥ 98 %</td><td>______</td></tr>
-</tbody></table></div></div>'''
+    """Example certificate: grade tabs on top, results roll to the chosen grade; cycles by itself while on screen."""
+    spec = {g: (f"≥ {ca}", cao, f"≤ {mo}", f"≤ {si}", f"≥ {me}") for g, _l, ca, cao, mo, si, me in GRADES}
+    rows = ("Ca(OH)<sub>2</sub> content", "Equivalent CaO", "Moisture", "Acid insoluble", "Passing 200 mesh")
+    first = GRADES[0][0]
+    tabs = "".join(f'<button type="button" role="tab" class="coa-t g{g}" data-g="{g}" aria-selected="{"true" if g == first else "false"}" aria-label="Grade {g}">{g}</button>' for g, *_ in GRADES)
+    body = "".join(f'<tr><th scope="row">{n}</th><td class="num coa-s">{spec[first][i]}</td><td class="num coa-r"><b>{COA_EXAMPLE[first][i]}</b> %{lic("check", "ic coa-ok")}</td></tr>' for i, n in enumerate(rows))
+    data = html_escape(json.dumps({g: {"s": spec[g], "r": COA_EXAMPLE[g]} for g in spec}, ensure_ascii=False))
+    return f'''<div class="coa coa-live" data-coa="{data}">
+<div class="coa-head"><div class="coa-hd"><b>Certificate of Analysis</b><em>Example</em></div><span>Hydrated lime · Grade <i class="coa-g">{first}</i></span></div>
+<div class="coa-bar"><div class="coa-tabs" role="tablist" aria-label="Choose a grade">{tabs}</div><button type="button" class="coa-p" aria-label="Pause">{lic("pause", "ic i-pause")}{lic("play", "ic i-play")}</button></div>
+<div class="coa-prog" aria-hidden="true"><i></i></div>
+<table><thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th><th scope="col">Result</th></tr></thead><tbody>{body}</tbody></table>
+<p class="coa-note">Example values, to show the format. Your lot ships with its own measured results.</p></div>
+<script>
+(function(){{
+  var c=document.querySelector('.coa-live'); if(!c) return;
+  var D=JSON.parse(c.dataset.coa), T=[].slice.call(c.querySelectorAll('.coa-t')), S=c.querySelectorAll('.coa-s'), R=c.querySelectorAll('.coa-r b'), bar=c.querySelector('.coa-prog i'), P=c.querySelector('.coa-p');
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, on=!still, seen=false, k=0, tm=0, raf=0;
+  function show(i){{ k=(i+T.length)%T.length; var g=T[k].dataset.g, d=D[g];
+    T.forEach(function(t,j){{ t.setAttribute('aria-selected', j===k); t.tabIndex=j===k?0:-1; }});
+    c.querySelector('.coa-g').textContent=g; c.style.setProperty('--gc', getComputedStyle(T[k]).getPropertyValue('--gc'));
+    [].forEach.call(S,function(e,j){{ e.textContent=d.s[j]; }});
+    var from=[].map.call(R,function(e){{ return parseFloat(e.textContent); }}), t0=performance.now(); cancelAnimationFrame(raf);
+    if(still){{ [].forEach.call(R,function(e,j){{ e.textContent=d.r[j]; }}); return; }}
+    c.classList.remove('hit');
+    (function f(n){{ var u=Math.min((n-t0)/600,1), z=1-Math.pow(1-u,3);
+      [].forEach.call(R,function(e,j){{ var q=(d.r[j].split('.')[1]||'').length; e.textContent=u<1?(from[j]+(parseFloat(d.r[j])-from[j])*z).toFixed(q):d.r[j]; }});
+      if(u<1) raf=requestAnimationFrame(f); else c.classList.add('hit'); }})(t0); }}
+  function run(){{ clearTimeout(tm); bar.style.animation='none'; if(!on||!seen||document.hidden) return; void bar.offsetWidth; bar.style.animation='coaBar 4.2s linear forwards'; tm=setTimeout(function(){{ show(k+1); run(); }},4200); }}
+  function set(v){{ on=v; c.classList.toggle('paused',!v); P.setAttribute('aria-label',v?'Pause':'Play'); run(); }}
+  T.forEach(function(t,i){{ t.addEventListener('click',function(){{ show(i); set(false); }});
+    t.addEventListener('keydown',function(e){{ var s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!s) return; e.preventDefault(); show(i+s); set(false); T[k].focus(); }}); }});
+  P.addEventListener('click',function(){{ set(!on); }});
+  document.addEventListener('visibilitychange',run);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){{ seen=e[0].isIntersecting; run(); }},{{threshold:.4}}).observe(c); else seen=true;
+  c.classList.add('hit'); set(on);
+}})();
+</script>'''
 
 
 def bags():
@@ -1268,7 +1326,7 @@ def wa_helper(lang="en"):
 <a class="waq-chat" href="{WHATSAPP}" target="_blank" rel="noopener">{t["chat"]}</a>
 </form></dialog>
 <script>
-(function(){{var d=document.getElementById("waq"),b=document.querySelector(".wa-float");if(!d||!b||!d.showModal)return;var T={js_t};
+(function(){{var d=document.getElementById("waq"),b=document.querySelector(".wa-float");if(!d||!b||!d.showModal)return;var mb=document.querySelector(".mb-w");if(mb)mb.addEventListener("click",function(e){{e.preventDefault();b.click();}});var T={js_t};
 function v(n){{var e=d.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}}
 function build(){{var hap=v("wq-p")===T.hap;d.querySelectorAll(".wq-lime").forEach(function(e){{e.hidden=hap}});d.querySelectorAll(".wq-hap").forEach(function(e){{e.hidden=!hap}});
 var q=document.getElementById("wq-q").value.trim(),c=document.getElementById("wq-c").value.trim(),g=v("wq-g");
@@ -1428,9 +1486,9 @@ HAP_ASKS = [
 ]
 
 
-def hap_asks_grid():
+def hap_asks_grid(short=False):  # short: leaves out what the quote form already asks
     cards = "".join(
-        ask_card(t, d, m) for t, d, m in HAP_ASKS)
+        ask_card(t, d, m) for t, d, m in HAP_ASKS if not short or t in ("TDS and test reports", "Packs and capacity", "Regulatory documents"))
     return f'<div class="asks">{cards}</div>'
 
 
@@ -1570,7 +1628,7 @@ def process_section(root):
     return f'''<section class="proc-show" id="process" aria-roledescription="carousel" aria-label="How we make your hydrated lime"><div class="wrap">
 <div class="section-head"><h2>How we make your hydrated lime</h2><p class="lede">Five steps inside our plant at Ransigaon, Jodhpur. The slides play on their own; pause them or step through at your own pace.</p></div>
 <div class="show" data-boxes="{boxes}">
-<figure class="show-fig"><div class="show-media">{svg}<div class="spot" aria-hidden="true"><i class="spot-win"></i></div></div></figure>
+<figure class="show-fig"><div class="show-media"><div class="show-zoom">{svg}<div class="spot" aria-hidden="true"><i class="spot-win"></i></div></div></div></figure>
 <div class="show-panel">
 <div class="segs" role="tablist" aria-label="Steps">{segs}</div>
 <div class="slides" aria-live="off">{slides}</div>
@@ -1591,7 +1649,12 @@ def process_section(root):
   var live=show.querySelector('.slides'), btn=show.querySelector('.sc-play'), lab=btn.querySelector('.sc-l');
   var N=slides.length, cur=1, t0=0, elapsed=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, user=!playing, seen=false, hover=false, raf=0;
   function place(n){{ var p=8, b=boxes[n-1];
-    win.style.left=((b[0]-p)/7.2)+'%'; win.style.top=((b[1]-p)/9)+'%'; win.style.width=((b[2]+2*p)/7.2)+'%'; win.style.height=((b[3]+2*p)/9)+'%'; win.classList.add('is-on'); }}
+    win.style.left=((b[0]-p)/7.2)+'%'; win.style.top=((b[1]-p)/9)+'%'; win.style.width=((b[2]+2*p)/7.2)+'%'; win.style.height=((b[3]+2*p)/9)+'%'; win.classList.add('is-on'); zoom(); }}
+  var zm=show.querySelector('.show-zoom'), mq=matchMedia('(max-width:860px)');
+  function zoom(){{ if(!mq.matches){{ zm.style.transform=''; return; }} var W=zm.parentNode.clientWidth, H=zm.parentNode.clientHeight, u=W/720, b=boxes[cur-1], s=Math.min(W/(b[2]*u),H/(b[3]*u))*.93;
+    var x=Math.min(0,Math.max(W-W*s,W/2-(b[0]+b[2]/2)*u*s)), y=Math.min(0,Math.max(H-900*u*s,H/2-(b[1]+b[3]/2)*u*s));
+    zm.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s.toFixed(3)+')'; }}
+  addEventListener('resize', zoom);
   function go(n, byUser){{ cur=(n-1+N)%N+1; elapsed=0; t0=performance.now();
     slides.forEach(function(s){{ var on=+s.dataset.step===cur; s.hidden=!on; if(on){{ s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); }} }});
     segs.forEach(function(g){{ var k=+g.dataset.go; g.classList.toggle('done', k<cur); g.classList.toggle('is-on', k===cur); g.setAttribute('aria-selected', k===cur); g.tabIndex=k===cur?0:-1; g.querySelector('b').style.transform=k<cur?'scaleX(1)':'scaleX(0)'; }});
@@ -1896,7 +1959,7 @@ def home():
     hero_copy = f'''<p class="eyebrow-plain">Hydrated lime · Jodhpur, Rajasthan</p>
 <h1>Hydrated lime manufacturer in Jodhpur, made to the grade you need.</h1>
 <p class="lede">Four grades from 80 to 92 % Ca(OH)<sub>2</sub>, made at our own plant in Ransigaon, Jodhpur. Every lot is tested in our plant lab and ships with a Certificate of Analysis.</p>
-<div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
+<div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-line" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
     short = {"92": "Water, chemicals, glass", "90": "Effluent, sugar, chemicals", "85": "ETPs, flue gas, mining", "80": "Construction, steel, farms"}
     cards = "".join(f'''<a class="gcard g{g}" href="{href(root, 'hydrated-lime')}#spec"><span class="gc-n">{g}</span><span class="gc-t"><b>{ca} Ca(OH)<sub>2</sub></b><span>{short[g]}</span></span></a>'''
                     for g, kind, ca, _cao, _m, ai, f in GRADES)
@@ -1963,7 +2026,7 @@ def lime():
 <h1>Hydrated lime (calcium hydroxide) manufacturer in Jodhpur</h1>
 <p class="lede">We manufacture calcium hydroxide, Ca(OH)<sub>2</sub>, at our own plant in Jodhpur, Rajasthan: fine, dry, high-purity hydrated lime powder in four grades, 80 to 92%. Every lot is tested and labelled, and made to the grade you need.</p>
 <p class="aka">Also called slaked lime, lime powder or <span lang="hi">चूना</span> (chuna). We supply it across India and for export.</p>
-<div class="btn-row"><a class="btn btn-red" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">Compare grades</a></div>
+<div class="btn-row"><a class="btn btn-solid" href="#quote">Get today’s price</a><a class="btn btn-line" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">Compare grades</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca(OH)<sub>2</sub></span><span class="meta">Calcium hydroxide · CAS 1305-62-0 · HSN 2522</span><span class="meta">Grades 92 · 90 · 85 · 80</span></div>
 </div>
@@ -2062,7 +2125,7 @@ def hap():
 <div class="prose" style="gap:18px">
 <h1>Hydroxyapatite powder, made in Jodhpur, India</h1>
 <p class="lede">Synthetic, animal-free hydroxyapatite made in our own plant in Jodhpur. Micro grade samples are available now for <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">toothpaste</a>, tooth powder, tablets, cosmetics and research.</p>
-<div class="btn-row"><a class="btn btn-solid" href="#quote">Ask for a 250 g sample</a><a class="btn btn-red" href="{brochure_href(root, 'hap')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">See the specification</a></div>
+<div class="btn-row"><a class="btn btn-solid" href="#quote">Ask for a 250 g sample</a><a class="btn btn-line" href="{brochure_href(root, 'hap')}" download>{lic("download")}Download brochure (PDF)</a><a class="btn btn-line" href="#spec">See the specification</a></div>
 </div>
 <div class="mini-tile"><span class="formula">Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></span><span class="meta">Hydroxyapatite (HAp) · CAS 1306-06-5</span><span class="meta">Molar mass 1004.6 g/mol · Ca/P 1.67</span></div>
 </div>
@@ -2072,7 +2135,7 @@ def hap():
 
 <section class="section" id="grades"><div class="wrap">
 <div class="section-head"><h2>Grades</h2></div>
-<div class="table-box"><table style="min-width:0">
+<div class="table-box fit"><table style="min-width:0">
 <thead><tr><th scope="col">Grade</th><th scope="col">Particle size</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><th scope="row">Micro</th><td class="num">D50 3 to 8 µm</td><td>Samples available now</td></tr>
 <tr><th scope="row">Nano</th><td class="num">20 to 100 nm, rod-shaped</td><td>In development, <a href="#nano">target specification</a></td></tr></tbody></table></div>
@@ -2102,7 +2165,7 @@ def hap():
 <p>Working to a different spec? Send it and we will develop to your numbers.</p>
 <div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, here is our nano hydroxyapatite specification: ___")}">Share your nano spec on WhatsApp</a></div>
 </div>
-<div class="table-box"><table class="spec-2col" style="min-width:0"><caption>Nano grade, target limits (in development)</caption><tbody>
+<details class="props fold"><summary>See the nano target limits</summary><div class="table-box"><table class="spec-2col" style="min-width:0"><caption>Nano grade, target limits (in development)</caption><tbody>
 <tr><th scope="row">Particle size</th><td class="num">20 to 100 nm</td></tr>
 <tr><th scope="row">Particle shape</th><td class="num">Rod-shaped preferred: 20 to 40 nm wide, 60 to 90 nm long</td></tr>
 <tr><th scope="row">Ca/P molar ratio</th><td class="num">1.65 to 1.68 (target 1.67)</td></tr>
@@ -2111,7 +2174,7 @@ def hap():
 <tr><th scope="row">Arsenic (As)</th><td class="num">below 0.5 ppm</td></tr>
 <tr><th scope="row">Cadmium (Cd)</th><td class="num">below 0.1 ppm</td></tr>
 <tr><th scope="row">Mercury (Hg)</th><td class="num">below 0.1 ppm</td></tr>
-</tbody></table></div>
+</tbody></table></div></details>
 </div></section>
 
 <section class="section section-tint" id="uses"><div class="wrap">
@@ -2136,8 +2199,8 @@ def hap():
 </div></section>
 
 <section class="section" id="send"><div class="wrap">
-<div class="section-head"><h2>What we can send you</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
-{hap_asks_grid()}
+<div class="section-head"><h2>Documents and capacity</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
+{hap_asks_grid(short=True)}
 </div></section>
 
 <section class="section section-tint" id="faq"><div class="wrap">
@@ -2227,6 +2290,7 @@ def contact():
 <div class="prose" style="gap:14px;max-width:760px">
 <h1>Let's talk lime</h1>
 <p class="lede">Ask for a sample, a specification sheet or a grade recommendation. You hear back directly from an engineer.</p>
+{person_strip()}
 <div class="btn-row"><a class="btn btn-wa" href="{WHATSAPP}">WhatsApp {PHONE_DISPLAY}</a><a class="btn btn-line" href="{href(root, 'export')}#quote">Quick price request</a></div>
 </div>
 </div></section>
@@ -2379,7 +2443,7 @@ def thanks():
     body = f'''<div class="wrap notice">
 <h1>Thank you, your enquiry is in</h1>
 <p class="lede">Akshay will reply by phone or email, usually within one working day. For anything urgent, message us on WhatsApp.</p>
-<div class="btn-row"><a class="btn btn-solid" href="{WHATSAPP}">WhatsApp us</a><a class="btn btn-line" href="{href(root, '')}">Back to home</a></div>
+<div class="btn-row"><a class="btn btn-wa" href="{WHATSAPP}">WhatsApp us</a><a class="btn btn-line" href="{href(root, '')}">Back to home</a></div>
 </div>'''
     page("thanks", root, "", "Thank you | Calvara Labs & Minerals", "Your enquiry has been sent to Calvara Labs & Minerals.", body, noindex=True)
 

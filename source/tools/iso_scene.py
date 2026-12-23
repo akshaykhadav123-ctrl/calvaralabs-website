@@ -216,7 +216,7 @@ def vehicle(kind, cls, A, B, off, hop="", sc=1.0):
     items = []
     for i, (x0, y0, x1, y1, z1, pal) in enumerate(ld):
         z0 = .72
-        it = jumbo(x0, y0, z0, x1, y1, z1, ("#3F6FC2", "#D9342D")[i]) if kind == "bags" else box(x0, y0, z0, x1, y1, z1, pal)
+        it = jumbo(x0, y0, z0, x1, y1, z1, ("#7B4B73", "#D9342D")[i]) if kind == "bags" else box(x0, y0, z0, x1, y1, z1, pal)
         items.append(f'<g class="ld" style="opacity:0">{local(it)}</g>')
     px, py = at(-1.0, .38, .72)
     o = [f'<g class="veh {cls}" data-kind="{kind}" data-ax="{A[0]:.1f}" data-ay="{A[1]:.1f}" data-bx="{B[0]:.1f}" data-by="{B[1]:.1f}" data-off="{off}" data-px="{px:.1f}" data-py="{py:.1f}" data-hop="{hop}" transform="translate({A[0]:.1f} {A[1]:.1f})">', f'<g transform="scale({sc})">']
@@ -235,7 +235,7 @@ def vehicle(kind, cls, A, B, off, hop="", sc=1.0):
     o.append('</g></g>')
     return "".join(o)
 
-def jumbo(x0, y0, z0, x1, y1, z1, strap="#3F6FC2"):
+def jumbo(x0, y0, z0, x1, y1, z1, strap="#7B4B73"):
     """jumbo (FIBC) bag: white block, slightly rounded top, four lifting loops and a coloured band"""
     o = box(x0, y0, z0, x1, y1, z1, "lime")
     h = z1 - z0
@@ -449,15 +449,6 @@ def chain_scene(lab):
     o.append(conveyor((8.15, 2.5, .5), (10.2, 2.05, 2.78)))
     # 5 our lab: hydroxyapatite reactor
     L = 15.7
-    # lime feed pipe along the back, from the hydrator to the lab, with flowing dots
-    q0, q1, q2, q3 = P(11.4, .2, 1.4), P(11.9, -.25, 1.4), P(L - .1, -.25, 1.4), P(L, -.25, 1.1)
-    pipe = f'M{q0[0]:.1f} {q0[1]:.1f}L{q1[0]:.1f} {q1[1]:.1f}L{q2[0]:.1f} {q2[1]:.1f}L{q3[0]:.1f} {q3[1]:.1f}'
-    for xx in (12.6, 13.8, 15.0):
-        u, v = P(xx, -.25, 1.4); _, w = P(xx, -.25, 0)
-        o.append(f'<path d="M{u:.1f} {v:.1f}V{w:.1f}" stroke="#7D8995" stroke-width="2"/>')
-    o.append(f'<path d="{pipe}" fill="none" stroke="#9AA6B2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>')
-    for i in range(5):
-        o.append(f'<circle r="2" fill="#fff"><animateMotion path="{pipe}" dur="3.2s" begin="{-i * .64:.2f}s" repeatCount="indefinite"/></circle>')
     _c = P(16.65, .45, 1.6); o.append(f'<g class="lab stn" data-st="lab" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["lab"]}">')
     o.append(box(L, -.6, 0, L + 1.9, 1.5, 1.6, ("#FFFFFF", "#E9EFF5", "#D3DDE7")))
     for k in range(4):
@@ -480,7 +471,7 @@ def chain_scene(lab):
     o.append(f'<polygon points="{pts((11.55,.42,.75),(11.95,.42,.75),(11.95,.42,1.2),(11.55,.42,1.2))}" fill="#3E8F85" opacity=".0"/>')
     # bag chute from the plant into the shed
     o.append(f'<polygon points="{pts((11.4,1.0,1.3),(11.9,1.0,1.0),(11.9,1.35,1.0),(11.4,1.35,1.3))}" fill="#8E9AA6"/>')
-    for (bx, by, st_) in ((11.9, .85, "#3F6FC2"), (12.6, .85, "#D9342D"), (11.9, 1.55, "#2F8A7E"), (12.6, 1.55, "#3F6FC2")):
+    for (bx, by, st_) in ((11.9, .85, "#7B4B73"), (12.6, .85, "#D9342D"), (11.9, 1.55, "#2F8A7E"), (12.6, 1.55, "#7B4B73")):
         o.append(jumbo(bx - .29, by - .29, .07, bx + .29, by + .29, .72, st_))
     o.append(jumbo(11.95 - .29, .85 - .29, .72, 11.95 + .29, .85 + .29, 1.3, "#D9342D"))
     for (px_, py_) in ((13.22, 2.22), (11.48, 2.22)):                         # roof posts
