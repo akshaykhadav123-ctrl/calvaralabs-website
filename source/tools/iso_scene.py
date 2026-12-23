@@ -420,7 +420,7 @@ def chain_scene(lab):
     o.append(f'<g class="smoke steam" transform="translate({sx:.1f} {sy:.1f})">' + ''.join(f'<circle class="puff p{i}" r="{5 + i * 1.6}" fill="#fff"/>' for i in range(3)) + '</g>')
     o.append('</g>')
     o.append(hopper(10.05, 2.38, 10.6, 2.92, .55, "dq"))
-    # 5 our lab: hydroxyapatite made from our own lime (forward integration)
+    # 5 our lab: hydroxyapatite reactor
     L = 15.7
     # lime feed pipe along the back, from the hydrator to the lab, with flowing dots
     q0, q1, q2, q3 = P(11.4, .2, 1.4), P(11.9, -.25, 1.4), P(L - .1, -.25, 1.4), P(L, -.25, 1.1)

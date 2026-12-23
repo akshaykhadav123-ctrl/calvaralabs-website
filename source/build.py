@@ -594,7 +594,7 @@ LOCAL_BUSINESS_LD = {
     "taxId": GSTIN,
     "description": "Manufacturer of hydrated lime (calcium hydroxide, CAS 1305-62-0, HSN 2522) and hydroxyapatite at its own plant in Ransigaon, Jodhpur, Rajasthan, India.",
     "foundingDate": "2026",
-    "slogan": "Hydrated lime and hydroxyapatite from our own calcium.",
+    "slogan": "Hydrated lime and hydroxyapatite, made in Jodhpur.",
 }
 if OFFICE_HOURS:
     # e.g. OFFICE_HOURS = (("Monday", "Friday", "09:30", "18:30"),)
@@ -1930,7 +1930,7 @@ def home():
 </div></section>
 
 <section class="section"><div class="wrap hap-band">
-<div class="prose"><h2>Also from our calcium: hydroxyapatite</h2><p>Synthetic, animal-free hydroxyapatite for toothpaste, tablets, cosmetics and labs. Micro grade samples are open now.</p>
+<div class="prose"><h2>Our second product: hydroxyapatite</h2><p>Synthetic, animal-free hydroxyapatite for toothpaste, tablets, cosmetics and labs. Micro grade samples are open now.</p>
 <div class="btn-row"><a class="btn btn-solid" href="{href(root, 'hydroxyapatite')}">Hydroxyapatite specification</a><a class="btn btn-line" href="{brochure_href(root, 'hap')}" download>{lic("download")}Brochure (PDF)</a></div></div>
 <div class="mini-tile"><span class="formula">Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub></span><span class="meta">CAS 1306-06-5 · Ca/P 1.67 · D50 3 to 8 µm</span></div>
 </div></section>
@@ -2171,7 +2171,7 @@ def about():
 <div class="prose">
 <h2>Who we are</h2>
 <p>Our hydrated lime comes in four grades, from 80 to 92 % Ca(OH)<sub>2</sub>, each with a published specification. You test a sample first, and we supply to the sample you approve.</p>
-<p>We also use our calcium to make finer chemicals, starting with <a href="{href(root, 'hydroxyapatite')}">hydroxyapatite</a>.</p>
+<p>We also make finer chemicals, starting with <a href="{href(root, 'hydroxyapatite')}">hydroxyapatite</a>.</p>
 <div class="addr"><b>Office</b><span class="muted">{OFFICE}</span></div>
 <div class="addr"><b>Works</b><span class="muted">{WORKS}. Plant visits welcome by appointment.</span></div>
 </div>
