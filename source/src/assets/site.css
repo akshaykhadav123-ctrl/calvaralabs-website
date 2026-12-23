@@ -1377,7 +1377,7 @@ html[lang="hi"] .mq-lg li:nth-child(even){-webkit-text-stroke:1px var(--ink)}
 .gc-num{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.05;font-variant-numeric:tabular-nums}
 .gc-out span:not(.gc-num){color:var(--ink-soft);font-size:15px}
 .g-calc .btn{justify-self:start}
-@media (max-width:980px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-layout{grid-template-columns:1fr;gap:28px}.g-side{position:static}.g-toc{display:none}.g-side{order:2}}
+@media (max-width:980px){.g-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.g-layout{grid-template-columns:minmax(0,1fr);gap:28px}.g-side{position:static}.g-toc{display:none}.g-side{order:2}}
 @media (max-width:640px){.g-grid{grid-template-columns:1fr}.g-dl{grid-template-columns:1fr}.g-dl dt{border-bottom:0;padding-bottom:0}.g-calc{grid-template-columns:1fr;padding:16px}}
 
 /* ---------- WhatsApp quote helper ---------- */
@@ -1610,12 +1610,14 @@ details.props > *:not(summary){margin:14px 18px}
 @media (max-width:760px){.fest{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.fest{grid-template-columns:1fr}}
 
-/* ===== v24: half the empty space between sections, sitewide ===== */
-.section,#process{padding-block:clamp(32px,3.1vw,44px)}
-.section-head{margin-bottom:clamp(18px,2vw,26px)}
-.page-head{padding-block:clamp(28px,3.4vw,48px)}
-.broch-band{padding-block:clamp(14px,1.8vw,24px) clamp(30px,3.4vw,48px)}
-
+/* ===== v24: one spacing value for every section edge, sitewide ===== */
+:root{--sec:clamp(26px,2.5vw,36px)}
+.section,#process,.broch-band{padding-block:var(--sec)}
+.broch-band::before{margin-bottom:calc(var(--sec) * .6)}
+.section-head{margin-bottom:clamp(16px,1.8vw,24px)}
+.page-head{padding-block:clamp(26px,3vw,42px)}
+.cta-band .wrap{padding-block:calc(var(--sec) * 1.15)}
+.foot-grid{padding-block:calc(var(--sec) * 1.15) 28px}
 /* ===== v25: page titles with room to breathe ===== */
 h1{font-size:clamp(31px,3.7vw,50px);line-height:1.16;letter-spacing:-.005em;text-wrap:balance}
 .page-head h1{max-width:none}
@@ -1627,3 +1629,5 @@ h1{font-size:clamp(31px,3.7vw,50px);line-height:1.16;letter-spacing:-.005em;text
   .hero-iso h1{font-size:clamp(32px,3vw,44px);max-width:none}
 }
 @media (max-width:860px){.page-head-grid{grid-template-columns:1fr}}
+.broch-band::before{content:none}
+.section>.wrap>:last-child,.section .prose>:last-child{margin-bottom:0}

@@ -2068,8 +2068,9 @@ def hap():
 </div>
 </div></section>
 {marquee(MQ_HAP, "lg", speed=60)}
+{subnav([("grades", "Grades"), ("pharma", "Pharma"), ("spec", "Specs"), ("nano", "Nano"), ("uses", "Uses"), ("start", "How to start"), ("quote", "Price"), ("send", "Documents"), ("faq", "Questions")])}
 
-<section class="section"><div class="wrap">
+<section class="section" id="grades"><div class="wrap">
 <div class="section-head"><h2>Grades</h2></div>
 <div class="table-box"><table style="min-width:0">
 <thead><tr><th scope="col">Grade</th><th scope="col">Particle size</th><th scope="col">Status</th></tr></thead>
@@ -2113,7 +2114,7 @@ def hap():
 </tbody></table></div>
 </div></section>
 
-<section class="section section-tint"><div class="wrap">
+<section class="section section-tint" id="uses"><div class="wrap">
 <div class="section-head"><h2>Applications</h2></div>
 <div class="uses">
 <div><span class="tag">Samples open</span><h3>Toothpaste</h3><p>Enamel-care and sensitivity toothpastes, often as a fluoride-free active.</p></div>
@@ -2125,7 +2126,7 @@ def hap():
 </div>
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section" id="start"><div class="wrap">
 <div class="section-head"><h2>How to start</h2><p class="lede">Packs of 1, 5 and 25 kg.</p></div>
 {buy_steps([("Share your spec", "Particle size, purity and limits your formulation needs."), ("250 g sample", "Samples available, with their Certificate of Analysis."), ("5 to 25 kg trial", "A trial lot to run in your process."), ("Regular supply", "Agreed specification, packing and schedule.")])}
 </div></section>
@@ -2134,12 +2135,12 @@ def hap():
 {quote_builder_hap(root)}
 </div></section>
 
-<section class="section"><div class="wrap">
+<section class="section" id="send"><div class="wrap">
 <div class="section-head"><h2>What we can send you</h2><p class="lede">Tap a card to ask Akshay on WhatsApp with the question already written.</p></div>
 {hap_asks_grid()}
 </div></section>
 
-<section class="section section-tint"><div class="wrap">
+<section class="section section-tint" id="faq"><div class="wrap">
 <div class="section-head"><h2>Questions buyers ask</h2></div>
 <div class="faq">{faqs}</div>
 </div></section>
