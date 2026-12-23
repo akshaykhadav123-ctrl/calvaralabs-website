@@ -81,7 +81,7 @@ def crystal(cx, cy, r=24, h=40):
     """hexagonal prism with pyramid tips (hydroxyapatite crystal), screen space"""
     top = [(cx + r * math.cos(math.radians(a)), cy - h / 2 + r * .45 * math.sin(math.radians(a))) for a in range(0, 360, 60)]
     bot = [(x, y + h) for x, y in top]
-    ap, bp = (cx, cy - h / 2 - r * 1.05), (cx, cy + h / 2 + r * .9)
+    ap, bp = (cx, cy - h / 2 - r * 1.05), (cx, cy + h / 2 + r * 1.3)
     def poly(p, fill): return f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in p)}" fill="{fill}"/>'
     o = []
     for i, f in ((0, "#6FC7BB"), (1, "#8FD8CE"), (2, "#B7E9E2")):
@@ -351,6 +351,34 @@ def truss(B, T, w=.42):
         o.append(f'<path d="M{p0[0]:.1f} {p0[1]:.1f}L{p1[0]:.1f} {p1[1]:.1f}" stroke="#F6F1E7" stroke-width="1.6"/>')
     return "".join(o)
 
+def conveyor(A, B, w=.46):
+    """inclined belt conveyor from A (tail, at the kiln) to B (head, over the hydrator roof), lumps riding up.
+    Interpolates on screen, because GAPS stretches the ground between the two stations."""
+    def mix(p, q, t): return (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+    def poly(ps, fill, extra=""): return f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in ps)}" fill="{fill}"{extra}/>'
+    f0, f1 = P(*A), P(*B)                                                  # front edge
+    b0, b1 = P(A[0], A[1] - w, A[2]), P(B[0], B[1] - w, B[2])               # back edge
+    g0, g1 = P(A[0], A[1], 0), P(B[0], B[1], 0)
+    h = 7.5
+    o = ['<g class="conveyor" style="pointer-events:none">']
+    for t in (.24, .52):                                                   # trestle legs with a brace
+        q, g = mix(f0, f1, t), mix(g0, g1, t)
+        for dx, top in ((-7, 0), (7, 0)):
+            o.append(f'<path d="M{q[0]:.1f} {q[1] + h:.1f}L{q[0] + dx:.1f} {g[1]:.1f}" stroke="#66727E" stroke-width="2.6" stroke-linecap="round"/>')
+        m = (q[1] + h + g[1]) / 2 + 4
+        o.append(f'<path d="M{q[0] - 4:.1f} {m:.1f}H{q[0] + 4:.1f}" stroke="#66727E" stroke-width="2"/>')
+    o.append(poly([f0, f1, (f1[0], f1[1] + h), (f0[0], f0[1] + h)], "#E8931A", ' stroke="#13202E" stroke-width="1.2" stroke-linejoin="round"'))
+    o.append(poly([f0, f1, b1, b0], "#3A4654", ' stroke="#13202E" stroke-width="1.2" stroke-linejoin="round"'))
+    for i in range(1, 12):                                                 # rollers on the side frame
+        q = mix(f0, f1, i / 12); o.append(f'<circle cx="{q[0]:.1f}" cy="{q[1] + h / 2:.1f}" r="1.5" fill="#FFF3D6"/>')
+    c0, c1 = mix(f0, b0, .5), mix(f1, b1, .5)
+    path = f'M{c0[0]:.1f} {c0[1]:.1f}L{c1[0]:.1f} {c1[1]:.1f}l3 13'
+    n, dur = 6, 5.4
+    for i in range(n):
+        o.append(f'<path d="M-5 2L-3.5 -4L2 -5.5L5.5 -1L4 3Z" fill="#FFFFFF" stroke="#8D8475" stroke-width="1" stroke-linejoin="round">'
+                 f'<animateMotion path="{path}" dur="{dur}s" begin="{-i * dur / n:.2f}s" repeatCount="indefinite"/></path>')
+    return "".join(o) + '</g>'
+
 def chain_scene(lab):
     """lab: dict with keys mine, kilns, hydrator, bagging, lab (station names)"""
     global OX, OY, GAPS
@@ -364,7 +392,7 @@ def chain_scene(lab):
     # road along the front
     o.append(f'<polygon points="{pts((2.4,2.95,0),(18.3,2.95,0),(18.3,3.75,0),(2.4,3.75,0))}" fill="#EBD3A6"/>')
     o.append(''.join(f'<polygon points="{pts((x,3.33,0),(x+.45,3.33,0),(x+.45,3.39,0),(x,3.39,0))}" fill="#fff" opacity=".8"/>' for x in [2.8 + i * 1.0 for i in range(15)]))
-    o.append(tree(4.1, -.3, 0, 1.3, .4) + tree(8.4, -.4, 0, 1.2, .38) + tree(18.0, 2.2, 0, 1.4, .42))
+    o.append(tree(4.1, -.3, 0, 1.3, .4) + tree(8.4, -.4, 0, 1.2, .38))
     # 1 mine: terraced limestone quarry with an excavator
     _c = P(1.3, 1.1, 1.0); o.append(f'<g class="mine stn" data-st="mine" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["mine"]}">')
     for k, (x1, y1) in enumerate(((3.0, 2.7), (2.4, 2.1), (1.8, 1.5), (1.2, .9))):
@@ -393,14 +421,6 @@ def chain_scene(lab):
     lift = f'M{b0[0]:.1f} {b0[1]:.1f}L{t0[0]:.1f} {t0[1]:.1f}'
     for i in range(3):
         o.append(f'<rect x="-4" y="-4" width="8" height="7" rx="1.5" fill="#EFEAE0" stroke="#A89C88" stroke-width=".8"><animateMotion path="{lift}" dur="3.6s" begin="{-i * 1.2:.1f}s" repeatCount="indefinite"/></rect>')
-    # quicklime chute from the foot of kiln 2 out over the road
-    o.append(f'<polygon points="{pts((7.42,1.7,1.0),(7.78,1.7,1.0),(7.78,3.0,.92),(7.42,3.0,.92))}" fill="#8E9AA6"/>')
-    o.append(f'<polygon points="{pts((7.42,3.0,.92),(7.78,3.0,.92),(7.78,3.0,.82),(7.42,3.0,.82))}" fill="#4C5762"/>')
-    for yy in (2.3, 2.85):
-        u, v = P(7.6, yy, .97); _, w_ = P(7.6, yy, 0)
-        o.append(f'<path d="M{u:.1f} {v:.1f}V{w_:.1f}" stroke="#66727E" stroke-width="2"/>')
-    cx_, cy_ = P(7.6, 3.05, .85)
-    o.append(f'<g class="pour" transform="translate({cx_:.1f} {cy_:.1f})">' + ''.join(f'<rect class="fl f{i}" x="-2.5" y="0" width="5" height="4.5" rx="1.2" fill="#fff" stroke="#BFC8D2" stroke-width=".6"/>' for i in range(3)) + '</g>')
     # aak bushes along the stone wall, as in the photo
     for xx, sc in ((4.75, 1.0), (5.3, .8), (6.55, .95), (8.35, .85)):
         o.append(aak(xx, 2.15, sc))
@@ -419,7 +439,14 @@ def chain_scene(lab):
     sx, sy = P(11.0, 1.8, 2.05)
     o.append(f'<g class="smoke steam" transform="translate({sx:.1f} {sy:.1f})">' + ''.join(f'<circle class="puff p{i}" r="{5 + i * 1.6}" fill="#fff"/>' for i in range(3)) + '</g>')
     o.append('</g>')
-    o.append(hopper(10.05, 2.38, 10.6, 2.92, .55, "dq"))
+    # quicklime: a short chute out of the foot of kiln 2 drops onto the belt, which climbs to a feed hopper on the hydrator roof
+    o.append(box(9.98, 1.56, 2.0, 10.62, 2.16, 2.34, "steel"))
+    hp = [P(9.98 + .32, y_, 2.36) for y_ in (1.86,)][0]
+    o.append(f'<ellipse cx="{hp[0]:.1f}" cy="{hp[1]:.1f}" rx="11" ry="5.6" fill="#2B3440"/>')
+    kx, ky = P(KB[0] + .42, KB[1] + .42, 1.42)                              # discharge door on the front of kiln 2
+    o.append(f'<path d="M{kx - 8:.1f} {ky + 4:.1f}V{ky - 6:.1f}A8 8 0 0 1 {kx + 8:.1f} {ky - 6:.1f}V{ky + 4:.1f}Z" fill="#6B4B33" stroke="#13202E" stroke-width="1.2"/><path d="M{kx - 4.5:.1f} {ky + 3:.1f}V{ky - 4:.1f}A4.5 4.5 0 0 1 {kx + 4.5:.1f} {ky - 4:.1f}V{ky + 3:.1f}Z" fill="#FF8A3D"/>')
+    o.append(f'<path d="M{kx - 8:.1f} {ky + 2:.1f}H{kx + 8:.1f}L{kx + 5:.1f} {ky + 25:.1f}H{kx - 7:.1f}Z" fill="#8E9AA6" stroke="#13202E" stroke-width="1.2" stroke-linejoin="round"/>')
+    o.append(conveyor((8.15, 2.5, .5), (10.2, 2.05, 2.78)))
     # 5 our lab: hydroxyapatite reactor
     L = 15.7
     # lime feed pipe along the back, from the hydrator to the lab, with flowing dots
@@ -441,7 +468,9 @@ def chain_scene(lab):
     fx, fy = P(L + .95, .45, 1.74)
     o.append(f'<g transform="translate({fx:.1f} {fy:.1f})"><path d="M-3.5 -18V-10L-11 3H11L3.5 -10V-18Z" fill="#fff" stroke="#13202E" stroke-width="1.7" stroke-linejoin="round"/><path d="M-7.8 -2H7.8L11 3H-11Z" fill="#7FD0C5"/><circle class="bub b0" cx="-2" cy="-4" r="1.6" fill="#fff"/><circle class="bub b1" cx="2.5" cy="-5" r="1.2" fill="#fff"/><circle class="bub b2" cx="0" cy="-3" r="1" fill="#fff"/></g>')
     o.append('</g>')
-    cx, cy = P(L + .95, .45, 3.9)
+    for xx, sc in ((L + .25, .8), (L + 1.6, .7)):                             # low bushes in front of the wall, drawn after it so nothing is cut
+        o.append(aak(xx, 1.72, sc))
+    cx, cy = P(L + .95, .45, 4.05)
     o.append(f'<g class="crystal-wrap stn" data-st="lab" tabindex="0" role="button" aria-label="Hydroxyapatite" transform="translate({cx:.1f} {cy:.1f})"><g class="crystal"><g class="crystal-tw">{crystal(0, 0, 18, 30)}</g></g></g>')
     # 4 packing: an open shed built onto the side of the hydrated lime plant, and a gantry crane
     _c = P(13.4, 1.9, .9); o.append(f'<g class="bagging stn" data-st="bagging" data-cx="{_c[0]:.1f}" data-cy="{_c[1]:.1f}" tabindex="0" role="button" aria-label="{lab["bagging"]}">')
@@ -486,7 +515,6 @@ def chain_scene(lab):
     # vehicles: a short film driven by the page script (load, drive, tip, return)
     R = lambda x: P(x, 3.35, 0)
     o.append(vehicle("stone", "v1", R(2.85), R(4.95), 0, "dh"))
-    o.append(vehicle("lime", "v2", R(8.0), R(11.15), 6, "dq"))
     o.append(vehicle("bags", "v3", R(14.0), R(20.5), 3, sc=1.35))
     B0 = P(14.0, 0, 0); ex_ = [P(15.0, 0, 0)[i] - B0[i] for i in (0, 1)]; ey_ = [P(14.0, 1, 0)[i] - B0[i] for i in (0, 1)]; ez_ = [P(14.0, 0, 1)[i] - B0[i] for i in (0, 1)]
     o.append(f'<g class="crane-move" data-b="{B0[0]:.2f},{B0[1]:.2f}" data-ex="{ex_[0]:.3f},{ex_[1]:.3f}" data-ey="{ey_[0]:.3f},{ey_[1]:.3f}" data-ez="{ez_[0]:.3f},{ez_[1]:.3f}" '
@@ -499,9 +527,9 @@ def chain_scene(lab):
     o.append('</g>')
     # station labels
     # comic sound effects, popped by the script at the right moments
-    hx, hy = P(4.2, 2.66, 1.4); qx, qy = P(10.3, 2.65, 1.5); vx, vy = P(3.4, 3.6, 1.6); zx, zy = P(17.2, 3.6, 1.4)
+    hx, hy = P(4.2, 2.66, 1.4); vx, vy = P(3.4, 3.6, 1.6); zx, zy = P(17.2, 3.6, 1.4)
     fxw = lab.get("fx", {"thud": "Thud!", "vroom": "Vroom!", "zoom": "Zoom!"})
-    o.append(burst(hx - 18, hy - 10, fxw["thud"], "fx-thud1") + burst(qx - 14, qy - 12, fxw["thud"], "fx-thud2") +
+    o.append(burst(hx - 18, hy - 10, fxw["thud"], "fx-thud1") +
              burst(vx, vy, fxw["vroom"], "fx-vroom") + burst(zx, zy, fxw["zoom"], "fx-zoom"))
     o.append(label(1.0, .6, 2.0, 1, lab["mine"], "l1", tilt=-2) + label(5.9, 1.6, 3.4, 2, lab["kilns"], "l2", tilt=2) +
              label(10.3, 1.0, 2.85, 3, lab["hydrator"], "l3", tilt=-2) + label(12.4, 2.38, 1.62, 4, lab["bagging"], "l4", tilt=2) +

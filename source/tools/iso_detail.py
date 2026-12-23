@@ -10,9 +10,10 @@ def _t(x, y, s, size=15, w=700, fill=INK, anchor="middle", cls=""):
 def ill_mine():
     layers = "".join(f'<rect x="40" y="{44 + i * 16}" width="150" height="16" fill="{c}" stroke="{INK}" stroke-width="1.5"/>'
                      for i, c in enumerate(("#F2EEE6", "#E4DDCF", "#D6CDBC", "#C8BDA9")))
-    chips = "".join(f'<rect class="chip c{i}" x="186" y="54" width="7" height="6" rx="1.5" fill="#EFEAE0" stroke="{INK}" stroke-width="1.2"/>' for i in range(3))
-    pick = (f'<g transform="translate(222 40)"><g class="pick"><path d="M0 0L-30 34" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/>'
-            f'<path d="M-14 -8Q4 -10 14 6L8 8Q2 -2 -12 0Z" fill="#8E9AA6" stroke="{INK}" stroke-width="1.5"/></g></g>')
+    chips = "".join(f'<rect class="chip c{i}" x="187" y="60" width="7" height="6" rx="1.5" fill="#EFEAE0" stroke="{INK}" stroke-width="1.2"/>' for i in range(3))
+    # pivot = the grip; the iron point sits at (-24,-44) and meets the rock face (x=190) at rotate(-25deg)
+    pick = (f'<g transform="translate(229 94)"><g class="pick"><path d="M0 2L0 -50" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/>'
+            f'<path d="M-24 -44Q-14 -59 0 -59Q14 -59 24 -44Q12 -51 0 -51Q-12 -51 -24 -44Z" fill="#8E9AA6" stroke="{INK}" stroke-width="1.5" stroke-linejoin="round"/></g></g>')
     return (f'<svg viewBox="0 0 300 130" class="ill ill-mine">{layers}{chips}{pick}'
             f'<g transform="translate(70 22)"><rect x="-30" y="-15" width="60" height="22" rx="5" fill="#FFF0A8" stroke="{INK}" stroke-width="1.6"/>{_t(0, 1, "CaCO₃", 14)}</g></svg>')
 
