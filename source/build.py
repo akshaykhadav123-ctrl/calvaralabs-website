@@ -284,13 +284,13 @@ GRADE_PICKER = [
     ("effluent-treatment", "Wastewater and effluent", "90", "85 where cost per tonne decides", "Match the influent, not the label"),
     ("flue-gas", "Flue-gas scrubbing", "85", "80 on cost-critical lines", "Cost, and dry lump-free bulk powder"),
     ("sugar", "Sugar", "90", "92 for high-clarity syrup", "Fast-mixing powder, season-long supply"),
-    ("chemicals", "Chemicals", "92", "", "Its purity becomes your product's"),
     ("ceramics-glass", "Ceramics and glass", "92", "90 where the batch allows", "Low impurities, even fineness"),
     ("construction", "Construction and soil", "80", "85 for AAC blocks and putty", "Price and availability"),
     ("steel", "Steel and non-ferrous", "80", "85 where slag chemistry is tighter", "Price and slag chemistry"),
     ("paper-leather", "Paper, leather and textile", "85", "80 for tannery limes", "Steady fine lime in a daily process"),
     ("agriculture", "Agriculture", "80", "85 for blends and sensitive crops", "Price and your soil report"),
     ("mining", "Mining and minerals", "85", "92 for tight circuits, 80 for mine water", "pH control with a clean composition"),
+    ("chemicals", "Chemicals", "92", "", "Its purity becomes your product's"),
 ]
 
 
@@ -310,13 +310,18 @@ def grade_picker(root, hi=None):
             f'<th scope="col">{h2}</th><th scope="col">{h3}</th><th scope="col">{h4}</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
+def ind_cards():
+    """cards on the industries page: water treatment is covered by effluent treatment; chemicals goes last"""
+    return [s for s in IND_ORDER if s not in ("water-treatment", "chemicals")] + ["chemicals"]
+
+
 def industry_index():
     root = "../"
     cards = ""
-    for s in IND_ORDER:
+    for s in ind_cards():
         c = IND_CONTENT[s]
         icon = lic(IND_ICON.get(c["name"], "factory"), "ic ind-ic")
-        cards += f'<a class="nextup-card" href="{href(root, "industries/" + s)}">{icon}<h3>{c["title"]}</h3><p>Start on grade {c["grade"]}; we confirm against your process with a sample and its CoA.</p><span class="go">Read the page</span></a>'
+        cards += f'<a class="nextup-card" href="{href(root, "industries/" + s)}">{icon}<h3>{c["title"]}</h3><p>Start on grade {c["grade"]}; we confirm it with a sample.</p><span class="go">Read the page</span></a>'
     body = f'''
 <section class="page-head"><div class="wrap">
 <nav class="crumbs" aria-label="You are here"><a href="{href(root, '')}">Home</a> / <span aria-current="page">Industries</span></nav>
@@ -384,8 +389,7 @@ IND_SLUG = {"Water and wastewater": "water-treatment", "Chemicals": "chemicals",
 
 
 def ask_card(t, d, m):
-    return (f'<article class="ask">{lic(ASK_ICON.get(t, "file-text"), "ic ask-ic")}<h3>{t}</h3><p>{d}</p>'
-            f'<a class="ask-cta" href="{wa(m)}">{lic("message-circle", "ic")}Ask Akshay on WhatsApp</a></article>')
+    return f'<a class="askrow" href="{wa(m)}"><span><b>{t}</b><small>{d}</small></span>{lic("message-circle", "ic")}</a>'
 
 
 # ---------- icons ----------
@@ -525,17 +529,21 @@ def header(root, current, alt=None):
 </div>'''
 
 
+def foot_compact(root, brand_html, links, wa_label, address):
+    """one short footer for both languages: brand, main pages, contact, one legal line"""
+    nav = "".join(f'<a href="{u}">{t}</a>' for t, u in links)
+    return f'''<footer class="site-foot"><div class="wrap ft">
+<div class="ft-top">{brand_html}<nav class="ft-nav" aria-label="Footer">{nav}</nav></div>
+<div class="ft-end"><p><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><a href="{WHATSAPP}">{wa_label}</a><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p class="ft-legal">© 2026 Calvara Labs &amp; Minerals · {address} · GSTIN {GSTIN}</p></div>
+</div></footer>'''
+
+
 def footer(root):
-    return f'''<footer class="site-foot">
-<div class="wrap foot-grid">
-<div>{brand(root, dark=True)}<p>Hydrated lime in four grades, made at our own plant in Ransigaon, Jodhpur.</p></div>
-<div><h2>Products</h2><ul><li><a href="{href(root, 'hydrated-lime')}">Hydrated lime grades</a></li><li><a href="{href(root, 'export')}">Prices &amp; export</a></li><li><a href="{brochure_href(root, 'lime')}" download>Hydrated lime brochure (PDF)</a></li><li><a href="{href(root, 'hydroxyapatite')}">Hydroxyapatite</a></li><li><a href="{brochure_href(root, 'hap')}" download>Hydroxyapatite brochure (PDF)</a></li></ul></div>
-<div><h2>Industries</h2><ul>{"".join(f'<li><a href="{href(root, "industries/" + s)}">{IND_CONTENT[s]["title"].replace("Hydrated lime for ", "").capitalize()}</a></li>' for s in IND_ORDER)}<li class="foot-all"><a href="{href(root, 'industries')}">All 11 industries</a></li></ul></div>
-<div><h2>Company</h2><ul><li><a href="{href(root, 'about')}">About &amp; quality</a></li><li><a href="{href(root, 'guides')}">Buyer guides</a></li><li><a href="{href(root, 'documents')}">Documents</a></li><li><a href="{href(root, 'calendar')}">2027 calendar (free PDF)</a></li><li><a href="{href(root, 'contact')}">Request a quote</a></li><li>Office: {OFFICE}</li></ul></div>
-<div><h2>Contact</h2><ul><li><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WHATSAPP}">WhatsApp us</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-</div>
-<div class="wrap foot-base">© 2026 Calvara Labs &amp; Minerals · GSTIN {GSTIN} · HSN 2522 · CAS 1305-62-0</div>
-</footer>'''
+    links = [("Hydrated lime", href(root, "hydrated-lime")), ("Hydroxyapatite", href(root, "hydroxyapatite")), ("Industries", href(root, "industries")),
+             ("Prices &amp; export", href(root, "export")), ("Guides", href(root, "guides")), ("Documents", href(root, "documents")),
+             ("About", href(root, "about")), ("2027 calendar", href(root, "calendar")), ("Contact", href(root, "contact"))]
+    return foot_compact(root, brand(root, dark=True), links, "WhatsApp", OFFICE)
 
 
 def guides_strip(root, slugs, title="Buyer guides"):
@@ -563,7 +571,7 @@ addEventListener('DOMContentLoaded',function(){{
 </script>'''
 
 
-def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us your use, monthly volume and the grade you have in mind. You hear back directly from our engineer, with a sample and its Certificate of Analysis.", product=""):
+def cta_band(root, title="Ask for a sample of the grade you want", text="Tell us your use, monthly volume and the grade you have in mind. Our engineer replies with a sample.", product=""):
     # product pre-selects the dropdown on the contact form via its ?product= reader
     # a #hash, not ?query: Google treats ?product= as a separate page and indexed it instead of /contact/
     contact = href(root, 'contact') + (f"#product={quote(product)}" if product else "")
@@ -851,6 +859,12 @@ def meta_desc(s, n=160):
 
 def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, lang="en", alt=None, head_html=None, foot_html=None, ui=None, og_image=None, head_extra=""):
 
+    if 'class="page-head-grid"' in body and '<div class="mini-tile">' in body:
+        n = path.count("industries/") and sum(map(ord, path)) % 4
+        key = {"hydrated-lime": "stock", "hi/hydrated-lime": "stock", "hydroxyapatite": "lab-hotplate", "hi/hydroxyapatite": "lab-hotplate"}.get(path) or ("warehouse", "jumbo", "hydrators", "smallbag")[n]
+        cap = {"stock": "Quicklime stock", "lab-hotplate": "Plant lab", "warehouse": "Packed stock", "jumbo": "Jumbo-bag line", "hydrators": "Hydrators", "smallbag": "Bag packing"}[key]
+        if lang == "hi": cap = {"stock": "क्विकलाइम स्टॉक", "lab-hotplate": "प्लांट लैब", "warehouse": "तैयार स्टॉक", "jumbo": "जंबो बैग लाइन", "hydrators": "हाइड्रेटर", "smallbag": "बैग पैकिंग"}[key]
+        body = re.sub(r'(<div class="mini-tile">.*?</div>)', lambda m: f'<div class="head-side">{m.group(1)}<figure><img src="{photo(key)}" alt="{cap}, {"रणसीगांव" if lang == "hi" else "Ransigaon plant"}" width="{img_size(key)[0]}" height="{img_size(key)[1]}" loading="lazy"><figcaption>{cap}, {"रणसीगांव" if lang == "hi" else "Ransigaon"}</figcaption></figure></div>', body, count=1, flags=re.S)
     canonical = SITE + "/" + (path + "/" if path and not path.endswith(".html") else "")
     ui = ui or {"wa": "Chat with Akshay on WhatsApp", "top": "Top", "top_label": "Back to top", "quote": "Quote", "quote_label": "Jump to the quote form"}
     if lang == "en" and alt is None and path in HI_ALT and HINDI_READY:
@@ -913,6 +927,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
 {head_extra}<link rel="preload" href="{root}assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{root}assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/site.css">
+<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"href_matches":"/*.pdf"}}}}]}},"eagerness":"moderate"}}]}}</script>
 <script type="application/ld+json">{json.dumps(ld if len(ld) > 1 else ld[0], ensure_ascii=False)}</script>
 {f"""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_BEACON_TOKEN}"}}'></script>""" if CF_BEACON_TOKEN else ""}
 </head>
@@ -924,6 +939,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
 {foot_html or footer(root)}
 <a class="wa-float" href="{WHATSAPP}" aria-label="{ui['wa']}">{lic("message-circle")}</a>
 {action_bar(root, lang, body)}
+{helpers_js(lang)}
 {wa_helper(lang)}
 <script>
 (function(){{
@@ -1035,6 +1051,34 @@ def stats():
 </div>'''
 
 
+def helpers_js(lang):
+    t = ({"sent": "WhatsApp खुल गया? बस भेजें दबाएँ।", "next": "अक्षय आमतौर पर उसी दिन जवाब देते हैं, सोमवार से शनिवार, सुबह 10 से रात 8 बजे।", "copy": "मैसेज कॉपी करें", "copied": "कॉपी हो गया"} if lang == "hi" else
+         {"sent": "WhatsApp open? Just press send there.", "next": "Akshay usually replies the same day, Monday to Saturday, 10 am to 8 pm. Nothing opened? Copy the message and send it any way you like.", "copy": "Copy message", "copied": "Copied"})
+    return """<script>
+(function(){
+  var T=__T__, K='calvara', d={}; try{ d=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){}
+  function save(){ try{ localStorage.setItem(K,JSON.stringify(d)); }catch(e){} }
+  var G=['92','90','85','80'], CITY=['qb-port','qbh-where','wq-c','f-where'], QTY=['qb-qty','wq-q','f-qty'];
+  function each(ids,f){ ids.forEach(function(i){ var e=document.getElementById(i); if(e) f(e); }); }
+  function fire(e){ e.dispatchEvent(new Event('change',{bubbles:true})); }
+  function setGrade(g,from){ if(G.indexOf(g)<0) return; d.g=g; save();
+    document.querySelectorAll('input[name=grade][value="'+g+'"],input[name=wq-g][value="'+g+'"]').forEach(function(e){ if(e!==from&&!e.checked){ e.checked=true; fire(e); } });
+    var s=document.getElementById('f-grade'); if(s&&s!==from) [].forEach.call(s.options,function(o){ if(o.text.indexOf(g)>-1&&s.value!==o.value) s.value=o.value; }); }
+  function fill(ids,v,from){ each(ids,function(e){ if(e!==from&&(!e.value||from)){ e.value=v; if(!from) e.dispatchEvent(new Event('input',{bubbles:true})); } }); }
+  if(d.g) setGrade(d.g); if(d.c) fill(CITY,d.c); if(d.q) fill(QTY,d.q);
+  var busy=false;
+  document.addEventListener('change',function(e){ if(busy) return; var t=e.target; if((t.name==='grade'||t.name==='wq-g')&&G.indexOf(t.value)>-1){ busy=true; setGrade(t.value,t); busy=false; }
+    if(CITY.indexOf(t.id)>-1){ d.c=t.value.trim(); save(); } if(QTY.indexOf(t.id)>-1&&t.id!=='qbh-qty'){ d.q=t.value.trim(); save(); } });
+  function copy(s,b){ var l=b.querySelector('span')||b, o=l.textContent; function ok(){ l.textContent=T.copied; b.classList.add('ok'); setTimeout(function(){ l.textContent=o; b.classList.remove('ok'); },1800); }
+    if(navigator.clipboard&&isSecureContext) navigator.clipboard.writeText(s).then(ok,function(){}); else { var a=document.createElement('textarea'); a.value=s; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); ok(); }catch(e){} a.remove(); } }
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-grade]'); if(g) setGrade(g.dataset.grade);
+    var c=e.target.closest('.copy-spec'); if(c){ var tb=document.querySelector('.spec-wide'); copy([].map.call(tb.rows,function(r){ return [].map.call(r.cells,function(x){ return x.textContent.replace(/[^!-~¡-￿]+/g,' ').trim(); }).join(String.fromCharCode(9)); }).join(String.fromCharCode(10)),c); }
+    var w=e.target.closest('#qb-wa,#qbh-wa'); if(w){ var f=w.closest('form'), n=f.querySelector('.qsent'); if(!n){ n=document.createElement('div'); n.className='qsent'; n.setAttribute('role','status'); n.innerHTML='<b></b><p></p><button type="button" class="btn btn-line"></button>'; n.children[0].textContent=T.sent; n.children[1].textContent=T.next; n.children[2].textContent=T.copy; n.children[2].addEventListener('click',function(){ copy(decodeURIComponent((w.href.split('text=')[1]||'')),n.children[2]); }); f.appendChild(n); } } });
+})();
+</script>""".replace("__T__", json.dumps(t, ensure_ascii=False))
+
+
 def action_bar(root, lang, body):
     """phones only: Price, WhatsApp and Call in one slim bar (replaces the floating circle there)"""
     hi = lang == "hi"
@@ -1063,6 +1107,68 @@ def engineer(root, short=False):
 {more}
 <div class="btn-row"><a class="btn btn-wa" href="{WHATSAPP}">WhatsApp Akshay</a><a class="btn btn-ghost-light" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></div>
 </div></div>'''
+
+
+FILM_HI = {"kiln": ("भट्टी", "चूना पत्थर यहाँ क्विकलाइम बनता है।"), "stock": ("कच्चा माल", "क्विकलाइम छत के नीचे रखा जाता है।"),
+           "hydrators": ("हाइड्रेटर", "नपे-तुले पानी से सूखा Ca(OH)<sub>2</sub> पाउडर बनता है।"), "classifier": ("क्लासिफ़ायर", "महीन पाउडर अलग, गिट्टी अलग।"),
+           "smallbag": ("बैग पैकिंग", "25, 30, 35 या 40 किलो के बैग।"), "jumbo": ("जंबो बैग", "900 किलो के बैग, डस्ट कलेक्टर के नीचे।"),
+           "warehouse": ("गोदाम", "छत के नीचे तैयार स्टॉक।")}
+
+
+def plant_film(root, hi=False):
+    """real plant photos as one wide strip you drag, swipe or step through; no autoplay"""
+    items = [(k, t, d) for k, t, d in PLANT_STEPS] + [("warehouse", "Warehouse", "Packed lots under cover, waiting for a truck.")]
+    li = ""
+    for k, t, d in items:
+        if hi: t, d = FILM_HI[k]
+        w, h = img_size(k)
+        li += f'<li><figure><img src="{photo(k)}" alt="{t}, {"रणसीगांव प्लांट" if hi else "Ransigaon plant"}" loading="lazy" width="{w}" height="{h}" draggable="false"><figcaption><b>{t}</b><span>{d}</span></figcaption></figure></li>'
+    t = (("हमारा प्लांट, जैसा है वैसा", "रणसीगांव, जोधपुर में हमारे प्लांट की असली तस्वीरें। भट्टी से गोदाम तक।", "पिछली तस्वीर", "अगली तस्वीर") if hi else
+         ("This is the plant", "Our own photos from Ransigaon, Jodhpur. Dusty, loud and working. Follow the lime from the kiln to the warehouse.", "Previous photo", "Next photo"))
+    return f'''<section class="film" id="plant" aria-label="{t[0]}"><div class="wrap film-top"><div><h2>{t[0]}</h2><p>{t[1]}</p></div>
+<div class="film-ctl"><button type="button" aria-label="{t[2]}" data-d="-1">{lic("chevron-left")}</button><button type="button" aria-label="{t[3]}" data-d="1">{lic("chevron-right")}</button></div></div>
+<ol class="film-in" tabindex="0">{li}</ol><div class="wrap"><div class="film-bar" aria-hidden="true"><i></i></div></div></section>
+<script>
+(function(){{
+  var s=document.querySelector('.film-in'); if(!s) return; var bar=document.querySelector('.film-bar i'), bs=document.querySelectorAll('.film-ctl button'), down=false, x0=0, l0=0;
+  function upd(){{ var m=s.scrollWidth-s.clientWidth, f=s.clientWidth/s.scrollWidth, p=m>0?s.scrollLeft/m:0; bar.style.width=(f*100)+'%'; bar.style.transform='translateX('+(p*(1/f-1)*100)+'%)'; bs[0].disabled=s.scrollLeft<4; bs[1].disabled=s.scrollLeft>m-4; }}
+  [].forEach.call(bs,function(b){{ b.addEventListener('click',function(){{ s.scrollBy({{left:b.dataset.d*(s.children[0].offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}}); }}); }});
+  s.addEventListener('pointerdown',function(e){{ if(e.pointerType!=='mouse') return; down=true; x0=e.clientX; l0=s.scrollLeft; s.classList.add('drag'); }});
+  addEventListener('pointermove',function(e){{ if(down) s.scrollLeft=l0-(e.clientX-x0); }});
+  addEventListener('pointerup',function(){{ if(down){{ down=false; s.classList.remove('drag'); }} }});
+  s.addEventListener('scroll',upd,{{passive:true}}); addEventListener('resize',upd); upd();
+}})();
+</script>'''
+
+
+def quote_compare():
+    """two quotes on a balance: price per tonne of useful Ca(OH)2. Numbers are the visitor's own; nothing about our price is implied."""
+    def side(k, name):
+        return (f'<fieldset class="qc-s"><legend>{name}</legend><div class="field"><label for="qc-p{k}"><span>Delivered price, ₹ per tonne</span></label><input id="qc-p{k}" type="text" inputmode="decimal" autocomplete="off"></div>'
+                f'<div class="field"><label for="qc-g{k}"><span>Ca(OH)<sub>2</sub> on its certificate, %</span></label><input id="qc-g{k}" type="text" inputmode="decimal" autocomplete="off"></div><p class="qc-r" id="qc-r{k}"></p></fieldset>')
+    return f'''<div class="qc" id="qc">{side("a", "Quote A")}
+<div class="qc-m"><svg viewBox="0 0 220 150" aria-hidden="true"><path d="M110 34V132M78 138H142" class="qc-post"/><g class="qc-beam"><path d="M30 34H190" class="qc-bar"/><circle cx="110" cy="34" r="6" class="qc-hub"/>
+<g class="qc-pan" style="transform-origin:30px 34px"><path d="M30 34L10 82M30 34L50 82" class="qc-str"/><path d="M6 82H54Q50 98 30 98Q10 98 6 82Z" class="qc-dish"/><path d="M17 82L20 58H40L43 82Z" class="qc-bag"/><text x="30" y="76">A</text></g>
+<g class="qc-pan" style="transform-origin:190px 34px"><path d="M190 34L170 82M190 34L210 82" class="qc-str"/><path d="M166 82H214Q210 98 190 98Q170 98 166 82Z" class="qc-dish"/><path d="M177 82L180 58H200L203 82Z" class="qc-bag"/><text x="190" y="76">B</text></g></g></svg>
+<p class="qc-v" aria-live="polite">Type in two quotes. The heavier side costs you more for the same work.</p><button type="button" class="qc-ex">Try it with made-up numbers</button></div>
+{side("b", "Quote B")}</div>
+<script>
+(function(){{
+  var q=document.getElementById('qc'); if(!q) return; var $=function(i){{ return document.getElementById(i); }}, V=q.querySelector('.qc-v'), start=V.textContent, inr=new Intl.NumberFormat('en-IN',{{maximumFractionDigits:0}});
+  function num(i){{ return parseFloat($(i).value.replace(/[^0-9.]/g,'')); }}
+  function tilt(a){{ q.style.setProperty('--tilt',a+'deg'); }}
+  function calc(){{ var u={{}}, bad=false;
+    ['a','b'].forEach(function(k){{ var p=num('qc-p'+k), g=num('qc-g'+k); u[k]=p>0&&g>0&&g<=100?p/(g/100):0; if(g>100) bad=true; $('qc-r'+k).innerHTML=u[k]?'<b>₹'+inr.format(u[k])+'</b> per tonne of Ca(OH)<sub>2</sub>':''; }});
+    q.classList.remove('wa','wb'); if(!u.a||!u.b){{ tilt(0); V.textContent=bad?'Ca(OH)₂ can’t be more than 100 %.':start; return; }}
+    var hi=Math.max(u.a,u.b), lo=Math.min(u.a,u.b), d=(hi-lo)/hi*100, w=u.a<u.b?'A':'B', l=w==='A'?'B':'A';
+    if(d<.5){{ tilt(0); V.textContent='Level. Both cost about the same for the work they do.'; return; }}
+    tilt((u.a>u.b?-1:1)*Math.min(4+d*.9,16)); q.classList.add(w==='A'?'wa':'wb');
+    var lowTicket=num('qc-p'+w.toLowerCase())<=num('qc-p'+l.toLowerCase());
+    V.innerHTML='<b>Quote '+w+' is '+d.toFixed(1)+' % cheaper</b> for the same work'+(lowTicket?'.':', even though its price per tonne is higher.'); }}
+  q.addEventListener('input',calc);
+  q.querySelector('.qc-ex').addEventListener('click',function(){{ $('qc-pa').value='10,000'; $('qc-ga').value='80'; $('qc-pb').value='11,000'; $('qc-gb').value='92'; calc(); }});
+}})();
+</script>'''
 
 
 def plant_rail():
@@ -1155,6 +1261,7 @@ def coa_sample():
 <div class="coa-bar"><div class="coa-tabs" role="tablist" aria-label="Choose a grade">{tabs}</div><button type="button" class="coa-p" aria-label="Pause">{lic("pause", "ic i-pause")}{lic("play", "ic i-play")}</button></div>
 <div class="coa-prog" aria-hidden="true"><i></i></div>
 <table><thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th><th scope="col">Result</th></tr></thead><tbody>{body}</tbody></table>
+<a class="coa-ask" data-far="../export/#quote" data-grade="{first}" href="#quote">Ask for grade <i class="coa-g">{first}</i></a>
 <p class="coa-note">Example values, to show the format. Your lot ships with its own measured results.</p></div>
 <script>
 (function(){{
@@ -1163,7 +1270,7 @@ def coa_sample():
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches, on=!still, seen=false, k=0, tm=0, raf=0;
   function show(i){{ k=(i+T.length)%T.length; var g=T[k].dataset.g, d=D[g];
     T.forEach(function(t,j){{ t.setAttribute('aria-selected', j===k); t.tabIndex=j===k?0:-1; }});
-    c.querySelector('.coa-g').textContent=g; c.style.setProperty('--gc', getComputedStyle(T[k]).getPropertyValue('--gc'));
+    [].forEach.call(c.querySelectorAll('.coa-g'),function(e){{ e.textContent=g; }}); var ak=c.querySelector('.coa-ask'); ak.dataset.grade=g; ak.setAttribute('href', document.getElementById('quote')?'#quote':ak.getAttribute('data-far')); c.style.setProperty('--gc', getComputedStyle(T[k]).getPropertyValue('--gc'));
     [].forEach.call(S,function(e,j){{ e.textContent=d.s[j]; }});
     var from=[].map.call(R,function(e){{ return parseFloat(e.textContent); }}), t0=performance.now(); cancelAnimationFrame(raf);
     if(still){{ [].forEach.call(R,function(e,j){{ e.textContent=d.r[j]; }}); return; }}
@@ -1788,7 +1895,7 @@ def author_page():
 <p class="lede">Chemical engineer (B.Tech, IIT Bombay). Leads Calvara Labs &amp; Minerals, which makes hydrated lime and hydroxyapatite at its plant in Ransigaon, Jodhpur, Rajasthan.</p>
 </div>
 </div></section>
-<section class="section"><div class="wrap split">
+<section class="section"><div class="wrap split stretch">
 <div class="prose">
 <h2>What he works on</h2>
 <ul>
@@ -1797,11 +1904,14 @@ def author_page():
 <li>Matching lime grades to water treatment, sugar, chemical, steel and construction processes</li>
 <li>Synthesis of hydroxyapatite</li>
 </ul>
+<img class="fill-img" src="{photo("lab-titration")}" alt="Titration in the plant lab" loading="lazy" width="494" height="431">
+</div>
+<div class="prose">
 <h2>Guides he has written</h2>
 <ul>{gl}</ul>
 </div>
-{engineer(root)}
 </div></section>
+<section class="section section-tint"><div class="wrap">{engineer(root)}</div></section>
 {cta_band(root)}'''
     ld = {"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": AUTHOR_LD, "url": f"{SITE}/about/akshay-khadav/"}
     page("about/akshay-khadav", root, "about", "Akshay Khadav, Chemical Engineer (IIT Bombay) | Calvara Labs",
@@ -1955,13 +2065,12 @@ def calendar_page():
 import hindi  # noqa: E402  (Hindi pages; uses the helpers above)
 def home():
     root = ""
-    motion_js = motion_section(root).split("</section>", 1)[1]  # reuse the play/pause script only
     hero_copy = f'''<p class="eyebrow-plain">Hydrated lime · Jodhpur, Rajasthan</p>
 <h1>Hydrated lime manufacturer in Jodhpur, made to the grade you need.</h1>
 <p class="lede">Four grades from 80 to 92 % Ca(OH)<sub>2</sub>, made at our own plant in Ransigaon, Jodhpur. Every lot is tested in our plant lab and ships with a Certificate of Analysis.</p>
 <div class="btn-row"><a class="btn btn-solid" href="#quote">Get a price</a><a class="btn btn-line" href="{brochure_href(root, 'lime')}" download>{lic("download")}Download brochure</a></div>'''
     short = {"92": "Water, chemicals, glass", "90": "Effluent, sugar, chemicals", "85": "ETPs, flue gas, mining", "80": "Construction, steel, farms"}
-    cards = "".join(f'''<a class="gcard g{g}" href="{href(root, 'hydrated-lime')}#spec"><span class="gc-n">{g}</span><span class="gc-t"><b>{ca} Ca(OH)<sub>2</sub></b><span>{short[g]}</span></span></a>'''
+    cards = "".join(f'''<a class="gcard g{g}" data-grade="{g}" href="{href(root, 'hydrated-lime')}#spec"><span class="gc-n">{g}</span><span class="gc-t"><b>{ca} Ca(OH)<sub>2</sub></b><span>{short[g]}</span></span></a>'''
                     for g, kind, ca, _cao, _m, ai, f in GRADES)
     body = f'''
 {iso_hero(hero_copy, ISO_TIPS_EN)}
@@ -1972,12 +2081,12 @@ def home():
 <p class="more-link"><a href="{href(root, 'hydrated-lime')}">Full specification and data table</a> · <a href="{href(root, 'industries')}#picker">Which grade for my industry?</a> · <a href="{href(root, 'hydrated-lime')}#process">See how it is made</a></p>
 </div></section>
 
-{motion_js}
+{plant_film(root)}
 
 <section class="section section-tint" id="proof"><div class="wrap">
 <div class="section-head"><h2>Tested before it leaves</h2><p class="lede">Every lot is tested in our plant lab. You get the results on a Certificate of Analysis, and we supply to the sample you approve.</p></div>
 <div class="proof">
-<div class="proof-photos">{lab_photos()}</div>
+<div class="proof-photos collage">{lab_photos()}</div>
 <div class="proof-coa">{coa_sample()}<p class="more-link"><a href="{href(root, 'about')}">See the plant and the lab</a> · <a href="{href(root, 'documents')}">Registrations and lab reports</a></p></div>
 </div>
 </div></section>
@@ -2031,12 +2140,13 @@ def lime():
 <div class="mini-tile"><span class="formula">Ca(OH)<sub>2</sub></span><span class="meta">Calcium hydroxide · CAS 1305-62-0 · HSN 2522</span><span class="meta">Grades 92 · 90 · 85 · 80</span></div>
 </div>
 </div></section>
-{subnav([("spec", "Specs"), ("quote", "Price"), ("industries", "Industries"), ("process", "How it’s made"), ("packing", "Packing"), ("storage", "Storage"), ("faq", "Questions")])}
+{subnav([("spec", "Specs"), ("quote", "Price"), ("compare", "Compare quotes"), ("industries", "Industries"), ("process", "How it’s made"), ("packing", "Packing"), ("storage", "Storage"), ("faq", "Questions")])}
 
 <section class="section" id="spec"><div class="wrap">
 <div class="section-head"><h2>Typical specification by grade</h2><p class="lede">The grade number is the minimum Ca(OH)<sub>2</sub> content. Higher grades carry less silica and are finer.</p></div>
 {spec_table()}
 <details class="props"><summary>Properties every grade shares</summary>{common_props()}</details>
+<p class="copyline"><button type="button" class="copy-spec">{lic("clipboard-check")}<span>Copy this table</span></button> <span>Pastes into Excel, email or WhatsApp.</span></p>
 <p class="table-note">Typical, indicative values. Final specifications are confirmed against an agreed sample and the Certificate of Analysis for each lot.</p>
 </div></section>
 
@@ -2047,7 +2157,12 @@ def lime():
 
 
 
-<section class="section" id="industries"><div class="wrap">
+<section class="section" id="compare"><div class="wrap">
+<div class="section-head"><h2>Is the cheaper quote really cheaper?</h2><p class="lede">You pay for the whole tonne but only the Ca(OH)<sub>2</sub> does the work. Put any two suppliers on the scale, ours included.</p></div>
+{quote_compare()}
+</div></section>
+
+<section class="section section-tint" id="industries"><div class="wrap">
 <div class="section-head"><h2>Find your grade by industry</h2><p class="lede">Start on the grade shown, then step up or down on the factor that decides it. Each industry has its own page: grade, why and the typical use.</p></div>
 {grade_picker("../")}
 </div></section>
@@ -2141,31 +2256,33 @@ def hap():
 <tr><th scope="row">Nano</th><td class="num">20 to 100 nm, rod-shaped</td><td>In development, <a href="#nano">target specification</a></td></tr></tbody></table></div>
 </div></section>
 
-<section class="section" id="pharma"><div class="wrap split">
-<div class="prose"><h2>For pharmaceutical, nutraceutical and dental formulators</h2>
+<section class="section" id="pharma"><div class="wrap">
+<div class="section-head"><h2>For pharmaceutical, nutraceutical and dental formulators</h2></div>
+<div class="split"><div class="prose">
 <p>Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP). Formulators use it as a tablet filler and calcium source, and in toothpaste and tooth powder as a gentle, fluoride-free remineralising ingredient. Our micro grade is made in Jodhpur, Rajasthan, and every lot is tested for phase purity by XRD, Ca/P ratio, heavy metals and microbial counts.</p>
 <p>We do not yet hold a pharmacopoeia (IP, BP or USP) certificate or a food manufacturing licence. If you work to a monograph, tell us which one and we will test a sample against it and share the report before you buy.</p>
-<div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, we work to this monograph for hydroxyapatite / tribasic calcium phosphate: ___")}">Share your monograph on WhatsApp</a></div>
+
 </div>
 <div class="prose"><h3>Price</h3>
 <p>Price per kg depends on grade, pack size and quantity. 250 g samples ship with a Certificate of Analysis. <a href="{wa("Hello Akshay, please share today's hydroxyapatite price for ___ kg.")}">WhatsApp us for today's price</a>.</p>
-<p>Formulating toothpaste? Our guide covers <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">how much hydroxyapatite goes into toothpaste</a>, micro vs nano grades and the specs to check.</p></div>
-</div></section>
+<p>Formulating toothpaste? Our guide covers <a href="{href(root, 'guides/hydroxyapatite-for-toothpaste')}">how much hydroxyapatite goes into toothpaste</a>, micro vs nano grades and the specs to check.</p>
+<div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, we work to this monograph for hydroxyapatite / tribasic calcium phosphate: ___")}">Share your monograph on WhatsApp</a></div></div>
+</div></div></section>
 
-<section class="section section-tint" id="spec"><div class="wrap split">
-<div class="prose"><h2>Micro grade specification</h2>
+<section class="section section-tint" id="spec"><div class="wrap">
+<div class="prose spec-intro"><h2>Micro grade specification</h2>
 <p>These are the limits we make the micro grade to. Each lot ships with its own Certificate of Analysis showing the measured values.</p>
 <p>Heavy metals and fluoride are controlled from the start: every raw material is tested before a batch begins.</p><p>Need a TDS, sample CoA or a specific test report (XRD, Ca/P, heavy metals, particle size)? <a href="https://wa.me/919892727068?text=Hello%20Akshay%2C%20please%20send%20the%20TDS%20and%20sample%20CoA%20for%20your%20hydroxyapatite.%20We%20also%20need%3A%20___">Ask Akshay</a> and he will confirm what is available for your sample lot.</p></div>
-<div class="table-box"><table style="min-width:0"><caption>Micro grade, target limits</caption><tbody>{rows}</tbody></table></div>
+<div class="table-box"><table class="two-up" style="min-width:0"><caption>Micro grade, target limits</caption><tbody>{rows}</tbody></table></div>
 </div></section>
 
-<section class="section" id="nano"><div class="wrap split">
-<div class="prose"><h2>Nano grade: target specification</h2>
+<section class="section" id="nano"><div class="wrap">
+<div class="prose spec-intro"><h2>Nano grade: target specification</h2>
 <p>We are developing nano hydroxyapatite to the limits that remineralising toothpaste makers ask us for. These are <b>target limits, not test results</b>. Development samples will ship with their own Certificate of Analysis.</p>
 <p>Working to a different spec? Send it and we will develop to your numbers.</p>
 <div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, here is our nano hydroxyapatite specification: ___")}">Share your nano spec on WhatsApp</a></div>
 </div>
-<details class="props fold"><summary>See the nano target limits</summary><div class="table-box"><table class="spec-2col" style="min-width:0"><caption>Nano grade, target limits (in development)</caption><tbody>
+<details class="props fold" id="nano-t"><summary>See the nano target limits</summary><div class="table-box"><table class="two-up" style="min-width:0"><caption>Nano grade, target limits (in development)</caption><tbody>
 <tr><th scope="row">Particle size</th><td class="num">20 to 100 nm</td></tr>
 <tr><th scope="row">Particle shape</th><td class="num">Rod-shaped preferred: 20 to 40 nm wide, 60 to 90 nm long</td></tr>
 <tr><th scope="row">Ca/P molar ratio</th><td class="num">1.65 to 1.68 (target 1.67)</td></tr>
@@ -2174,7 +2291,7 @@ def hap():
 <tr><th scope="row">Arsenic (As)</th><td class="num">below 0.5 ppm</td></tr>
 <tr><th scope="row">Cadmium (Cd)</th><td class="num">below 0.1 ppm</td></tr>
 <tr><th scope="row">Mercury (Hg)</th><td class="num">below 0.1 ppm</td></tr>
-</tbody></table></div></details>
+</tbody></table></div></details><script>if(matchMedia('(min-width:861px)').matches)document.getElementById('nano-t').open=true;</script>
 </div></section>
 
 <section class="section section-tint" id="uses"><div class="wrap">
@@ -2258,12 +2375,13 @@ def about():
 {lab_photos()}
 </div></section>
 
-<section class="section section-tint"><div class="wrap split">
+<section class="section section-tint"><div class="wrap split stretch">
 <div class="prose">
 <h2>What arrives with your lime</h2>
 <ul><li><b>CoA with every lot.</b> Results for the key parameters of your grade.</li>
 <li><b>Full traceability.</b> Lot number, grade and packing date on each lot.</li>
 <li><b>Approved-sample match.</b> Supplies are held to the sample you signed off.</li></ul>
+<img class="fill-img" src="{photo("jumbo-vs-bags")}" alt="Packed lots at the plant" loading="lazy" width="640" height="395">
 </div>
 {coa_sample()}
 </div></section>
@@ -2388,7 +2506,7 @@ def export():
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><h2>Container load calculator</h2><p class="lede">How much lime fits in your box. Pick the container, packing and pallets, then send Akshay the figure for a CIF quote.</p></div>
+<div class="section-head"><h2>How much fits in your container?</h2><p class="lede">Pick the box and the packing. Akshay replies with the tonnes, the number of bags and your CIF price.</p></div>
 {container_calc(root)}
 </div></section>
 

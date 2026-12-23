@@ -72,12 +72,12 @@ def build(B, hpage, crumbs, cta, quote, engineer):
 <tr><th scope="row">नैनो</th><td class="num">20 से 100 nm, छड़ के आकार का</td><td>विकास में</td></tr></tbody></table></div>
 </div></section>
 
-<section class="section section-tint" id="spec"><div class="wrap split">
-<div class="prose"><h2>माइक्रो ग्रेड का स्पेसिफ़िकेशन</h2>
+<section class="section section-tint" id="spec"><div class="wrap">
+<div class="prose spec-intro"><h2>माइक्रो ग्रेड का स्पेसिफ़िकेशन</h2>
 <p>माइक्रो ग्रेड इन्हीं सीमाओं में बनाया जाता है। हर लॉट के साथ उसका अपना सर्टिफ़िकेट ऑफ़ एनालिसिस (CoA) जाता है, जिसमें मापे गए नतीजे होते हैं।</p>
 <p>भारी धातुएँ और फ़्लोराइड शुरू से नियंत्रित होते हैं: हर बैच से पहले हर कच्चे माल की जाँच होती है।</p>
 <p>TDS, सैंपल CoA या कोई ख़ास टेस्ट रिपोर्ट (XRD, Ca/P, भारी धातु, कण का आकार) चाहिए? <a href="{wa("नमस्ते अक्षय जी, कृपया हाइड्रॉक्सीएपेटाइट का TDS और सैंपल CoA भेजें। हमें यह भी चाहिए: ___")}">अक्षय से पूछें</a>।</p></div>
-<div class="table-box"><table style="min-width:0"><caption>माइक्रो ग्रेड, लक्ष्य सीमाएँ</caption><tbody>{rows}</tbody></table></div>
+<div class="table-box"><table class="two-up" style="min-width:0"><caption>माइक्रो ग्रेड, लक्ष्य सीमाएँ</caption><tbody>{rows}</tbody></table></div>
 </div></section>
 
 <section class="section section-tint"><div class="wrap">

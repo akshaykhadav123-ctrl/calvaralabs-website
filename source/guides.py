@@ -115,7 +115,7 @@ GUIDES = [
 <div class="g-example"><p><b>Worked example.</b> Suppose grade 85 is quoted 10 % below grade 92.</p>
 <p>Grade 92: 100 ÷ 0.92 = <b>108.7</b> per tonne of Ca(OH)<sub>2</sub>.<br>Grade 85: 90 ÷ 0.85 = <b>105.9</b> per tonne of Ca(OH)<sub>2</sub>.</p>
 <p>Grade 85 is still about 3 % cheaper for the work done. If it were only 5 % cheaper, grade 92 would win. Remember the extra sludge from the lower grade too.</p></div>
-<p>Do the same check between suppliers: a cheaper quote at a lower real purity can cost more per tonne of work.</p>"""),
+<p>Do the same check between suppliers: a cheaper quote at a lower real purity can cost more per tonne of work. <a href="../../hydrated-lime/#compare">Put your two quotes on the scale</a>.</p>"""),
             ("ask", "What to ask for in a quote", """
 <ul>
 <li>Grade with a specification sheet and a recent Certificate of Analysis</li>
@@ -449,7 +449,13 @@ def build(B):
 
     # index
     root = "../"
-    cards = "".join(card(g, root) for g in GUIDES)
+    groups = [("Choosing lime", ["hydrated-lime-grades-explained", "hydrated-lime-vs-quicklime", "calcium-hydroxide-uses", "lime-in-sugar-industry"]),
+              ("Buying it", ["hydrated-lime-price-india", "reading-a-hydrated-lime-coa"]),
+              ("Using and storing it", ["lime-dosage-calculator", "storing-hydrated-lime"]),
+              ("Hydroxyapatite", ["hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"])]
+    assert sorted(s for _t, ss in groups for s in ss) == sorted(BY_SLUG)   # every guide is listed
+    cards = "".join(f'<section class="gl"><h2>{t}</h2><ul>' + "".join(
+        f'<li><a href="{href(root, "guides/" + s)}"><b>{BY_SLUG[s]["h1"]}</b><span>{BY_SLUG[s]["lede"]}</span><small>{BY_SLUG[s]["min"]} min</small></a></li>' for s in ss) + "</ul></section>" for t, ss in groups)
     body = f'''
 <section class="page-head"><div class="wrap">
 {B.crumbs(root, "Guides")}
@@ -458,7 +464,7 @@ def build(B):
 <p class="lede">Straight answers to the questions buyers ask us about hydrated lime and hydroxyapatite, from choosing a grade to reading a Certificate of Analysis. Written by our chemical engineer.</p>
 </div>
 </div></section>
-<section class="section"><div class="wrap"><div class="nextup g-grid">{cards}</div></div></section>
+<section class="section"><div class="wrap">{cards}</div></section>
 {B.cta_band(root)}'''
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Buyer guides", "url": B.SITE + "/guides/",
           "hasPart": [{"@type": "Article", "headline": g["h1"], "url": f'{B.SITE}/guides/{g["slug"]}/'} for g in GUIDES]}
