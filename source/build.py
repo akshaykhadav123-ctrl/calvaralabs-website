@@ -2325,7 +2325,7 @@ def hap():
 <div class="faq">{faqs}</div>
 </div></section>
 
-{guides_strip(root, ["hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"], "Guides")}
+{guides_strip(root, ["what-is-hydroxyapatite", "hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"], "Guides")}
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer India | Pharma, Oral Care",
@@ -2639,6 +2639,7 @@ def extras():
 - [Prices, packing and export]({SITE}/export/)
 - [Hydrated lime by industry]({SITE}/industries/)
 - [Hydroxyapatite]({SITE}/hydroxyapatite/)
+- [What is hydroxyapatite: uses, properties, facts and myths]({SITE}/guides/what-is-hydroxyapatite/)
 - [Company documents and lab reports]({SITE}/documents/)
 - [About the plant]({SITE}/about/)
 - [Contact and quotes]({SITE}/contact/)

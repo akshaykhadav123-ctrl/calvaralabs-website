@@ -1857,3 +1857,24 @@ h1{font-size:clamp(31px,3.7vw,50px);line-height:1.16;letter-spacing:-.005em;text
 @media (min-width:861px){#nano .spec-intro .btn-row{grid-column:2;grid-row:2;align-self:end}}
 /* page to page: header stays, content cross-fades */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.site-top{view-transition-name:top}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}}
+
+/* long article: figure, myths, sources */
+.g-fig{margin:6px 0 0}
+.g-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.g-fig figcaption{font-size:14.5px;line-height:1.5;color:var(--ink-soft);margin-top:8px}
+.g-sec h3{font-size:20px;margin-top:8px}
+.g-sec ol:not(.g-src){margin:0;padding-left:24px;display:flex;flex-direction:column;gap:12px;color:var(--ink-soft)}
+.g-sec li b{color:var(--ink)}
+.myth{border-top:1px solid var(--line-strong);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.myth h3{margin:0}
+.myth b{color:var(--ink)}
+.cite{font-size:.68em;line-height:0;margin-left:2px;white-space:nowrap}
+.cite a{text-decoration:none;color:var(--red-deep);padding:4px 1px}
+.g-src{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:8px}
+.g-src li,.g-sec .g-note{font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.g-src li{scroll-margin-top:110px}
+.g-src li:target{background:#F9EDEA}
+.g-dl.g-years{grid-template-columns:78px 1fr}
+@media (min-width:641px){.nextup.g-grid.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g-dl.g-years dt{border-bottom:1px solid var(--line);padding-bottom:12px}}
+@media (max-width:560px){.g-body .table-box.fit th:first-child{width:27%}}

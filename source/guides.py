@@ -363,7 +363,7 @@ GUIDES = [
             ("Why is the Ca/P ratio of hydroxyapatite 1.67?", "Its formula has ten calcium ions for six phosphate groups, and 10 divided by 6 is 1.67."),
             ("Is hydroxyapatite the same as calcium phosphate?", "It is one kind of calcium phosphate. Others include tricalcium phosphate and dicalcium phosphate, which have different formulas and Ca/P ratios."),
         ],
-        "related": ["hydroxyapatite-for-toothpaste"],
+        "related": ["what-is-hydroxyapatite", "hydroxyapatite-for-toothpaste"],
         "product": "hydroxyapatite",
     },
     {
@@ -396,10 +396,13 @@ GUIDES = [
             ("Can hydroxyapatite replace fluoride?", "It is studied and sold as a fluoride-free remineralising ingredient. Whether a product can claim to replace fluoride depends on its own clinical evidence and the rules in your market."),
             ("What sample size can I get?", "We send 250 g of the micro grade with its Certificate of Analysis."),
         ],
-        "related": ["hydroxyapatite-formula"],
+        "related": ["what-is-hydroxyapatite", "hydroxyapatite-formula"],
         "product": "hydroxyapatite",
     },
 ]
+
+from guide_hap import GUIDE as _HAP
+GUIDES.insert(next(i for i, g in enumerate(GUIDES) if g["slug"] == "hydroxyapatite-formula"), _HAP)
 
 BY_SLUG = {g["slug"]: g for g in GUIDES}
 
@@ -452,7 +455,7 @@ def build(B):
     groups = [("Choosing lime", ["hydrated-lime-grades-explained", "hydrated-lime-vs-quicklime", "calcium-hydroxide-uses", "lime-in-sugar-industry"]),
               ("Buying it", ["hydrated-lime-price-india", "reading-a-hydrated-lime-coa"]),
               ("Using and storing it", ["lime-dosage-calculator", "storing-hydrated-lime"]),
-              ("Hydroxyapatite", ["hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"])]
+              ("Hydroxyapatite", ["what-is-hydroxyapatite", "hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"])]
     assert sorted(s for _t, ss in groups for s in ss) == sorted(BY_SLUG)   # every guide is listed
     cards = "".join(f'<section class="gl"><h2>{t}</h2><ul>' + "".join(
         f'<li><a href="{href(root, "guides/" + s)}"><b>{BY_SLUG[s]["h1"]}</b><span>{BY_SLUG[s]["lede"]}</span><small>{BY_SLUG[s]["min"]} min</small></a></li>' for s in ss) + "</ul></section>" for t, ss in groups)
@@ -486,6 +489,12 @@ def build(B):
             faq = ('<section id="faq" class="g-sec"><h2>Questions buyers ask</h2><div class="faq">' +
                    "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in g["faq"]) + "</div></section>")
             toc += '<li><a href="#faq">Questions buyers ask</a></li>'
+        after = ""
+        if g.get("after"):
+            aid, ah, ahtml = g["after"]
+            after = f'<section id="{aid}" class="g-sec"><h2>{ah}</h2>{ahtml}</section>'
+            toc += f'<li><a href="#{aid}">{ah}</a></li>'
+        upd = g.get("date", UPDATED)
         rel = [BY_SLUG[s] for s in g["related"]] or [x for x in GUIDES if x["slug"] != g["slug"]][:3]
         related = "".join(card(r, root) for r in rel)
         hap = g.get("product") == "hydroxyapatite"
@@ -497,24 +506,30 @@ def build(B):
 <div class="prose" style="gap:14px;max-width:780px">
 <h1>{g["h1"]}</h1>
 <p class="lede">{g["lede"]}</p>
-<p class="g-by">By <b><a href="{href(root, 'about/akshay-khadav')}" rel="author">Akshay Khadav</a></b>, chemical engineer (IIT Bombay) · Updated {datetime.date.fromisoformat(UPDATED).strftime("%-d %B %Y")} · {g["min"]} min read</p>
+<p class="g-by">By <b><a href="{href(root, 'about/akshay-khadav')}" rel="author">Akshay Khadav</a></b>, chemical engineer (IIT Bombay) · Updated {datetime.date.fromisoformat(upd).strftime("%-d %B %Y")} · {g["min"]} min read</p>
 </div>
 </div></section>
 <div class="section"><div class="wrap g-layout">
 <aside class="g-side"><nav class="g-toc" aria-label="On this page"><h2>On this page</h2><ol>{toc}</ol></nav>
 <div class="g-ask"><p>Have a question about your process?</p>{cta_side}<a class="btn btn-wa" href="{B.wa("Hello Akshay, I read your guide " + chr(34) + g["h1"] + chr(34) + " and have a question: ")}">{lic("message-circle")}WhatsApp Akshay</a></div></aside>
-<article class="g-body prose">{('<div class="g-answer"><b>Short answer</b><p>' + g["answer"] + '</p></div>') if g.get("answer") else ""}{secs}{faq}</article>
+<article class="g-body prose">{('<div class="g-answer"><b>Short answer</b><p>' + g["answer"] + '</p></div>') if g.get("answer") else ""}{secs}{faq}{after}</article>
 </div></div>
 <section class="section section-tint"><div class="wrap">
 <div class="section-head"><h2>Keep reading</h2></div>
-<div class="nextup g-grid">{related}</div>
+<div class="nextup g-grid{" g-two" if len(rel) == 2 else ""}">{related}</div>
 </div></section>
 {B.cta_band(root, product="hydroxyapatite") if hap else B.cta_band(root)}'''
         art = {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
                "author": author, "publisher": {"@type": "Organization", "name": "Calvara Labs & Minerals", "url": B.SITE,
                                                 "logo": {"@type": "ImageObject", "url": B.SITE + "/assets/brand/calvara-logo-2000.png"}},
-               "datePublished": UPDATED, "dateModified": UPDATED, "inLanguage": "en-IN",
+               "datePublished": upd, "dateModified": upd, "inLanguage": "en-IN",
                "mainEntityOfPage": f'{B.SITE}/guides/{g["slug"]}/', "image": B.SITE + ("/assets/og-hap.png" if hap else "/assets/og-lime.png")}
+        if g.get("image"):
+            art["image"] = [B.SITE + g["image"], art["image"]]
+        if g.get("about"):
+            art["about"] = {"@type": "Thing", "name": g["about"], "sameAs": "https://en.wikipedia.org/wiki/Hydroxyapatite"}
+        if g.get("citation"):
+            art["citation"] = g["citation"]
         lds = [art]
         if g["faq"]:
             lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
