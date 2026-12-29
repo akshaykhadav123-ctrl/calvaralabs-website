@@ -263,7 +263,7 @@ def industry(slug):
 </div></section>
 
 <section class="section section-tint" id="quote"><div class="wrap">
-{quote_builder(root)}
+{quote_builder(root, grade=c["grade"])}
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -1052,8 +1052,9 @@ def stats():
 
 
 def helpers_js(lang):
-    t = ({"sent": "WhatsApp खुल गया? बस भेजें दबाएँ।", "next": "अक्षय आमतौर पर उसी दिन जवाब देते हैं, सोमवार से शनिवार, सुबह 10 से रात 8 बजे।", "copy": "मैसेज कॉपी करें", "copied": "कॉपी हो गया"} if lang == "hi" else
-         {"sent": "WhatsApp open? Just press send there.", "next": "Akshay usually replies the same day, Monday to Saturday, 10 am to 8 pm. Nothing opened? Copy the message and send it any way you like.", "copy": "Copy message", "copied": "Copied"})
+    t = ({"sent": "WhatsApp खुल गया? बस भेजें दबाएँ।", "next": "अक्षय आमतौर पर उसी दिन जवाब देते हैं, सोमवार से शनिवार, सुबह 10 से रात 8 बजे।", "copy": "मैसेज कॉपी करें", "copied": "कॉपी हो गया", "msent": "क्या ईमेल ऐप खुला?", "mnext": "कुछ नहीं खुला तो इस डिवाइस में ईमेल ऐप सेट नहीं है। Gmail में खोलें, या मैसेज कॉपी करके sales@calvaralabs.com पर भेजें।", "gmail": "Gmail में खोलें"} if lang == "hi" else
+         {"sent": "WhatsApp open? Just press send there.", "next": "Akshay usually replies the same day, Monday to Saturday, 10 am to 8 pm. Nothing opened? Copy the message and send it any way you like.", "copy": "Copy message", "copied": "Copied",
+          "msent": "Did your email app open?", "mnext": "If nothing happened, this device has no email app set up. Open it in Gmail, or copy the message and send it to sales@calvaralabs.com.", "gmail": "Open in Gmail"})
     return """<script>
 (function(){
   var T=__T__, K='calvara', d={}; try{ d=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){}
@@ -1074,7 +1075,9 @@ def helpers_js(lang):
   document.addEventListener('click',function(e){
     var g=e.target.closest('[data-grade]'); if(g) setGrade(g.dataset.grade);
     var c=e.target.closest('.copy-spec'); if(c){ var tb=document.querySelector('.spec-wide'); copy([].map.call(tb.rows,function(r){ return [].map.call(r.cells,function(x){ return x.textContent.replace(/[^!-~¡-￿]+/g,' ').trim(); }).join(String.fromCharCode(9)); }).join(String.fromCharCode(10)),c); }
-    var w=e.target.closest('#qb-wa,#qbh-wa'); if(w){ var f=w.closest('form'), n=f.querySelector('.qsent'); if(!n){ n=document.createElement('div'); n.className='qsent'; n.setAttribute('role','status'); n.innerHTML='<b></b><p></p><button type="button" class="btn btn-line"></button>'; n.children[0].textContent=T.sent; n.children[1].textContent=T.next; n.children[2].textContent=T.copy; n.children[2].addEventListener('click',function(){ copy(decodeURIComponent((w.href.split('text=')[1]||'')),n.children[2]); }); f.appendChild(n); } } });
+    var w=e.target.closest('#qb-wa,#qbh-wa,#qb-mail,#qbh-mail'); if(w){ var m=w.id.indexOf('mail')>0, f=w.closest('form'), n=f.querySelector('.qsent'); if(!n){ n=document.createElement('div'); n.className='qsent'; n.setAttribute('role','status'); n.innerHTML='<b></b><p></p><div class="btn-row"><a class="btn btn-line" target="_blank" rel="noopener"></a><button type="button" class="btn btn-line"></button></div>'; n.querySelector('button').addEventListener('click',function(){ copy(n.msg,this); }); f.appendChild(n); }
+      var u=new URL(w.href), k=n.querySelector('a'), q=u.searchParams; n.msg=q.get(m?'body':'text')||''; n.children[0].textContent=m?T.msent:T.sent; n.children[1].textContent=m?T.mnext:T.next; n.querySelector('button').textContent=T.copy; k.textContent=T.gmail; k.hidden=!m; k.style.display=m?'':'none';
+      if(m) k.href='https://mail.google.com/mail/?view=cm&fs=1&to='+u.pathname+'&su='+encodeURIComponent(q.get('subject')||'')+'&body='+encodeURIComponent(n.msg); } });
 })();
 </script>""".replace("__T__", json.dumps(t, ensure_ascii=False))
 
@@ -1450,7 +1453,7 @@ document.getElementById("wq-go").addEventListener("click",function(){{setTimeout
 </script>'''
 
 
-def quote_builder(root, heading=True):
+def quote_builder(root, heading=True, grade="90"):
     grades = ["92", "90", "85", "80", "Not sure"]
     def chips(name, opts, checked):
         return "".join(
@@ -1458,7 +1461,7 @@ def quote_builder(root, heading=True):
     head = '''<div class="section-head"><h2>Get a full quote in one message</h2><p class="lede">Tap your choices and send. Akshay replies with price, specification, container quantity, lead time and payment terms together.</p></div>''' if heading else ""
     return f'''{head}
 <form class="qb" id="qb" onsubmit="return false">
-<fieldset><legend>Grade</legend><div class="qchips">{chips("grade", grades, "90")}</div></fieldset>
+<fieldset><legend>Grade</legend><div class="qchips">{chips("grade", grades, grade)}</div></fieldset>
 <fieldset><legend>Packing</legend><div class="qchips">{chips("pack", ["25 kg bags", "30 kg bags", "35 kg bags", "40 kg bags", "900 kg jumbo bags"], "25 kg bags")}</div></fieldset>
 <div class="qrow">
 <div class="field"><label for="qb-port">Delivery city or port</label><input id="qb-port" type="text" placeholder="Surat, Kolkata or Mombasa"></div>

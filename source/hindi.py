@@ -304,7 +304,7 @@ def build(B):
 </div></section>
 
 <section class="section section-tint" id="quote"><div class="wrap">
-{quote(root)}
+{quote(root, en["grade"])}
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -366,8 +366,8 @@ def build(B):
         hpage("hi/industries", root, "hi/industries", "industries/", "उद्योग के अनुसार हाइड्रेटेड लाइम | Calvara Labs, जोधपुर",
               "ग्यारह उद्योगों में कौन सा हाइड्रेटेड लाइम ग्रेड इस्तेमाल करें — पानी और एफ़्लुएंट, चीनी, केमिकल, सिरामिक और काँच, फ़्लू गैस, निर्माण, स्टील, काग़ज़, चमड़ा, कपड़ा, कृषि और खनन।", body)
 
-    def quote(root):
-        s = B.quote_builder(root)
+    def quote(root, grade="90"):
+        s = B.quote_builder(root, grade=grade)
         for a, b in [
             ("<h2>Get a full quote in one message</h2>", "<h2>एक संदेश में पूरा भाव पाएँ</h2>"),
             ("Tap your choices and send. Akshay replies with price, specification, container quantity, lead time and payment terms together.",

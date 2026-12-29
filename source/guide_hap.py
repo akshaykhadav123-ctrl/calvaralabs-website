@@ -15,7 +15,7 @@ _R = [
     ("Carella et al. 2021, Calcium phosphates in cosmetics", "https://iris.cnr.it/retrieve/355e2507-edd5-416d-b23d-3d6f160257d3/materials-14-06398.pdf"),
     ("BioProcess International, Antibody purification with hydroxyapatite", "https://bioprocessintl.com/biochemicals-raw-materials/igm-purification-with-hydroxyapatite"),
     ("Rathnayake et al. 2022, Hydroxyapatite for removing fluoride from water", "https://agris.fao.org/search/fr/records/65de98cc6eef00c2cea0a10f"),
-    ("Maryland Archaeological Conservation Lab, Bone china", "https://apps.jefpat.maryland.gov/diagnostic/Porcelain/PorcelainWareDescriptions/BoneChina-intro.html"),
+    ("The Potteries, Bone china", "https://thepotteries.org/types/bonechina.htm"),
 ]
 
 
