@@ -1,7 +1,7 @@
 """XRD results page for the nano hydroxyapatite development samples: /hydroxyapatite/xrd-results/"""
 
 # The one place that names the laboratory. If CRF does not allow its name, set LAB = "an external university laboratory".
-LAB = "an external university laboratory"
+LAB = "the Central Research Facility, IIT Jodhpur"
 DATE = "1 January 2027"
 PATH = "hydroxyapatite/xrd-results"
 
