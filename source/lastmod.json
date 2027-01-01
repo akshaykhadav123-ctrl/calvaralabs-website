@@ -1,82 +1,82 @@
 {
 "": [
-"a855742230aa0f4fecdadf88a64e3330",
+"fddff9bbbbe79db92505985590ac58e9",
 "2027-01-01"
 ],
 "about/": [
-"ad15596a70addecb595e4e43ec4cc3be",
+"a843ff9675b47aa5892326ce4a9742f7",
 "2027-01-01"
 ],
 "about/akshay-khadav/": [
-"5cc9beb0214322d6ae41fd222bb874b0",
+"7a14dc3fa17b6e947e2a8a4017a9172c",
 "2027-01-01"
 ],
 "calendar/": [
-"7ca5332899281b6513fab8d5c47e1c55",
+"25ca590a1388bbf42715fe7752331848",
 "2027-01-01"
 ],
 "contact/": [
-"88ae74bde54a1ffb5531d30490e4baed",
+"bf9c251e63a7ab0a1ac0cd2be6f81ac8",
 "2027-01-01"
 ],
 "documents/": [
-"f5ad06feb758592bdfc4248c5fc6229d",
+"eb584e5c1c58bf800336415dd261d898",
 "2027-01-01"
 ],
 "export/": [
-"a5e751cd857e45ebed01ee9eff4de19b",
+"602396b6387b541e4e777c4a110524f5",
 "2027-01-01"
 ],
 "guides/": [
-"81b70ba879b4c5d22d489c6e0ef1b945",
+"decb306a5ef156e1b18bae828774532b",
 "2027-01-01"
 ],
 "guides/calcium-hydroxide-uses/": [
-"de88589c340886ed1aff5b2cea32ebc8",
+"f7fbb94a871dd0b2c8c20fb69bb64aba",
 "2027-01-01"
 ],
 "guides/hydrated-lime-grades-explained/": [
-"c0b925af282b57c6fd340a1e6bc935bf",
+"2c2fb455e8d66fcee7fbea39d56b7cc0",
 "2027-01-01"
 ],
 "guides/hydrated-lime-price-india/": [
-"89b3ff417a26ff83f95acf1634348c36",
+"dd6e1413543569a3b75efe41a1a6605c",
 "2027-01-01"
 ],
 "guides/hydrated-lime-vs-quicklime/": [
-"bef1b77a7f02166836aacea8365ea393",
+"7e7efc03600f548374dabd995b8a106c",
 "2027-01-01"
 ],
 "guides/hydroxyapatite-for-toothpaste/": [
-"13335ba6beb68d076ffd0b789a7b3e82",
+"c1f611103963cf3f9d137fe9db73c966",
 "2027-01-01"
 ],
 "guides/hydroxyapatite-formula/": [
-"319de7b96b520e18d17c54803605b1ac",
+"b42afe34d190f9ca7d305e093804f8c3",
 "2027-01-01"
 ],
 "guides/hydroxyapatite-vs-fluoride-toothpaste/": [
-"8fce0692621b7f30e77b02de472e7bab",
+"2068693f2f3efb91bd061b3607b6f6c5",
 "2027-01-01"
 ],
 "guides/lime-dosage-calculator/": [
-"4e25fda36a1cb737550c5cb43d671e63",
+"8f1401dc8acc5e4d0044ef1e8caa7f9c",
 "2027-01-01"
 ],
 "guides/lime-in-sugar-industry/": [
-"eec01ece27e280031bb4b4f4cfcc543d",
+"f5c0c8a0c818cad5e48e45f1fc699183",
 "2027-01-01"
 ],
 "guides/reading-a-hydrated-lime-coa/": [
-"286320d6ffb88346599bdc9985088b3a",
+"5b2f468eeac70f1060e1cbefea2010ed",
 "2027-01-01"
 ],
 "guides/storing-hydrated-lime/": [
-"a9bc33c3e0cca085e6680729ec79f006",
+"c1204a12da23ad1ab255ef77924af9b9",
 "2027-01-01"
 ],
 "guides/what-is-hydroxyapatite/": [
-"cc2855e29a50a57b1cd941b3ef7cde71",
+"53c9cb5117ab2622eff2bb33460d7509",
 "2027-01-01"
 ],
 "hi/": [
@@ -160,59 +160,63 @@
 "2027-01-01"
 ],
 "hydrated-lime/": [
-"2b0eb5009aaca36ba6c686cf7a7ee81e",
+"28502fb193db16e8ecd320964ea71722",
 "2027-01-01"
 ],
 "hydroxyapatite/": [
-"a8b9e1fe3bfb485d87cb21d6d3aa73a5",
+"401e7417451dae7fa2b7fd331fe40f02",
+"2027-01-01"
+],
+"hydroxyapatite/xrd-results/": [
+"17e80290caf8bf8e179c529474b45515",
 "2027-01-01"
 ],
 "industries/": [
-"92f7a12cd88cc8f6e376584ce3bbce58",
+"868992617493af6ecb74856fd73b9ee3",
 "2027-01-01"
 ],
 "industries/agriculture/": [
-"735b218970d60f140b848fff09c5c913",
+"b9c9563c7f6a773b524f9eaf161ec95a",
 "2027-01-01"
 ],
 "industries/ceramics-glass/": [
-"4476bfe57f032ab3876fa961c6a37713",
+"c83c551f99389af368b1b5685ea5be59",
 "2027-01-01"
 ],
 "industries/chemicals/": [
-"857c86824fd9cd97c94e43c7ffd339f2",
+"1a6e8cde2739a128869e8c0f14a1eb9b",
 "2027-01-01"
 ],
 "industries/construction/": [
-"adfc2cd4476ca47fc3bc22b4b83d522f",
+"4edbc6429586989bf2f0f77022a1a860",
 "2027-01-01"
 ],
 "industries/effluent-treatment/": [
-"6aa12e0743f372018d5164d1f768fa6b",
+"acc00d0ab37fb9df8df6d47eb4795ac1",
 "2027-01-01"
 ],
 "industries/flue-gas/": [
-"6ed19436547e1049c7bfe36ca9bd02c7",
+"5f8d03653e32d5e80f97cf855f3e585d",
 "2027-01-01"
 ],
 "industries/mining/": [
-"b13dfe00fc44f88856a2f393dcca63e8",
+"9c9d7601161b1d575ff96522bee53658",
 "2027-01-01"
 ],
 "industries/paper-leather/": [
-"f8f693ae26e14df856bdeefd605ecb5a",
+"261697d3dbb9a1bcbb6d15482df1f4d4",
 "2027-01-01"
 ],
 "industries/steel/": [
-"beccb94c1582a76b370192d4b9ed8d83",
+"66c2115b0b9e57c8249d0861b7a690e6",
 "2027-01-01"
 ],
 "industries/sugar/": [
-"1eaa8e4f4fea75773e669178ccff3697",
+"f429e6f6152daf62e389d0626519146f",
 "2027-01-01"
 ],
 "industries/water-treatment/": [
-"472364a1383ba5d01191b326edbb9eb9",
+"f9a2352a5dc02491d95602d7c2c93983",
 "2027-01-01"
 ]
 }

@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).parent / "tools"))
 from logo_parts import lockup, mark_svg
 
 ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT))
+import xrd_page
 SITE = "https://calvaralabs.com"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "live"
 OUT = ROOT / ("dist" if MODE == "live" else "preview")
@@ -469,6 +471,7 @@ DOCS_ON_REQUEST = [
 # Announcement bar: edit this list to change the rotating messages (tag, text, link page, link label).
 # link page: a site page key ('', 'export', 'hydroxyapatite', ...) optionally with #anchor, or a full https:// URL.
 ANNOUNCEMENTS = [
+    ("New", "Nano hydroxyapatite: first XRD results, four of four samples confirmed.", "hydroxyapatite/xrd-results", "See results"),
     ("Samples available", "Samples of every grade, with their Certificate of Analysis.", "export#quote", "Ask now"),
     ("Export", "CIF and CFR quotes to your port, palletised or non-palletised.", "export#quote", "Get a price"),
     ("Ready stock", "Four grades, 80 to 92 % Ca(OH)₂, in 25, 30, 35 or 40 kg bags, palletised or non-palletised.", "hydrated-lime", "See grades"),
@@ -887,7 +890,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
             own = _hm.unescape(title.split("|")[0]).strip()
         else:
             home_n, home_u, ind_n, ind_u = "Home", SITE + "/", "Industries", SITE + "/industries/"
-            known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
+            known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite", "hydroxyapatite/xrd-results": "XRD results",
                      "documents": "Documents", "about": "About & quality", "contact": "Contact", "calendar": "2027 calendar",
                      "industries": "Industries", "guides": "Articles", "about/akshay-khadav": "Akshay Khadav"}
             slug = path.rsplit("/", 1)[-1]
@@ -1956,6 +1959,10 @@ def documents():
 <div class="docs">{labs}</div>
 <p class="doc-note">As the lab states on each report: results refer only to the sample tested, and no endorsement of products is implied. Every lot you buy ships with its own Certificate of Analysis.</p>
 </div></section>
+<section class="section" id="hap-xrd"><div class="wrap">
+<div class="section-head"><h2>Nano hydroxyapatite XRD results</h2><p class="lede">Four development samples, CAL-1 to CAL-4, measured on {xrd_page.DATE} at {xrd_page.LAB}. The analysis is ours, and the results refer only to the samples tested.</p></div>
+<div class="btn-row"><a class="btn btn-solid" href="{href(root, xrd_page.PATH)}">See the graphs and results</a></div>
+</div></section>
 <section class="section"><div class="wrap cal-promo"><a href="{href(root, 'calendar')}"><img src="{root}calendar/cover-s.webp" alt="Calvara Labs 2027 calendar cover" width="420" height="594" loading="lazy"></a><div><h2>Calvara Labs 2027 calendar</h2><p class="lede">A free printable calendar with Hindu festivals, Marwari observances, purnima, moon phases and holidays.</p><a class="btn btn-solid" href="{href(root, 'calendar')}">See the calendar</a></div></div></section>
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>Product documents on request</h2><p class="lede">Sent the same day on WhatsApp or email, matched to your grade.</p></div>
@@ -2225,6 +2232,7 @@ def hap():
         ("What is the chemical formula of hydroxyapatite?", "Hydroxyapatite is Ca10(PO4)6(OH)2, often written Ca5(PO4)3(OH) for half the unit cell. Its molar mass is 1004.6 g/mol for the full formula, its calcium to phosphorus molar ratio is 1.67, and its CAS number is 1306-06-5."),
         ("Is your hydroxyapatite animal-free?", "Yes. It is made synthetically from mineral raw materials. No bone or fish is used."),
         ("What is the difference between micro and nano hydroxyapatite?", "Nano hydroxyapatite has particles under 100 nm. Our micro grade (D50 3 to 8 µm) is available for samples now. Nano grade (20 to 100 nm, rod-shaped, Ca/P 1.65 to 1.68, purity 99 % min) is in development."),
+        ("Has your nano hydroxyapatite been tested?", "Yes, by X-ray diffraction (XRD) in January 2027. All four development samples were hydroxyapatite, with no lime or calcite detected. Electron microscopy, FTIR and heavy metals testing are the next steps, and the nano grade is still in development."),
         ("What does the Ca/P ratio tell me?", "Pure hydroxyapatite has a calcium to phosphorus molar ratio of 1.67. A ratio close to this shows the product is mostly hydroxyapatite."),
         ("Is hydroxyapatite the same as tricalcium phosphate?", "Not exactly. Hydroxyapatite is Ca10(PO4)6(OH)2, with a Ca/P molar ratio of 1.67, while beta-tricalcium phosphate is Ca3(PO4)2, with a ratio of 1.5. Pharmacopoeias list hydroxyapatite-type material as tribasic calcium phosphate (also sold as tricalcium phosphate, TCP), so pharma buyers often order it under that name. Our micro grade holds beta-tricalcium phosphate to 3% max."),
         ("Can I use your hydroxyapatite in tablets?", "Formulators use hydroxyapatite as a tablet filler and calcium source. We do not yet hold a pharmacopoeia (IP, BP or USP) certificate, so tell us which monograph you work to and we will test a sample against it and share the report before you buy."),
@@ -2253,7 +2261,7 @@ def hap():
 <div class="table-box fit"><table style="min-width:0">
 <thead><tr><th scope="col">Grade</th><th scope="col">Particle size</th><th scope="col">Status</th></tr></thead>
 <tbody><tr><th scope="row">Micro</th><td class="num">D50 3 to 8 µm</td><td>Samples available now</td></tr>
-<tr><th scope="row">Nano</th><td class="num">20 to 100 nm, rod-shaped</td><td>In development, <a href="#nano">target specification</a></td></tr></tbody></table></div>
+<tr><th scope="row">Nano</th><td class="num">20 to 100 nm, rod-shaped</td><td>In development, <a href="#nano">target specification</a> and <a href="{href(root, 'hydroxyapatite/xrd-results')}">first XRD results</a></td></tr></tbody></table></div>
 </div></section>
 
 <section class="section" id="pharma"><div class="wrap">
@@ -2281,6 +2289,7 @@ def hap():
 <p>We are developing nano hydroxyapatite to the limits that remineralising toothpaste makers ask us for. These are <b>target limits, not test results</b>. Development samples will ship with their own Certificate of Analysis.</p>
 <p>Working to a different spec? Send it and we will develop to your numbers.</p>
 <div class="btn-row"><a class="btn btn-wa" href="{wa("Hello Akshay, here is our nano hydroxyapatite specification: ___")}">Share your nano spec on WhatsApp</a></div>
+<p style="grid-column:1/-1;max-width:none"><b>First XRD results, January 2027:</b> four of four development samples are hydroxyapatite, with no lime or calcite detected. Average crystals are 9 to 19 nm wide and 22 to 56 nm long. <a href="{href(root, 'hydroxyapatite/xrd-results')}">See the graphs and full results</a>.</p>
 </div>
 <details class="props fold" id="nano-t"><summary>See the nano target limits</summary><div class="table-box"><table class="two-up" style="min-width:0"><caption>Nano grade, target limits (in development)</caption><tbody>
 <tr><th scope="row">Particle size</th><td class="num">20 to 100 nm</td></tr>
@@ -2628,6 +2637,7 @@ def extras():
 - [Prices, packing and export]({SITE}/export/)
 - [Hydrated lime by industry]({SITE}/industries/)
 - [Hydroxyapatite]({SITE}/hydroxyapatite/)
+- [Nano hydroxyapatite XRD results, January 2027]({SITE}/hydroxyapatite/xrd-results/)
 - [Hydroxyapatite vs fluoride toothpaste: who should switch]({SITE}/guides/hydroxyapatite-vs-fluoride-toothpaste/)
 - [What is hydroxyapatite: uses, properties, facts and myths]({SITE}/guides/what-is-hydroxyapatite/)
 - [Company documents and lab reports]({SITE}/documents/)
@@ -2637,7 +2647,7 @@ def extras():
 - [Free 2027 calendar (Hindi + English)]({SITE}/calendar/)
 - [Hindi site]({SITE}/hi/)
 """, encoding="utf-8")
-    urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "documents/", "calendar/", "about/", "about/akshay-khadav/", "contact/",
+    urls = ["", "hydrated-lime/", "export/", "hydroxyapatite/", "hydroxyapatite/xrd-results/", "documents/", "calendar/", "about/", "about/akshay-khadav/", "contact/",
             "industries/"] + [f"industries/{s}/" for s in IND_ORDER] + GUIDE_URLS + (
         ["hi/", "hi/hydrated-lime/", "hi/contact/", "hi/hydroxyapatite/", "hi/export/", "hi/about/", "hi/calendar/", "hi/guides/chuna-powder/", "hi/industries/"] + [f"hi/industries/{s}/" for s in IND_ORDER]
         if HINDI_READY else [])
@@ -2677,7 +2687,7 @@ if __name__ == "__main__":
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    home(); lime(); export(); hap(); about(); contact(); documents(); calendar_page(); thanks(); not_found()
+    home(); lime(); export(); hap(); xrd_page.build(sys.modules[__name__]); about(); contact(); documents(); calendar_page(); thanks(); not_found()
     industry_index()
     import guides
     GUIDE_URLS[:] = guides.build(sys.modules[__name__])
