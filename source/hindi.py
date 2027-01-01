@@ -369,24 +369,18 @@ def build(B):
     def quote(root, grade="90"):
         s = B.quote_builder(root, grade=grade)
         for a, b in [
-            ("<h2>Get a full quote in one message</h2>", "<h2>एक संदेश में पूरा भाव पाएँ</h2>"),
-            ("Tap your choices and send. Akshay replies with price, specification, container quantity, lead time and payment terms together.",
-             "अपने विकल्प चुनें और भेजें। अक्षय भाव, स्पेसिफ़िकेशन, डिलीवरी का समय और भुगतान की शर्तें एक साथ बताएँगे।"),
+            ("<h2>Get a full quote</h2>", "<h2>पूरा भाव पाएँ</h2>"),
+            ("Tap your choices and submit. Akshay replies with price, specification, container quantity, lead time and payment terms together.",
+             "अपने विकल्प चुनें और जमा करें। अक्षय भाव, स्पेसिफ़िकेशन, डिलीवरी का समय और भुगतान की शर्तें एक साथ बताएँगे।"),
             ("<legend>Grade</legend>", "<legend>ग्रेड</legend>"), ("<legend>Packing</legend>", "<legend>पैकिंग</legend>"),
             ("<legend>Pallets</legend>", "<legend>पैलेट</legend>"), ("<legend>Price basis</legend>", "<legend>भाव का आधार</legend>"),
             ("kg bags", "किलो बैग"), ('"Not palletised"', '"बिना पैलेट"'), (">Not palletised<", ">बिना पैलेट<"),
             ('"Palletised"', '"पैलेट पर"'), (">Palletised<", ">पैलेट पर<"), ("Not sure", "पता नहीं"),
             ('value="CIF" checked', 'value="CIF"'), ('value="Delivered in India"', 'value="Delivered in India" checked'),
             ("Ex-works Jodhpur", "जोधपुर प्लांट से"), ("Delivered in India", "आपकी साइट तक"),
-            (">Your port or city<", ">आपका शहर या पोर्ट<"), ('placeholder="Durban, Port Louis, Mombasa"', 'placeholder="जयपुर, अहमदाबाद, मुंद्रा पोर्ट"'),
-            (">Quantity<", ">मात्रा<"), ('placeholder="1 x 20 ft a month"', 'placeholder="20 टन प्रति माह"'),
-            (">Send on WhatsApp<", ">व्हाट्सऐप पर भेजें<"), (">Send by email<", ">ईमेल से भेजें<"),
-            ("<span>Your message:</span>", "<span>आपका संदेश:</span>"),
-            ("Hello Akshay, please quote hydrated lime.", "नमस्ते अक्षय जी, कृपया हाइड्रेटेड लाइम का भाव बताइए।"),
-            ('"Grade: "', '"ग्रेड: "'), ('"please advise"', '"आप सुझाइए"'), ('"Packing: "', '"पैकिंग: "'),
-            ('"Price basis: "', '"भाव का आधार: "'), ('"Quantity: "', '"मात्रा: "'), ('"to discuss"', '"बात करके तय करेंगे"'),
-            ('"Please include container quantity, lead time, payment terms and the spec sheet."', '"कृपया डिलीवरी का समय, भुगतान की शर्तें और स्पेसिफ़िकेशन शीट भी भेजें।"'),
-            ('"Hydrated lime quote: grade "', '"हाइड्रेटेड लाइम भाव: ग्रेड "'),
+            (">Delivery city or port<", ">डिलीवरी का शहर या पोर्ट<"), ("More options: pallets and price basis", "और विकल्प: पैलेट और भाव का आधार"), ('placeholder="Surat, Kolkata or Mombasa"', 'placeholder="जयपुर, अहमदाबाद, मुंद्रा पोर्ट"'),
+            (">Quantity<", ">मात्रा<"), ('placeholder="20 tonnes a month"', 'placeholder="20 टन प्रति माह"'),
+            (">Your name<", ">आपका नाम<"), (">Phone or WhatsApp<", ">फ़ोन या व्हाट्सऐप<"), (">Email (optional)<", ">ईमेल (वैकल्पिक)<"), (">Submit<", ">जमा करें<"),
         ]:
             s = s.replace(a, b)
         return s
@@ -598,7 +592,6 @@ def build(B):
 
 <section class="section"><div class="wrap contact-grid">
 <form class="form" action="mailto:{B.EMAIL}" method="post" enctype="text/plain">
-<input type="hidden" name="_next" value="{B.SITE}/hi/thanks/">
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="f-name">आपका नाम</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-company">कंपनी (वैकल्पिक)</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
@@ -611,7 +604,7 @@ def build(B):
 <div class="field full"><label for="f-use">आपका उपयोग</label><input id="f-use" name="application" type="text" placeholder="पानी का ट्रीटमेंट, AAC ब्लॉक"></div>
 <div class="field full"><label for="f-where">डिलीवरी का शहर</label><input id="f-where" name="delivery" type="text" autocomplete="address-level2"></div>
 <div class="field full"><label for="f-msg">और कुछ (वैकल्पिक)</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-<div class="actions"><button class="btn btn-red" type="submit">पूछताछ भेजें</button><p>आपकी जानकारी केवल इस पूछताछ का जवाब देने के लिए इस्तेमाल होती है।</p></div>
+<div class="actions"><button class="btn btn-red" type="submit">जमा करें</button><p>आपकी जानकारी केवल इस पूछताछ का जवाब देने के लिए इस्तेमाल होती है।</p></div>
 </form>
 <aside style="display:flex;flex-direction:column;gap:20px">
 <div class="side-card dark">

@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=b893b28e">
+<link rel="stylesheet" href="/assets/site.css?v=973846e3">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Calvara Labs & Minerals", "foundingDate": "2026", "founder": {"@type": "Person", "name": "Akshay Khadav", "url": "https://calvaralabs.com/about/akshay-khadav/"}, "url": "https://calvaralabs.com/", "logo": "https://calvaralabs.com/assets/logo-512.png", "email": "akshaykhadav123@gmail.com", "telephone": "+919892727068", "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7 Extension, New Power House Road", "addressLocality": "Jodhpur", "addressRegion": "Rajasthan", "postalCode": "342003", "addressCountry": "IN"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Calvara+Labs+and+Minerals+Jodhpur", "description": "Hydrated lime (calcium hydroxide) in four grades, 80 to 92% Ca(OH)2, made at Ransigaon, Jodhpur, Rajasthan, India."}, {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Calvara Labs & Minerals", "legalName": "Calvara Labs and Minerals", "url": "https://calvaralabs.com/", "telephone": "+919892727068", "email": "akshaykhadav123@gmail.com", "image": "https://calvaralabs.com/assets/logo-512.png", "address": {"@type": "PostalAddress", "streetAddress": "54 Patrakar Colony, Section 7 Extension, New Power House Road", "addressLocality": "Jodhpur", "addressRegion": "Rajasthan", "postalCode": "342003", "addressCountry": "IN"}, "areaServed": "IN", "taxId": "08ETMPK7731R1ZN", "description": "Manufacturer of hydrated lime (calcium hydroxide, CAS 1305-62-0, HSN 2522) and hydroxyapatite at its own plant in Ransigaon, Jodhpur, Rajasthan, India.", "foundingDate": "2026", "slogan": "Hydrated lime and hydroxyapatite, made in Jodhpur.", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "20:00"}]}]</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f048cc9ae2604bbdb4b2fbd74435211c"}'></script>
@@ -181,9 +181,7 @@ window.nfState=function(){return{st:st,total:total,spill:spill,x:craneX(),bed:be
   document.addEventListener('click',function(e){
     var g=e.target.closest('[data-grade]'); if(g) setGrade(g.dataset.grade);
     var c=e.target.closest('.copy-spec'); if(c){ var tb=document.querySelector('.spec-wide'); copy([].map.call(tb.rows,function(r){ return [].map.call(r.cells,function(x){ return x.textContent.replace(/[^!-~¡-￿]+/g,' ').trim(); }).join(String.fromCharCode(9)); }).join(String.fromCharCode(10)),c); }
-    var w=e.target.closest('#qb-wa,#qbh-wa,#qb-mail,#qbh-mail'); if(w){ var m=w.id.indexOf('mail')>0, f=w.closest('form'), n=f.querySelector('.qsent'); if(!n){ n=document.createElement('div'); n.className='qsent'; n.setAttribute('role','status'); n.innerHTML='<b></b><p></p><div class="btn-row"><a class="btn btn-line" target="_blank" rel="noopener"></a><button type="button" class="btn btn-line"></button></div>'; n.querySelector('button').addEventListener('click',function(){ copy(n.msg,this); }); f.appendChild(n); }
-      var u=new URL(w.href), k=n.querySelector('a'), q=u.searchParams; n.msg=q.get(m?'body':'text')||''; n.children[0].textContent=m?T.msent:T.sent; n.children[1].textContent=m?T.mnext:T.next; n.querySelector('button').textContent=T.copy; k.textContent=T.gmail; k.hidden=!m; k.style.display=m?'':'none';
-      if(m) k.href='https://mail.google.com/mail/?view=cm&fs=1&to='+u.pathname+'&su='+encodeURIComponent(q.get('subject')||'')+'&body='+encodeURIComponent(n.msg); } });
+  });
 })();
 </script>
 <dialog class="waq" id="waq" aria-labelledby="waq-h">
@@ -281,20 +279,27 @@ document.getElementById("wq-go").addEventListener("click",function(){setTimeout(
     var m=''; try{ m=decodeURIComponent(((h.split(/[?&](?:text|body)=/)[1])||'').split('&')[0]); }catch(_){}
     var where=a.id||a.className||'link'; logE({source:(isWa?'WhatsApp click':'Email click')+' · '+where, message:m});
   });
-  document.querySelectorAll('form.form').forEach(function(f){
+  document.querySelectorAll('form.form,form.qb').forEach(function(f){
     var hi=document.documentElement.lang==='hi', b=f.querySelector('button[type=submit]'), bt=b.textContent, busy=false;
     function failed(o){
-      var L=[hi?'नमस्ते अक्षय जी, मेरी पूछताछ:':'Hello Akshay, my enquiry:']; ['name','company','phone','email','product','grade','request','quantity','application','delivery','message'].forEach(function(k){ if(o[k]) L.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+o[k]); });
+      var L=[hi?'नमस्ते अक्षय जी, मेरी पूछताछ:':'Hello Akshay, my enquiry:']; ['name','company','phone','email','product','grade','request','quantity','application','delivery','packing','message'].forEach(function(k){ if(o[k]) L.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+o[k]); });
       var t=encodeURIComponent(L.join('\n')), n=f.querySelector('.qsent'); if(!n){ n=document.createElement('div'); n.className='qsent full'; n.setAttribute('role','alert'); n.innerHTML='<b></b><p></p><div class="btn-row"><a class="btn btn-wa" target="_blank" rel="noopener"></a><a class="btn btn-line" target="_blank" rel="noopener"></a></div>'; f.appendChild(n); }
       n.querySelector('b').textContent=hi?'पूछताछ नहीं भेजी जा सकी।':'We could not send that.'; n.querySelector('p').textContent=hi?'आपकी जानकारी यहीं है। इसे व्हाट्सऐप या Gmail से भेजें।':'Nothing you typed is lost. Send it on WhatsApp or Gmail instead.';
       var k=n.querySelectorAll('a'); k[0].textContent=hi?'व्हाट्सऐप पर भेजें':'Send on WhatsApp'; k[0].href='https://wa.me/919892727068?text='+t; k[1].textContent=hi?'Gmail में खोलें':'Open in Gmail'; k[1].href='https://mail.google.com/mail/?view=cm&fs=1&to=akshaykhadav123@gmail.com&su='+encodeURIComponent('Enquiry from calvaralabs.com')+'&body='+t;
       busy=false; b.disabled=false; b.textContent=bt; n.scrollIntoView({block:'center'});
     }
-    f.addEventListener('submit',function(e){ e.preventDefault(); if(busy) return; var o={source:'Contact form'}, next='/thanks/', bot=false;
-      new FormData(f).forEach(function(v,k){ if(k==='_next') next=new URL(v).pathname; else if(k==='_honey') bot=!!v; else o[k]=v; }); if(bot) return;
-      busy=true; b.disabled=true; b.textContent=hi?'भेज रहे हैं…':'Sending…'; o.page=location.pathname; o.lang=document.documentElement.lang||'en';
+    function collect(){ var o={source:'Contact form'};
+      if(f.className==='form') new FormData(f).forEach(function(v,k){ if(k!=='_honey') o[k]=v; });
+      else { o.product=f.dataset.product; f.querySelectorAll('[data-k]').forEach(function(x){ var v=x.tagName==='FIELDSET'?[].map.call(x.querySelectorAll('input:checked'),function(i){ return i.value; }).join(', '):x.value.trim();
+        if(!v||(x.dataset.skip&&/^(Not sure|पता नहीं)$/.test(v))) return; var k=x.dataset.k; v=(x.dataset.pre||'')+v; o[k]=o[k]?o[k]+', '+v:v; }); }
+      o.page=location.pathname; o.lang=document.documentElement.lang||'en'; return o; }
+    function again(){ if(b.classList.contains('sent')){ b.classList.remove('sent'); b.textContent=bt; } }
+    b.setAttribute('aria-live','polite'); f.addEventListener('input',again);
+    f.addEventListener('submit',function(e){ e.preventDefault(); if(busy||b.classList.contains('sent')||f.querySelector('[name=_honey]').value) return; var o=collect(), n=f.querySelector('.qsent'); if(n) n.remove();
+      busy=true; b.disabled=true; b.textContent=hi?'भेज रहे हैं…':'Submitting…';
       var c=new AbortController(), tm=setTimeout(function(){ c.abort(); },20000);
-      fetch(LOG,{method:'POST',body:new URLSearchParams(o),signal:c.signal}).then(function(x){ return x.text(); }).then(function(x){ clearTimeout(tm); if(x.trim()!=='ok') throw 0; location.href=next; }).catch(function(){ clearTimeout(tm); failed(o); });
+      fetch(LOG,{method:'POST',body:new URLSearchParams(o),signal:c.signal}).then(function(x){ return x.text(); }).then(function(x){ clearTimeout(tm); if(x.trim()!=='ok') throw 0;
+        busy=false; b.disabled=false; f.reset(); b.classList.add('sent'); b.textContent=hi?'✓ जमा हो गया':'✓ Submitted'; }).catch(function(){ clearTimeout(tm); failed(o); });
     });
   });
 })();

@@ -1007,20 +1007,27 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
     var m=''; try{{ m=decodeURIComponent(((h.split(/[?&](?:text|body)=/)[1])||'').split('&')[0]); }}catch(_){{}}
     var where=a.id||a.className||'link'; logE({{source:(isWa?'WhatsApp click':'Email click')+' · '+where, message:m}});
   }});
-  document.querySelectorAll('form.form').forEach(function(f){{
+  document.querySelectorAll('form.form,form.qb').forEach(function(f){{
     var hi=document.documentElement.lang==='hi', b=f.querySelector('button[type=submit]'), bt=b.textContent, busy=false;
     function failed(o){{
-      var L=[hi?'नमस्ते अक्षय जी, मेरी पूछताछ:':'Hello Akshay, my enquiry:']; ['name','company','phone','email','product','grade','request','quantity','application','delivery','message'].forEach(function(k){{ if(o[k]) L.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+o[k]); }});
+      var L=[hi?'नमस्ते अक्षय जी, मेरी पूछताछ:':'Hello Akshay, my enquiry:']; ['name','company','phone','email','product','grade','request','quantity','application','delivery','packing','message'].forEach(function(k){{ if(o[k]) L.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+o[k]); }});
       var t=encodeURIComponent(L.join('\\n')), n=f.querySelector('.qsent'); if(!n){{ n=document.createElement('div'); n.className='qsent full'; n.setAttribute('role','alert'); n.innerHTML='<b></b><p></p><div class="btn-row"><a class="btn btn-wa" target="_blank" rel="noopener"></a><a class="btn btn-line" target="_blank" rel="noopener"></a></div>'; f.appendChild(n); }}
       n.querySelector('b').textContent=hi?'पूछताछ नहीं भेजी जा सकी।':'We could not send that.'; n.querySelector('p').textContent=hi?'आपकी जानकारी यहीं है। इसे व्हाट्सऐप या Gmail से भेजें।':'Nothing you typed is lost. Send it on WhatsApp or Gmail instead.';
       var k=n.querySelectorAll('a'); k[0].textContent=hi?'व्हाट्सऐप पर भेजें':'Send on WhatsApp'; k[0].href='https://wa.me/{WA_NUM}?text='+t; k[1].textContent=hi?'Gmail में खोलें':'Open in Gmail'; k[1].href='https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}&su='+encodeURIComponent('Enquiry from calvaralabs.com')+'&body='+t;
       busy=false; b.disabled=false; b.textContent=bt; n.scrollIntoView({{block:'center'}});
     }}
-    f.addEventListener('submit',function(e){{ e.preventDefault(); if(busy) return; var o={{source:'Contact form'}}, next='/thanks/', bot=false;
-      new FormData(f).forEach(function(v,k){{ if(k==='_next') next=new URL(v).pathname; else if(k==='_honey') bot=!!v; else o[k]=v; }}); if(bot) return;
-      busy=true; b.disabled=true; b.textContent=hi?'भेज रहे हैं…':'Sending…'; o.page=location.pathname; o.lang=document.documentElement.lang||'en';
+    function collect(){{ var o={{source:'Contact form'}};
+      if(f.className==='form') new FormData(f).forEach(function(v,k){{ if(k!=='_honey') o[k]=v; }});
+      else {{ o.product=f.dataset.product; f.querySelectorAll('[data-k]').forEach(function(x){{ var v=x.tagName==='FIELDSET'?[].map.call(x.querySelectorAll('input:checked'),function(i){{ return i.value; }}).join(', '):x.value.trim();
+        if(!v||(x.dataset.skip&&/^(Not sure|पता नहीं)$/.test(v))) return; var k=x.dataset.k; v=(x.dataset.pre||'')+v; o[k]=o[k]?o[k]+', '+v:v; }}); }}
+      o.page=location.pathname; o.lang=document.documentElement.lang||'en'; return o; }}
+    function again(){{ if(b.classList.contains('sent')){{ b.classList.remove('sent'); b.textContent=bt; }} }}
+    b.setAttribute('aria-live','polite'); f.addEventListener('input',again);
+    f.addEventListener('submit',function(e){{ e.preventDefault(); if(busy||b.classList.contains('sent')||f.querySelector('[name=_honey]').value) return; var o=collect(), n=f.querySelector('.qsent'); if(n) n.remove();
+      busy=true; b.disabled=true; b.textContent=hi?'भेज रहे हैं…':'Submitting…';
       var c=new AbortController(), tm=setTimeout(function(){{ c.abort(); }},20000);
-      fetch(LOG,{{method:'POST',body:new URLSearchParams(o),signal:c.signal}}).then(function(x){{ return x.text(); }}).then(function(x){{ clearTimeout(tm); if(x.trim()!=='ok') throw 0; location.href=next; }}).catch(function(){{ clearTimeout(tm); failed(o); }});
+      fetch(LOG,{{method:'POST',body:new URLSearchParams(o),signal:c.signal}}).then(function(x){{ return x.text(); }}).then(function(x){{ clearTimeout(tm); if(x.trim()!=='ok') throw 0;
+        busy=false; b.disabled=false; f.reset(); b.classList.add('sent'); b.textContent=hi?'✓ जमा हो गया':'✓ Submitted'; }}).catch(function(){{ clearTimeout(tm); failed(o); }});
     }});
   }});
 }})();
@@ -1088,9 +1095,7 @@ def helpers_js(lang):
   document.addEventListener('click',function(e){
     var g=e.target.closest('[data-grade]'); if(g) setGrade(g.dataset.grade);
     var c=e.target.closest('.copy-spec'); if(c){ var tb=document.querySelector('.spec-wide'); copy([].map.call(tb.rows,function(r){ return [].map.call(r.cells,function(x){ return x.textContent.replace(/[^!-~¡-￿]+/g,' ').trim(); }).join(String.fromCharCode(9)); }).join(String.fromCharCode(10)),c); }
-    var w=e.target.closest('#qb-wa,#qbh-wa,#qb-mail,#qbh-mail'); if(w){ var m=w.id.indexOf('mail')>0, f=w.closest('form'), n=f.querySelector('.qsent'); if(!n){ n=document.createElement('div'); n.className='qsent'; n.setAttribute('role','status'); n.innerHTML='<b></b><p></p><div class="btn-row"><a class="btn btn-line" target="_blank" rel="noopener"></a><button type="button" class="btn btn-line"></button></div>'; n.querySelector('button').addEventListener('click',function(){ copy(n.msg,this); }); f.appendChild(n); }
-      var u=new URL(w.href), k=n.querySelector('a'), q=u.searchParams; n.msg=q.get(m?'body':'text')||''; n.children[0].textContent=m?T.msent:T.sent; n.children[1].textContent=m?T.mnext:T.next; n.querySelector('button').textContent=T.copy; k.textContent=T.gmail; k.hidden=!m; k.style.display=m?'':'none';
-      if(m) k.href='https://mail.google.com/mail/?view=cm&fs=1&to='+u.pathname+'&su='+encodeURIComponent(q.get('subject')||'')+'&body='+encodeURIComponent(n.msg); } });
+  });
 })();
 </script>""".replace("__T__", json.dumps(t, ensure_ascii=False))
 
@@ -1471,38 +1476,27 @@ def quote_builder(root, heading=True, grade="90"):
     def chips(name, opts, checked):
         return "".join(
             f'<label class="qchip"><input type="radio" name="{name}" value="{o}"{" checked" if o == checked else ""}><span>{o}</span></label>' for o in opts)
-    head = '''<div class="section-head"><h2>Get a full quote in one message</h2><p class="lede">Tap your choices and send. Akshay replies with price, specification, container quantity, lead time and payment terms together.</p></div>''' if heading else ""
+    head = '''<div class="section-head"><h2>Get a full quote</h2><p class="lede">Tap your choices and submit. Akshay replies with price, specification, container quantity, lead time and payment terms together.</p></div>''' if heading else ""
     return f'''{head}
-<form class="qb" id="qb" onsubmit="return false">
-<fieldset><legend>Grade</legend><div class="qchips">{chips("grade", grades, grade)}</div></fieldset>
-<fieldset><legend>Packing</legend><div class="qchips">{chips("pack", ["25 kg bags", "30 kg bags", "35 kg bags", "40 kg bags", "900 kg jumbo bags"], "25 kg bags")}</div></fieldset>
+<form class="qb" id="qb" data-product="Hydrated lime" onsubmit="return false">
+<fieldset data-k="grade"><legend>Grade</legend><div class="qchips">{chips("grade", grades, grade)}</div></fieldset>
+<fieldset data-k="packing"><legend>Packing</legend><div class="qchips">{chips("pack", ["25 kg bags", "30 kg bags", "35 kg bags", "40 kg bags", "900 kg jumbo bags"], "25 kg bags")}</div></fieldset>
 <div class="qrow">
-<div class="field"><label for="qb-port">Delivery city or port</label><input id="qb-port" type="text" placeholder="Surat, Kolkata or Mombasa"></div>
-<div class="field"><label for="qb-qty">Quantity</label><input id="qb-qty" type="text" placeholder="20 tonnes a month"></div>
+<div class="field"><label for="qb-port">Delivery city or port</label><input id="qb-port" data-k="delivery" type="text" placeholder="Surat, Kolkata or Mombasa"></div>
+<div class="field"><label for="qb-qty">Quantity</label><input id="qb-qty" data-k="quantity" type="text" placeholder="20 tonnes a month"></div>
 </div>
 <details class="qmore"><summary>More options: pallets and price basis</summary>
-<fieldset><legend>Pallets</legend><div class="qchips">{chips("pallet", ["Palletised", "Not palletised", "Not sure"], "Not sure")}</div></fieldset>
-<fieldset><legend>Price basis</legend><div class="qchips">{chips("terms", ["Not sure", "Delivered in India", "Ex-works Jodhpur", "FOB India", "CFR", "CIF"], "Not sure")}</div></fieldset>
+<fieldset data-k="packing" data-skip="1"><legend>Pallets</legend><div class="qchips">{chips("pallet", ["Palletised", "Not palletised", "Not sure"], "Not sure")}</div></fieldset>
+<fieldset data-k="packing" data-skip="1"><legend>Price basis</legend><div class="qchips">{chips("terms", ["Not sure", "Delivered in India", "Ex-works Jodhpur", "FOB India", "CFR", "CIF"], "Not sure")}</div></fieldset>
 </details>
-<div class="qactions">
-<a class="btn btn-wa" id="qb-wa" href="{wa('Hello Akshay, please quote hydrated lime.')}">Send on WhatsApp</a>
-<a class="btn btn-line" id="qb-mail" href="mailto:akshaykhadav123@gmail.com?subject=Hydrated%20lime%20quote%20request">Send by email</a>
+<div class="qrow q3">
+<div class="field"><label for="qb-name">Your name</label><input id="qb-name" data-k="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="qb-phone">Phone or WhatsApp</label><input id="qb-phone" data-k="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+<div class="field"><label for="qb-email">Email (optional)</label><input id="qb-email" data-k="email" type="email" inputmode="email" autocomplete="email"></div>
 </div>
-<p class="qprev" aria-live="polite"><span>Your message:</span> <span id="qb-text"></span></p>
-</form>
-<script>
-(function(){{var f=document.getElementById("qb");if(!f)return;
-function v(n){{var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:"";}}
-function build(){{var port=document.getElementById("qb-port").value.trim(),qty=document.getElementById("qb-qty").value.trim();
-var g=v("grade"),t=v("terms");var lines=["Hello Akshay, please quote hydrated lime.",
-"Grade: "+(g==="Not sure"?"please advise":g),"Packing: "+v("pack")+(v("pallet")==="Not sure"?"":", "+v("pallet").toLowerCase()),
-"Delivery: "+(port||"to discuss")+(t==="Not sure"?"":" ("+t+")"),"Quantity: "+(qty||"to discuss"),
-"Please include container quantity, lead time, payment terms and the spec sheet."];
-var msg=lines.join("\\n");document.getElementById("qb-text").textContent=lines.slice(1,5).join(" · ");
-document.getElementById("qb-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qb-mail").href="mailto:akshaykhadav123@gmail.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+(port?", "+port:""))+"&body="+encodeURIComponent(msg);}}
-var _rq=0;function later(){{if(_rq)return;_rq=requestAnimationFrame(function(){{_rq=0;build();}});}}f.addEventListener("change",later);f.addEventListener("input",later);build();}})();
-</script>'''
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="qactions"><button class="btn btn-red" type="submit">Submit</button></div>
+</form>'''
 
 
 ASKS = [
@@ -1556,35 +1550,25 @@ def quote_builder_hap(root, heading=True):
     def chips(name, opts, checked, kind="radio"):
         return "".join(
             f'<label class="qchip"><input type="{kind}" name="{name}" value="{o}"{" checked" if (o in checked if isinstance(checked, list) else o == checked) else ""}><span>{o}</span></label>' for o in opts)
-    head = '''<div class="section-head"><h2>Hydroxyapatite: request a sample or price</h2><p class="lede">Tap your choices and send. Akshay replies with price per kg, the TDS and sample CoA, and lead time.</p></div>''' if heading else ""
+    head = '''<div class="section-head"><h2>Hydroxyapatite: request a sample or price</h2><p class="lede">Tap your choices and submit. Akshay replies with price per kg, the TDS and sample CoA, and lead time.</p></div>''' if heading else ""
     return f'''{head}
-<form class="qb" id="qbh" onsubmit="return false">
-<fieldset><legend>Grade</legend><div class="qchips">{chips("hgrade", ["Micro, D50 3 to 8 µm", "Nano (in development)"], "Micro, D50 3 to 8 µm")}</div></fieldset>
-<fieldset><legend>I want</legend><div class="qchips">{chips("hwant", ["250 g sample", "5 to 25 kg trial", "Regular supply", "Price only"], "250 g sample")}</div></fieldset>
-<fieldset><legend>Use</legend><div class="qchips">{chips("huse", ["Toothpaste", "Tooth powder", "Tablets", "Cosmetics", "Lab / R&amp;D", "Other"], "Toothpaste")}</div></fieldset>
-<fieldset><legend>Documents needed (tick any)</legend><div class="qchips">{chips("hdocs", ["TDS", "Sample CoA", "XRD", "Heavy metals", "Particle size"], ["TDS", "Sample CoA"], "checkbox")}</div></fieldset>
+<form class="qb" id="qbh" data-product="Hydroxyapatite" onsubmit="return false">
+<fieldset data-k="grade"><legend>Grade</legend><div class="qchips">{chips("hgrade", ["Micro, D50 3 to 8 µm", "Nano (in development)"], "Micro, D50 3 to 8 µm")}</div></fieldset>
+<fieldset data-k="request"><legend>I want</legend><div class="qchips">{chips("hwant", ["250 g sample", "5 to 25 kg trial", "Regular supply", "Price only"], "250 g sample")}</div></fieldset>
+<fieldset data-k="application"><legend>Use</legend><div class="qchips">{chips("huse", ["Toothpaste", "Tooth powder", "Tablets", "Cosmetics", "Lab / R&amp;D", "Other"], "Toothpaste")}</div></fieldset>
+<fieldset data-k="message" data-pre="Documents: "><legend>Documents needed (tick any)</legend><div class="qchips">{chips("hdocs", ["TDS", "Sample CoA", "XRD", "Heavy metals", "Particle size"], ["TDS", "Sample CoA"], "checkbox")}</div></fieldset>
 <div class="qrow">
-<div class="field"><label for="qbh-where">City and country</label><input id="qbh-where" type="text" placeholder="Mumbai, India"></div>
-<div class="field"><label for="qbh-qty">Quantity</label><input id="qbh-qty" type="text" placeholder="25 kg a month"></div>
+<div class="field"><label for="qbh-where">City and country</label><input id="qbh-where" data-k="delivery" type="text" placeholder="Mumbai, India"></div>
+<div class="field"><label for="qbh-qty">Quantity</label><input id="qbh-qty" data-k="quantity" type="text" placeholder="25 kg a month"></div>
 </div>
-<div class="qactions">
-<a class="btn btn-wa" id="qbh-wa" href="{wa('Hello Akshay, I would like to ask about your hydroxyapatite.')}">Send on WhatsApp</a>
-<a class="btn btn-line" id="qbh-mail" href="mailto:akshaykhadav123@gmail.com?subject=Hydroxyapatite%20enquiry">Send by email</a>
+<div class="qrow q3">
+<div class="field"><label for="qbh-name">Your name</label><input id="qbh-name" data-k="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="qbh-phone">Phone or WhatsApp</label><input id="qbh-phone" data-k="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+<div class="field"><label for="qbh-email">Email (optional)</label><input id="qbh-email" data-k="email" type="email" inputmode="email" autocomplete="email"></div>
 </div>
-<p class="qprev" aria-live="polite"><span>Your message:</span> <span id="qbh-text"></span></p>
-</form>
-<script>
-(function(){{var f=document.getElementById("qbh");if(!f)return;
-function v(n){{var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:"";}}
-function all(n){{return Array.prototype.map.call(f.querySelectorAll('input[name="'+n+'"]:checked'),function(e){{return e.value;}}).join(", ");}}
-function build(){{var w=document.getElementById("qbh-where").value.trim(),q=document.getElementById("qbh-qty").value.trim();
-var lines=["Hello Akshay, I would like to ask about your hydroxyapatite.","Grade: "+v("hgrade"),"Request: "+v("hwant"),"Use: "+v("huse").replace("&amp;","&"),
-"Documents: "+(all("hdocs")||"none yet"),"Delivery: "+(w||"to discuss"),"Quantity: "+(q||"to discuss"),"Please include price per kg and lead time."];
-var msg=lines.join("\\n");document.getElementById("qbh-text").textContent=lines.slice(1,4).join(" · ");
-document.getElementById("qbh-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qbh-mail").href="mailto:akshaykhadav123@gmail.com?subject="+encodeURIComponent("Hydroxyapatite enquiry: "+v("hwant"))+"&body="+encodeURIComponent(msg);}}
-var _rq=0;function later(){{if(_rq)return;_rq=requestAnimationFrame(function(){{_rq=0;build();}});}}f.addEventListener("change",later);f.addEventListener("input",later);build();}})();
-</script>'''
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="qactions"><button class="btn btn-red" type="submit">Submit</button></div>
+</form>'''
 
 
 HAP_ASKS = [
@@ -2431,7 +2415,6 @@ def contact():
 
 <section class="section"><div class="wrap contact-grid">
 <form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
-<input type="hidden" name="_next" value="{SITE}/thanks/">
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-company">Company (optional)</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
@@ -2444,7 +2427,7 @@ def contact():
 <div class="field full"><label for="f-use">Your application</label><input id="f-use" name="application" type="text" placeholder="Effluent treatment, AAC blocks"></div>
 <div class="field full"><label for="f-where">Delivery city or port</label><input id="f-where" name="delivery" type="text" autocomplete="address-level2"></div>
 <div class="field full"><label for="f-msg">Anything else (optional)</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-<div class="actions"><button class="btn btn-red" type="submit">Send enquiry</button><p>We use your details only to answer this enquiry.</p></div>
+<div class="actions"><button class="btn btn-red" type="submit">Submit</button><p>We use your details only to answer this enquiry.</p></div>
 </form>
 <aside style="display:flex;flex-direction:column;gap:20px">
 <div class="side-card dark">
