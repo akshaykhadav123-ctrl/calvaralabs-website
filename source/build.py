@@ -2578,13 +2578,8 @@ def thanks():
 
 
 def not_found():
-    root = "/" if MODE == "live" else ""
-    body = f'''<div class="wrap notice">
-<h1>This page isn't here</h1>
-<p class="lede">The link may be old or mistyped.</p>
-<div class="btn-row"><a class="btn btn-solid" href="{href(root, 'hydrated-lime')}">Hydrated lime grades</a><a class="btn btn-line" href="{href(root, 'contact')}">Contact us</a></div>
-</div>'''
-    page("404.html", root, "", "Page not found | Calvara Labs & Minerals", "Page not found.", body, noindex=True)
+    import sys, error_page
+    error_page.build(sys.modules[__name__])
 
 
 def inline_home_css(css):
