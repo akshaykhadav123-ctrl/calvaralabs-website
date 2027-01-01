@@ -42,6 +42,8 @@ def build(b):
 <figure class="g-fig"><img src="{root}assets/photos/hap-xrd-patterns.webp" width="1600" height="1120" decoding="async" alt="XRD patterns of four nano hydroxyapatite samples, CAL-1 to CAL-4, from 10 to 70 degrees two theta. All main peaks match hydroxyapatite."><figcaption>XRD patterns of CAL-1 to CAL-4, Cu Kα radiation, 10 to 70° 2θ. Drawn by us from the laboratory's data, shifted up for clarity.</figcaption></figure>
 <h3 style="margin:36px 0 14px">The original graphs, as we received them</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px">{originals}</div>
+<h3 style="margin:36px 0 14px">How we received the data</h3>
+<figure class="g-fig" style="max-width:760px"><a href="{root}assets/photos/hap-xrd-iit-jodhpur-email.webp" target="_blank" rel="noopener"><img src="{root}assets/photos/hap-xrd-iit-jodhpur-email.webp" width="1400" height="1056" loading="lazy" decoding="async" alt="Email from the Central Research Facility, IIT Jodhpur, dated 1 January 2027, sending the XRD data as an attachment"></a><figcaption>Email from the Central Research Facility, IIT Jodhpur, with the XRD data attached, 1 January 2027. Personal details are hidden.</figcaption></figure>
 </div></section>
 
 <section class="section section-tint" id="size"><div class="wrap">
