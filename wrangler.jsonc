@@ -1,0 +1,6 @@
+{
+  // Cloudflare hosting: publishes the docs folder only. GitHub Pages ignores this file.
+  "name": "calvaralabs-website",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./docs", "not_found_handling": "404-page" }
+}
