@@ -597,12 +597,8 @@ def build(B):
 </div></section>
 
 <section class="section"><div class="wrap contact-grid">
-<form class="form" action="https://formsubmit.co/{B.EMAIL}" method="POST">
-<input type="hidden" name="_subject" value="नई पूछताछ (हिंदी पेज) calvaralabs.com">
+<form class="form" action="mailto:{B.EMAIL}" method="post" enctype="text/plain">
 <input type="hidden" name="_next" value="{B.SITE}/hi/thanks/">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_autoresponse" value="{auto}">
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="f-name">आपका नाम</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-company">कंपनी (वैकल्पिक)</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
@@ -633,9 +629,7 @@ def build(B):
 </div>
 </aside>
 </div></section>
-<script>
-(function(){{var f=document.querySelector('.form');if(!f)return;var b=f.querySelector('button[type=submit]'),note=f.querySelector('.actions p');f.addEventListener('submit',function(){{b.disabled=true;b.textContent='भेज रहे हैं…';if(note)note.textContent='आपकी पूछताछ भेजी जा रही है — यह जल्द धन्यवाद पेज पर ले जाएगा।';}});}})();
-</script>'''
+'''
     hpage("hi/contact", root, "hi/contact", "contact/", "संपर्क करें | हाइड्रेटेड लाइम का भाव, जोधपुर | Calvara Labs",
           "हाइड्रेटेड लाइम का सैंपल, भाव या स्पेसिफ़िकेशन माँगें। जोधपुर, राजस्थान। कॉल या व्हाट्सऐप +91 98927 27068।", body)
 

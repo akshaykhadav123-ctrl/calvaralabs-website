@@ -1008,7 +1008,20 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
     var where=a.id||a.className||'link'; logE({{source:(isWa?'WhatsApp click':'Email click')+' · '+where, message:m}});
   }});
   document.querySelectorAll('form.form').forEach(function(f){{
-    f.addEventListener('submit',function(){{ var o={{source:'Contact form'}}; new FormData(f).forEach(function(v,k){{ if(k.charAt(0)!=='_') o[k]=v; }}); logE(o); }});
+    var hi=document.documentElement.lang==='hi', b=f.querySelector('button[type=submit]'), bt=b.textContent, busy=false;
+    function failed(o){{
+      var L=[hi?'नमस्ते अक्षय जी, मेरी पूछताछ:':'Hello Akshay, my enquiry:']; ['name','company','phone','email','product','grade','request','quantity','application','delivery','message'].forEach(function(k){{ if(o[k]) L.push(k.charAt(0).toUpperCase()+k.slice(1)+': '+o[k]); }});
+      var t=encodeURIComponent(L.join('\\n')), n=f.querySelector('.qsent'); if(!n){{ n=document.createElement('div'); n.className='qsent full'; n.setAttribute('role','alert'); n.innerHTML='<b></b><p></p><div class="btn-row"><a class="btn btn-wa" target="_blank" rel="noopener"></a><a class="btn btn-line" target="_blank" rel="noopener"></a></div>'; f.appendChild(n); }}
+      n.querySelector('b').textContent=hi?'पूछताछ नहीं भेजी जा सकी।':'We could not send that.'; n.querySelector('p').textContent=hi?'आपकी जानकारी यहीं है। इसे व्हाट्सऐप या Gmail से भेजें।':'Nothing you typed is lost. Send it on WhatsApp or Gmail instead.';
+      var k=n.querySelectorAll('a'); k[0].textContent=hi?'व्हाट्सऐप पर भेजें':'Send on WhatsApp'; k[0].href='https://wa.me/{WA_NUM}?text='+t; k[1].textContent=hi?'Gmail में खोलें':'Open in Gmail'; k[1].href='https://mail.google.com/mail/?view=cm&fs=1&to={EMAIL}&su='+encodeURIComponent('Enquiry from calvaralabs.com')+'&body='+t;
+      busy=false; b.disabled=false; b.textContent=bt; n.scrollIntoView({{block:'center'}});
+    }}
+    f.addEventListener('submit',function(e){{ e.preventDefault(); if(busy) return; var o={{source:'Contact form'}}, next='/thanks/', bot=false;
+      new FormData(f).forEach(function(v,k){{ if(k==='_next') next=new URL(v).pathname; else if(k==='_honey') bot=!!v; else o[k]=v; }}); if(bot) return;
+      busy=true; b.disabled=true; b.textContent=hi?'भेज रहे हैं…':'Sending…'; o.page=location.pathname; o.lang=document.documentElement.lang||'en';
+      var c=new AbortController(), tm=setTimeout(function(){{ c.abort(); }},20000);
+      fetch(LOG,{{method:'POST',body:new URLSearchParams(o),signal:c.signal}}).then(function(x){{ return x.text(); }}).then(function(x){{ clearTimeout(tm); if(x.trim()!=='ok') throw 0; location.href=next; }}).catch(function(){{ clearTimeout(tm); failed(o); }});
+    }});
   }});
 }})();
 </script>
@@ -2417,12 +2430,8 @@ def contact():
 </div></section>
 
 <section class="section"><div class="wrap contact-grid">
-<form class="form" action="https://formsubmit.co/{EMAIL}" method="POST">
-<input type="hidden" name="_subject" value="New enquiry from calvaralabs.com">
+<form class="form" action="mailto:{EMAIL}" method="post" enctype="text/plain">
 <input type="hidden" name="_next" value="{SITE}/thanks/">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_autoresponse" value="{AUTORESPONSE}">
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-company">Company (optional)</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
@@ -2455,7 +2464,6 @@ def contact():
 </div></section>
 <script>
 (function(){{var q=new URLSearchParams(location.search+'&'+location.hash.slice(1));[["product","f-product"],["grade","f-grade"]].forEach(function(p){{var v=q.get(p[0]),s=document.getElementById(p[1]);if(!v||!s)return;for(var i=0;i<s.options.length;i++){{if(s.options[i].text.toLowerCase().indexOf(v.toLowerCase())>-1){{s.selectedIndex=i;break;}}}}}});}})();
-(function(){{var f=document.querySelector('.form');if(!f)return;var b=f.querySelector('button[type=submit]'),note=f.querySelector('.actions p');f.addEventListener('submit',function(){{b.disabled=true;b.textContent='Sending…';if(note)note.textContent='Sending your enquiry — this opens FormSubmit and redirects to a thank-you page.';}});}})();
 </script>
 '''
     page("contact", root, "contact", "Hydrated Lime & Hydroxyapatite Supplier, Jodhpur | Contact",
