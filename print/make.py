@@ -47,7 +47,7 @@ card=f"""<html><head><style>{FONTS}
 <div class="logo">{LOGO}</div>
 <div class="nm">Akshay Khadav</div>
 <div class="cr">B.Tech Chemical Engineering, IIT Bombay</div>
-<div class="ct"><span>Tel</span><b>+91 98927 27068</b> &nbsp;(WhatsApp)<br><span>Mail</span>sales@calvaralabs.com<br><span>Web</span>calvaralabs.com</div>
+<div class="ct"><span>Tel</span><b>+91 98927 27068</b> &nbsp;(WhatsApp)<br><span>Mail</span>akshaykhadav123@gmail.com<br><span>Web</span>calvaralabs.com</div>
 </div></div>
 <div class="pg back"><div class="safe">
 <div class="logo">{LOGOW}</div>
@@ -71,7 +71,7 @@ def lh(body=""):
 .ft b{{display:block;color:#13202E;font-weight:600;font-size:6.6pt;letter-spacing:.2px}}
 .bd{{position:absolute;left:20mm;right:20mm;top:44mm;font-size:10.5pt;line-height:1.55}}
 </style></head><body><div class="pg">
-<div class="hd"><div class="logo">{LOGO}</div><div class="c"><b>+91 98927 27068</b><br>sales@calvaralabs.com<br>calvaralabs.com</div></div>
+<div class="hd"><div class="logo">{LOGO}</div><div class="c"><b>+91 98927 27068</b><br>akshaykhadav123@gmail.com<br>calvaralabs.com</div></div>
 <div class="ft"><div><b>Office</b>{OFFICE}, India</div><div><b>Works</b>{WORKS}, India</div><div><b>Registrations</b>GSTIN 08ETMPK7731R1ZN<br>IEC ETMPK7731R · UDYAM-RJ-22-0227773</div></div>
 <div class="bd">{body}</div>
 </div></body></html>"""

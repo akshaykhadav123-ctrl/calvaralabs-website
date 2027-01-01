@@ -17,7 +17,7 @@ def quote_builder_hap(root, heading=True):
 </div>
 <div class="qactions">
 <a class="btn btn-wa" id="qbh-wa" href="{wa('Hello Akshay, I would like to ask about your hydroxyapatite.')}">Send on WhatsApp</a>
-<a class="btn btn-line" id="qbh-mail" href="mailto:sales@calvaralabs.com?subject=Hydroxyapatite%20enquiry">Send by email</a>
+<a class="btn btn-line" id="qbh-mail" href="mailto:akshaykhadav123@gmail.com?subject=Hydroxyapatite%20enquiry">Send by email</a>
 </div>
 <p class="qprev" aria-live="polite"><span>Your message:</span> <span id="qbh-text"></span></p>
 </form>
@@ -30,7 +30,7 @@ var lines=["Hello Akshay, I would like to ask about your hydroxyapatite.","Grade
 "Documents: "+(all("hdocs")||"none yet"),"Delivery: "+(w||"to discuss"),"Quantity: "+(q||"to discuss"),"Please include price per kg and lead time."];
 var msg=lines.join("\\n");document.getElementById("qbh-text").textContent=lines.slice(1,4).join(" · ");
 document.getElementById("qbh-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qbh-mail").href="mailto:sales@calvaralabs.com?subject="+encodeURIComponent("Hydroxyapatite enquiry: "+v("hwant"))+"&body="+encodeURIComponent(msg);}}
+document.getElementById("qbh-mail").href="mailto:akshaykhadav123@gmail.com?subject="+encodeURIComponent("Hydroxyapatite enquiry: "+v("hwant"))+"&body="+encodeURIComponent(msg);}}
 f.addEventListener("change",build);f.addEventListener("input",build);build();}})();
 </script>'''
 

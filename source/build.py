@@ -22,7 +22,7 @@ OUT = ROOT / ("dist" if MODE == "live" else "preview")
 PHONE_DISPLAY = "+91 98927 27068"
 PHONE_TEL = "+919892727068"
 WHATSAPP = "https://wa.me/919892727068?text=Hello%20Calvara%2C%20I%20would%20like%20to%20ask%20about%20hydrated%20lime."
-EMAIL = "sales@calvaralabs.com"
+EMAIL = "akshaykhadav123@gmail.com"
 # Enquiry log: Google Apps Script web-app URL (see tools/enquiry-log.gs). Empty = logging off.
 LOG_URL = "https://script.google.com/macros/s/AKfycbwYzj1wyqzpThGc3z7qytT6tjOkUOjp6gHbqKECsrldlyrpWpXs1wqo8OkgGxIA7UCl/exec"
 # Visitor stats: Cloudflare Web Analytics token (no cookies, no personal data). Empty = off.
@@ -1052,9 +1052,9 @@ def stats():
 
 
 def helpers_js(lang):
-    t = ({"sent": "WhatsApp खुल गया? बस भेजें दबाएँ।", "next": "अक्षय आमतौर पर उसी दिन जवाब देते हैं, सोमवार से शनिवार, सुबह 10 से रात 8 बजे।", "copy": "मैसेज कॉपी करें", "copied": "कॉपी हो गया", "msent": "क्या ईमेल ऐप खुला?", "mnext": "कुछ नहीं खुला तो इस डिवाइस में ईमेल ऐप सेट नहीं है। Gmail में खोलें, या मैसेज कॉपी करके sales@calvaralabs.com पर भेजें।", "gmail": "Gmail में खोलें"} if lang == "hi" else
+    t = ({"sent": "WhatsApp खुल गया? बस भेजें दबाएँ।", "next": "अक्षय आमतौर पर उसी दिन जवाब देते हैं, सोमवार से शनिवार, सुबह 10 से रात 8 बजे।", "copy": "मैसेज कॉपी करें", "copied": "कॉपी हो गया", "msent": "क्या ईमेल ऐप खुला?", "mnext": "कुछ नहीं खुला तो इस डिवाइस में ईमेल ऐप सेट नहीं है। Gmail में खोलें, या मैसेज कॉपी करके akshaykhadav123@gmail.com पर भेजें।", "gmail": "Gmail में खोलें"} if lang == "hi" else
          {"sent": "WhatsApp open? Just press send there.", "next": "Akshay usually replies the same day, Monday to Saturday, 10 am to 8 pm. Nothing opened? Copy the message and send it any way you like.", "copy": "Copy message", "copied": "Copied",
-          "msent": "Did your email app open?", "mnext": "If nothing happened, this device has no email app set up. Open it in Gmail, or copy the message and send it to sales@calvaralabs.com.", "gmail": "Open in Gmail"})
+          "msent": "Did your email app open?", "mnext": "If nothing happened, this device has no email app set up. Open it in Gmail, or copy the message and send it to akshaykhadav123@gmail.com.", "gmail": "Open in Gmail"})
     return """<script>
 (function(){
   var T=__T__, K='calvara', d={}; try{ d=JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){}
@@ -1473,7 +1473,7 @@ def quote_builder(root, heading=True, grade="90"):
 </details>
 <div class="qactions">
 <a class="btn btn-wa" id="qb-wa" href="{wa('Hello Akshay, please quote hydrated lime.')}">Send on WhatsApp</a>
-<a class="btn btn-line" id="qb-mail" href="mailto:sales@calvaralabs.com?subject=Hydrated%20lime%20quote%20request">Send by email</a>
+<a class="btn btn-line" id="qb-mail" href="mailto:akshaykhadav123@gmail.com?subject=Hydrated%20lime%20quote%20request">Send by email</a>
 </div>
 <p class="qprev" aria-live="polite"><span>Your message:</span> <span id="qb-text"></span></p>
 </form>
@@ -1487,7 +1487,7 @@ var g=v("grade"),t=v("terms");var lines=["Hello Akshay, please quote hydrated li
 "Please include container quantity, lead time, payment terms and the spec sheet."];
 var msg=lines.join("\\n");document.getElementById("qb-text").textContent=lines.slice(1,5).join(" · ");
 document.getElementById("qb-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qb-mail").href="mailto:sales@calvaralabs.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+(port?", "+port:""))+"&body="+encodeURIComponent(msg);}}
+document.getElementById("qb-mail").href="mailto:akshaykhadav123@gmail.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+(port?", "+port:""))+"&body="+encodeURIComponent(msg);}}
 var _rq=0;function later(){{if(_rq)return;_rq=requestAnimationFrame(function(){{_rq=0;build();}});}}f.addEventListener("change",later);f.addEventListener("input",later);build();}})();
 </script>'''
 
@@ -1556,7 +1556,7 @@ def quote_builder_hap(root, heading=True):
 </div>
 <div class="qactions">
 <a class="btn btn-wa" id="qbh-wa" href="{wa('Hello Akshay, I would like to ask about your hydroxyapatite.')}">Send on WhatsApp</a>
-<a class="btn btn-line" id="qbh-mail" href="mailto:sales@calvaralabs.com?subject=Hydroxyapatite%20enquiry">Send by email</a>
+<a class="btn btn-line" id="qbh-mail" href="mailto:akshaykhadav123@gmail.com?subject=Hydroxyapatite%20enquiry">Send by email</a>
 </div>
 <p class="qprev" aria-live="polite"><span>Your message:</span> <span id="qbh-text"></span></p>
 </form>
@@ -1569,7 +1569,7 @@ var lines=["Hello Akshay, I would like to ask about your hydroxyapatite.","Grade
 "Documents: "+(all("hdocs")||"none yet"),"Delivery: "+(w||"to discuss"),"Quantity: "+(q||"to discuss"),"Please include price per kg and lead time."];
 var msg=lines.join("\\n");document.getElementById("qbh-text").textContent=lines.slice(1,4).join(" · ");
 document.getElementById("qbh-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qbh-mail").href="mailto:sales@calvaralabs.com?subject="+encodeURIComponent("Hydroxyapatite enquiry: "+v("hwant"))+"&body="+encodeURIComponent(msg);}}
+document.getElementById("qbh-mail").href="mailto:akshaykhadav123@gmail.com?subject="+encodeURIComponent("Hydroxyapatite enquiry: "+v("hwant"))+"&body="+encodeURIComponent(msg);}}
 var _rq=0;function later(){{if(_rq)return;_rq=requestAnimationFrame(function(){{_rq=0;build();}});}}f.addEventListener("change",later);f.addEventListener("input",later);build();}})();
 </script>'''
 

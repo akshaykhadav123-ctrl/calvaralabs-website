@@ -17,7 +17,7 @@ B=Border(top=LINE,bottom=LINE,left=LINE,right=LINE)
 for c,w in zip("ABCDEF",[30,16,18,16,14,4]): ws.column_dimensions[c].width=w
 ws.sheet_view.showGridLines=False
 lg=XI('logo_c.png'); r=lg.height/lg.width; lg.width=220; lg.height=int(220*r); ws.add_image(lg,"A1")
-ws["E1"]="+91 98927 27068"; ws["E2"]="sales@calvaralabs.com"; ws["E3"]="calvaralabs.com"
+ws["E1"]="+91 98927 27068"; ws["E2"]="akshaykhadav123@gmail.com"; ws["E3"]="calvaralabs.com"
 for a in ("E1","E2","E3"): ws[a].alignment=Alignment(horizontal="right"); ws[a].font=Font(name="Calibri",size=9,color=GREY)
 ws.row_dimensions[1].height=18
 ws["A6"]="CERTIFICATE OF ANALYSIS"; ws["A6"].font=Font(name="Calibri",size=18,bold=True,color=NAVY)

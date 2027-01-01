@@ -26,7 +26,7 @@ def quote_builder(root, heading=True):
 </div>
 <div class="qactions">
 <a class="btn btn-wa" id="qb-wa" href="{wa('Hello Akshay, please quote hydrated lime.')}">Send on WhatsApp</a>
-<a class="btn btn-line" id="qb-mail" href="mailto:sales@calvaralabs.com?subject=Hydrated%20lime%20quote%20request">Send by email</a>
+<a class="btn btn-line" id="qb-mail" href="mailto:akshaykhadav123@gmail.com?subject=Hydrated%20lime%20quote%20request">Send by email</a>
 </div>
 <p class="qprev" aria-live="polite"><span>Your message:</span> <span id="qb-text"></span></p>
 </form>
@@ -40,7 +40,7 @@ var g=v("grade"),t=v("terms");var lines=["Hello Akshay, please quote hydrated li
 "Please include container quantity, lead time, payment terms and the spec sheet."];
 var msg=lines.join("\\n");document.getElementById("qb-text").textContent=lines.slice(1,5).join(" · ");
 document.getElementById("qb-wa").href="https://wa.me/{WA_NUM}?text="+encodeURIComponent(msg);
-document.getElementById("qb-mail").href="mailto:sales@calvaralabs.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+", "+t+(port?" "+port:""))+"&body="+encodeURIComponent(msg);}}
+document.getElementById("qb-mail").href="mailto:akshaykhadav123@gmail.com?subject="+encodeURIComponent("Hydrated lime quote: grade "+g+", "+t+(port?" "+port:""))+"&body="+encodeURIComponent(msg);}}
 f.addEventListener("change",build);f.addEventListener("input",build);build();}})();
 </script>'''
 
