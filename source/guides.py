@@ -396,13 +396,15 @@ GUIDES = [
             ("Can hydroxyapatite replace fluoride?", "It is studied and sold as a fluoride-free remineralising ingredient. Whether a product can claim to replace fluoride depends on its own clinical evidence and the rules in your market."),
             ("What sample size can I get?", "We send 250 g of the micro grade with its Certificate of Analysis."),
         ],
-        "related": ["what-is-hydroxyapatite", "hydroxyapatite-formula"],
+        "related": ["hydroxyapatite-vs-fluoride-toothpaste", "what-is-hydroxyapatite"],
         "product": "hydroxyapatite",
     },
 ]
 
 from guide_hap import GUIDE as _HAP
+from guide_hap_vs import GUIDE as _HVF
 GUIDES.insert(next(i for i, g in enumerate(GUIDES) if g["slug"] == "hydroxyapatite-formula"), _HAP)
+GUIDES.insert(GUIDES.index(_HAP) + 1, _HVF)
 
 BY_SLUG = {g["slug"]: g for g in GUIDES}
 
@@ -448,31 +450,33 @@ def build(B):
 
     def card(g, root):
         return (f'<a class="nextup-card g-card" href="{href(root, "guides/" + g["slug"])}"><span class="g-min">{g["min"]} min read</span>'
-                f'<h3>{g["h1"]}</h3><p>{g["lede"]}</p><span class="go">Read the guide</span></a>')
+                f'<h3>{g["h1"]}</h3><p>{g["lede"]}</p><span class="go">Read the article</span></a>')
 
     # index
     root = "../"
     groups = [("Choosing lime", ["hydrated-lime-grades-explained", "hydrated-lime-vs-quicklime", "calcium-hydroxide-uses", "lime-in-sugar-industry"]),
               ("Buying it", ["hydrated-lime-price-india", "reading-a-hydrated-lime-coa"]),
               ("Using and storing it", ["lime-dosage-calculator", "storing-hydrated-lime"]),
-              ("Hydroxyapatite", ["what-is-hydroxyapatite", "hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"])]
+              ("Hydroxyapatite", ["what-is-hydroxyapatite", "hydroxyapatite-vs-fluoride-toothpaste", "hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"])]
     assert sorted(s for _t, ss in groups for s in ss) == sorted(BY_SLUG)   # every guide is listed
     cards = "".join(f'<section class="gl"><h2>{t}</h2><ul>' + "".join(
         f'<li><a href="{href(root, "guides/" + s)}"><b>{BY_SLUG[s]["h1"]}</b><span>{BY_SLUG[s]["lede"]}</span><small>{BY_SLUG[s]["min"]} min</small></a></li>' for s in ss) + "</ul></section>" for t, ss in groups)
+    newest = "".join(card(g, root) for g in sorted((g for g in GUIDES if g.get("date")), key=lambda g: g["date"], reverse=True)[:2])
     body = f'''
 <section class="page-head"><div class="wrap">
-{B.crumbs(root, "Guides")}
+{B.crumbs(root, "Articles")}
 <div class="prose" style="gap:14px;max-width:760px">
-<h1>Buyer guides</h1>
+<h1>Articles and buyer guides</h1>
 <p class="lede">Straight answers to the questions buyers ask us about hydrated lime and hydroxyapatite, from choosing a grade to reading a Certificate of Analysis. Written by our chemical engineer.</p>
 </div>
 </div></section>
+<section class="section" style="padding-bottom:0"><div class="wrap"><h2 style="margin-bottom:16px">Newest</h2><div class="nextup g-grid g-two">{newest}</div></div></section>
 <section class="section"><div class="wrap">{cards}</div></section>
 {B.cta_band(root)}'''
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Buyer guides", "url": B.SITE + "/guides/",
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Articles and buyer guides", "url": B.SITE + "/guides/",
           "hasPart": [{"@type": "Article", "headline": g["h1"], "url": f'{B.SITE}/guides/{g["slug"]}/'} for g in GUIDES]}
-    B.page("guides", root, "guides", "Hydrated Lime Buyer Guides: Grades, Price, Dosage | Calvara Labs",
-           "Guides for hydrated lime and hydroxyapatite buyers: hydrated lime vs quicklime, grades, price factors in India, dosage calculator, CoA, storage and HAP for toothpaste.",
+    B.page("guides", root, "guides", "Hydrated Lime & Hydroxyapatite Articles | Calvara Labs",
+           "Articles on hydrated lime and hydroxyapatite: toothpaste and fluoride, hydrated lime vs quicklime, grades, price factors in India, dosage calculator, CoA, storage and HAP for toothpaste.",
            body, ld, og_image="og-lime.png")
 
     # articles
@@ -502,7 +506,7 @@ def build(B):
                     f'<a class="btn btn-solid" href="{href(root, "contact")}">Ask for a sample</a>')
         body = f'''
 <section class="page-head g-head"><div class="wrap">
-<nav class="crumbs" aria-label="You are here"><a href="{href(root, '')}">Home</a> / <a href="{href(root, 'guides')}">Guides</a> / <span aria-current="page">{g["h1"].split(":")[0]}</span></nav>
+<nav class="crumbs" aria-label="You are here"><a href="{href(root, '')}">Home</a> / <a href="{href(root, 'guides')}">Articles</a> / <span aria-current="page">{g["h1"].split(":")[0]}</span></nav>
 <div class="prose" style="gap:14px;max-width:780px">
 <h1>{g["h1"]}</h1>
 <p class="lede">{g["lede"]}</p>

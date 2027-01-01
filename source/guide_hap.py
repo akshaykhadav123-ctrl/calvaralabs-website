@@ -87,7 +87,7 @@ GUIDE = {
 <h3>Clean water</h3>
 <p>Too much fluoride in groundwater is a real problem in parts of India, including Rajasthan. Hydroxyapatite can swap its OH group for fluoride, and it does so at the near-neutral pH of drinking water, where many other materials struggle.{c(14)}</p>"""),
         ("research", "What the research says about hydroxyapatite toothpaste", f"""
-<p>This is the most studied everyday use, and the most argued about. In short, the results are promising, but the evidence is thinner than it is for fluoride.</p>
+<p>This is the most studied everyday use, and the most argued about. We compare the two in full in <a href="../hydroxyapatite-vs-fluoride-toothpaste/">hydroxyapatite vs fluoride toothpaste</a>. In short, the results are promising, but the evidence is thinner than it is for fluoride.</p>
 <ul>
 <li><b>Adults, 18 months.</b> In a 2023 trial, 89.3 % of people using a 10 % hydroxyapatite paste had no new tooth decay, against 87.4 % with a 1,450 ppm fluoride paste. Statistically, hydroxyapatite was no worse.{c(5)}</li>
 <li><b>All ages.</b> A 2026 review found three such trials, in children, teenagers and adults. All three reached the same result.{c(6)}</li>
@@ -140,6 +140,6 @@ GUIDE = {
         ("How much hydroxyapatite is used in toothpaste?", "The 2023 adult trial used 10 %. Products vary, so the right level depends on your formula, your claims and the rules where you sell."),
     ],
     "after": ("sources", "Sources", _SOURCES + '<p class="g-note">This article is general information, not medical or dental advice.</p>'),
-    "related": ["hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"],
+    "related": ["hydroxyapatite-vs-fluoride-toothpaste", "hydroxyapatite-formula"],
     "product": "hydroxyapatite",
 }

@@ -413,8 +413,8 @@ def brand(root, dark=False):
 
 
 NAV = [("Products", [("hydrated-lime", "Hydrated lime"), ("hydroxyapatite", "Hydroxyapatite")]),
-       ("industries", "Industries"), ("export", "Prices &amp; export"),
-       ("Company", [("about", "About &amp; quality"), ("guides", "Buyer guides"), ("documents", "Documents"), ("calendar", "2027 calendar"), ("contact", "Contact")])]
+       ("industries", "Industries"), ("export", "Prices &amp; export"), ("guides", "Articles"),
+       ("Company", [("about", "About &amp; quality"), ("documents", "Documents"), ("calendar", "2027 calendar"), ("contact", "Contact")])]
 
 
 def nav_links(root, current, nav, attr=lambda p: ""):
@@ -541,7 +541,7 @@ def foot_compact(root, brand_html, links, wa_label, address):
 
 def footer(root):
     links = [("Hydrated lime", href(root, "hydrated-lime")), ("Hydroxyapatite", href(root, "hydroxyapatite")), ("Industries", href(root, "industries")),
-             ("Prices &amp; export", href(root, "export")), ("Guides", href(root, "guides")), ("Documents", href(root, "documents")),
+             ("Prices &amp; export", href(root, "export")), ("Articles", href(root, "guides")), ("Documents", href(root, "documents")),
              ("About", href(root, "about")), ("2027 calendar", href(root, "calendar")), ("Contact", href(root, "contact"))]
     return foot_compact(root, brand(root, dark=True), links, "WhatsApp", OFFICE)
 
@@ -889,7 +889,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
             home_n, home_u, ind_n, ind_u = "Home", SITE + "/", "Industries", SITE + "/industries/"
             known = {"hydrated-lime": "Hydrated lime", "export": "Prices & export", "hydroxyapatite": "Hydroxyapatite",
                      "documents": "Documents", "about": "About & quality", "contact": "Contact", "calendar": "2027 calendar",
-                     "industries": "Industries", "guides": "Buyer guides", "about/akshay-khadav": "Akshay Khadav"}
+                     "industries": "Industries", "guides": "Articles", "about/akshay-khadav": "Akshay Khadav"}
             slug = path.rsplit("/", 1)[-1]
             own = IND_CONTENT[slug]["title"] if path.startswith("industries/") and slug in IND_CONTENT else known.get(path, path.title())
             if path.startswith("guides/"):
@@ -899,7 +899,7 @@ def page(path, root, current, title, desc, body, extra_ld=None, noindex=False, l
         if "industries/" in path:
             items.append((ind_n, ind_u))
         if path.startswith("guides/"):
-            items.append(("Buyer guides", SITE + "/guides/"))
+            items.append(("Articles", SITE + "/guides/"))
         items.append((own, SITE + "/" + path + "/"))
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]})
@@ -2341,7 +2341,7 @@ def hap():
 <div class="faq">{faqs}</div>
 </div></section>
 
-{guides_strip(root, ["what-is-hydroxyapatite", "hydroxyapatite-formula", "hydroxyapatite-for-toothpaste"], "Guides")}
+{guides_strip(root, ["what-is-hydroxyapatite", "hydroxyapatite-vs-fluoride-toothpaste", "hydroxyapatite-for-toothpaste"], "Articles")}
 {cta_band(root, "Request a hydroxyapatite sample", "Tell us your application, particle size and expected quantity. We send 250 g with a Certificate of Analysis.", product="hydroxyapatite")}
 '''
     page("hydroxyapatite", root, "hydroxyapatite", "Hydroxyapatite Powder Manufacturer India | Pharma, Oral Care",
@@ -2650,6 +2650,7 @@ def extras():
 - [Prices, packing and export]({SITE}/export/)
 - [Hydrated lime by industry]({SITE}/industries/)
 - [Hydroxyapatite]({SITE}/hydroxyapatite/)
+- [Hydroxyapatite vs fluoride toothpaste: who should switch]({SITE}/guides/hydroxyapatite-vs-fluoride-toothpaste/)
 - [What is hydroxyapatite: uses, properties, facts and myths]({SITE}/guides/what-is-hydroxyapatite/)
 - [Company documents and lab reports]({SITE}/documents/)
 - [About the plant]({SITE}/about/)

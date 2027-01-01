@@ -1878,3 +1878,7 @@ h1{font-size:clamp(31px,3.7vw,50px);line-height:1.16;letter-spacing:-.005em;text
 @media (min-width:641px){.nextup.g-grid.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.g-dl.g-years dt{border-bottom:1px solid var(--line);padding-bottom:12px}}
 @media (max-width:560px){.g-body .table-box.fit th:first-child{width:27%}}
+.vbars{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:12px;padding:18px}
+.vbar span{display:block;font-size:15px;margin-bottom:5px}
+.vbar i{display:block;border-radius:5px;padding:7px 12px;text-align:right;font-style:normal;color:#fff}
+.vbar i.a{background:#B5271F}.vbar i.b{background:#5B4A42}.vbar b,.g-sec .vbar b{color:#fff}
